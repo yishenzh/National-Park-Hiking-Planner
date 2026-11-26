@@ -23,12 +23,23 @@ I asked ChatGPT to interpret the SI 507 capstone specification, propose a code m
 - Considered constrained optimization instead of shortest-path algorithms because the revised goal is to select combinations under resource constraints, rather than find a path through connected trails.
 - Kept park identifiers, trail identifiers and names, distance, difficulty, and estimated duration as the preliminary data requirements. Difficulty and duration may be derived rather than directly supplied by the data source.
 
+### Follow-up discussion: database structure and trail semantics
+I asked ChatGPT to help determine what information the database should maintain and how to represent a trail as an independent hiking activity.
+
+**AI assistance:** ChatGPT proposed organizing trails by national park, using nested dictionaries and domain objects (`ParkDatabase`, `NationalPark`, and `Trail`), separating source data from derived values, and using local JSON for persistence. It also explained the difference between a physical trail and a complete hiking activity, using out-and-back, loop, and point-to-point examples.
+
+**Accepted decision:** I agreed that each `Trail` should represent one complete, independently selectable hiking activity. For an out-and-back hike, the distance, estimated duration, and exertion must include both directions; for a loop, they must cover one complete circuit. If a source already reports a round-trip distance, it must not be doubled again. Point-to-point hikes may require transportation arrangements, so their inclusion remains undecided. This distinction prevents underestimating the costs of a recommended combination.
+
+**Preliminary fields:** trail ID, trail name, park code, trail type, source-reported distance, complete hiking distance, difficulty, elevation gain, estimated duration, and exertion cost. The final schema depends on the available data. The proposed dictionary-based organization, class structure, JSON persistence, and separation of raw and derived values remain design suggestions rather than finalized decisions.
+
 ### Pending decisions
+- Confirm the database schema, storage format, and in-memory organization.
+- Decide whether to include point-to-point hiking activities.
 - Successfully retrieve real trail records and verify the available fields and data quality.
 - Define the physical exertion model, including how trail distance and difficulty contribute to it.
 - Define what makes one combination preferable to another.
 - Decide how to account for travel between trailheads and other time constraints.
 - Select the data structure and algorithm, justify them against a straightforward alternative, and define the evaluation strategy.
 
-No application source code or tests were implemented during this session. The algorithm, data model, and final implementation scope remain open.
+No application source code or tests were implemented during this session. The complete-hiking-activity representation has been agreed upon; the detailed data model, algorithm, and final implementation scope remain open.
 
