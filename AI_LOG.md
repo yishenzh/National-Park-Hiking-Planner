@@ -30,10 +30,30 @@ I asked ChatGPT to help determine what information the database should maintain 
 
 **Accepted decision:** I agreed that each `Trail` should represent one complete, independently selectable hiking activity. For an out-and-back hike, the distance, estimated duration, and exertion must include both directions; for a loop, they must cover one complete circuit. If a source already reports a round-trip distance, it must not be doubled again. Point-to-point hikes may require transportation arrangements, so their inclusion remains undecided. This distinction prevents underestimating the costs of a recommended combination.
 
-**Preliminary fields:** trail ID, trail name, park code, trail type, source-reported distance, complete hiking distance, difficulty, elevation gain, estimated duration, and exertion cost. The final schema depends on the available data. The proposed dictionary-based organization, class structure, JSON persistence, and separation of raw and derived values remain design suggestions rather than finalized decisions.
+**Preliminary fields:** trail ID, trail name, park code, trail type, source-reported distance, complete hiking distance, difficulty, elevation gain, estimated duration, and exertion cost. The final schema depends on the available data. At this stage of the discussion, the proposed dictionary-based organization, class structure, JSON persistence, and separation of raw and derived values were design suggestions rather than finalized decisions.
+
+### Follow-up discussion: initial dataset and acquisition workflow
+I selected five national parks for the initial dataset and asked ChatGPT to propose a data acquisition workflow for my review.
+
+**Initial dataset scope:** Yellowstone (`yell`), Yosemite (`yose`), Mount Rainier (`mora`), Zion (`zion`), and Great Smoky Mountains (`grsm`).
+
+**AI assistance:** ChatGPT proposed using the NPS Data API for park metadata and scraping official NPS day-hiking pages for visitor-oriented trail information. It explained why these pages are better suited to complete hiking activities than GIS records of physical trail segments, and recommended a semi-automated acquisition process with human review when needed.
+
+**Accepted decisions:**
+- Prioritize official NPS sources; use the NPS API for park information and official hiking webpages for trail records. Do not use GIS data in the first version.
+- Preserve unmodified API responses and downloaded webpages locally. Retain source URLs and retrieval dates for traceability.
+- Use a semi-automated acquisition workflow and a common interface for the five parks, allowing park-specific extraction where necessary.
+- Use JSON for the eventual standardized dataset, and keep data acquisition and updates independent of the user-facing planner.
+- Focus on reliably identifiable complete day hikes rather than claiming exhaustive coverage of every physical trail. Do not invent missing source values.
+- Keep exertion calculations and conversion to half-hour planning intervals outside the acquisition module.
+
+**Deferred decisions:** I agreed with the general acquisition approach but explicitly postponed discussion of data cleaning and preprocessing until we have inspected real downloaded data. Specific parsing rules, missing-value handling, duplicate detection, unit conversion, distance interpretation, validation rules, and the final database schema are not yet finalized.
+
+**Rationale and status:** The revised approach matches the complete-hiking-activity model and avoids unnecessary GIS topology processing. Official hiking webpages were identified and sample records were discussed, but bulk retrieval and field coverage for all five parks have not yet been validated. No downloader has been implemented. The next step is to obtain NPS API access and download raw API responses and hiking webpages; API credentials must not be committed to the repository.
 
 ### Pending decisions
-- Confirm the database schema, storage format, and in-memory organization.
+- Confirm the database schema and in-memory organization; JSON is accepted as the planned persistence format.
+- Define data cleaning and preprocessing rules after inspecting the raw data.
 - Decide whether to include point-to-point hiking activities.
 - Successfully retrieve real trail records and verify the available fields and data quality.
 - Define the physical exertion model, including how trail distance and difficulty contribute to it.
