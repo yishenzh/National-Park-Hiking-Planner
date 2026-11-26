@@ -1,5 +1,7 @@
 # AI Usage Log
 
+> This log was drafted with ChatGPT's assistance based on the actual project discussions and is subject to student review.
+
 ## Session 1 — 2026-11-26
 
 **AI tool:** ChatGPT
