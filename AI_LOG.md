@@ -63,3 +63,29 @@ I selected five national parks for the initial dataset and asked ChatGPT to prop
 
 No application source code or tests were implemented during this session. The complete-hiking-activity representation has been agreed upon; the detailed data model, algorithm, and final implementation scope remain open.
 
+## Session 2 — 2026-11-27
+
+**AI tool:** ChatGPT
+
+### Request
+I asked ChatGPT to guide the initial NPS API connection, help configure local API credentials in WSL, and inspect the actual park metadata returned by the API.
+
+### AI assistance
+- Recommended storing the API key in a local `.env` file and excluding it from Git using `.gitignore`, rather than entering the key in every terminal session or embedding it in source code.
+- Provided shell commands to load the credentials, request park metadata from the NPS `/parks` endpoint using an HTTP authentication header, format the response as JSON, and verify the returned park codes and names.
+- Suggested storing the response in `data/raw/parks.json` and inspected the committed JSON through the GitHub connection.
+- Confirmed that the response contains five park records with a consistent set of 28 fields. Identified candidate metadata fields for the future database and noted that the `activities` field describes activity categories, not individual hiking trails.
+
+### What I kept, changed, and why
+- Obtained an NPS API key and chose to store it in a local `.env` file in the repository root for convenient reuse. Created and pushed a `.gitignore` containing the `.env` exclusion. ChatGPT verified the committed ignore rule; it did not inspect the key or verify the entire Git history for accidental credential exposure.
+- Ran the API request locally in WSL, saved the formatted JSON response, and verified that all five selected park codes (`grsm`, `mora`, `yell`, `yose`, `zion`) were returned.
+- Moved the response to `data/raw/parks.json` and committed it to GitHub. The JSON was formatted for readability but its data fields were not cleaned or removed.
+- Retained the previously agreed API-plus-web-scraping approach because the retrieved park metadata does not contain individual trail distances, difficulties, estimated durations, or elevation gains.
+- Kept the final metadata field selection and preprocessing rules undecided until the raw hiking data is also available.
+
+### Current status and next steps
+- NPS API connectivity and the five-park metadata dataset have been verified.
+- Next, download the official hiking webpages for the five parks, inspect their content, and develop a reproducible acquisition script.
+- The final database schema, data cleaning rules, and planning algorithm remain open.
+
+No application source code, automated downloader, or pytest tests have been implemented during this session so far.
