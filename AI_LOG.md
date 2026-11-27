@@ -83,9 +83,26 @@ I asked ChatGPT to guide the initial NPS API connection, help configure local AP
 - Retained the previously agreed API-plus-web-scraping approach because the retrieved park metadata does not contain individual trail distances, difficulties, estimated durations, or elevation gains.
 - Kept the final metadata field selection and preprocessing rules undecided until the raw hiking data is also available.
 
+### Follow-up discussion: initial hiking webpage acquisition
+
+**Request:** I asked ChatGPT to guide the next data acquisition step and help verify whether trail information is available directly in the official NPS HTML.
+
+**AI assistance:**
+- Suggested starting with Mount Rainier's official day-hiking page (https://www.nps.gov/mora/planyourvisit/day-hiking-at-mount-rainier.htm) before attempting bulk retrieval for all five parks.
+- Provided WSL commands using `curl` to download the page and `grep` to inspect a representative trail record and its surrounding HTML.
+- Identified the five table cells in the Naches Peak Loop Trail record: trail name (with a detail-page link), description, trailhead, distance, and estimated duration.
+- Suggested using ordinary HTTP requests and BeautifulSoup for static HTML parsing, without browser automation for this verified example.
+
+**What I kept, changed, and why:**
+- Downloaded the original webpage in WSL to `data/raw/mora/day_hiking.html`, inspected the HTML using the suggested commands, and committed the file to GitHub. ChatGPT subsequently verified the relevant lines in the committed file.
+- Confirmed that the Naches Peak Loop Trail record contains a trailhead of Chinook Pass/Tipsoo Lake, a round-trip distance of 3.5 miles (5.6 km), and an estimated duration of 2 hours. The explicit round-trip distance supports the previously accepted complete-hiking-activity representation.
+- Retained the static HTML acquisition approach because the required name, distance, and duration for this example are present in the downloaded HTML rather than requiring JavaScript execution.
+- Continued to defer parsing and cleaning rules until more raw data are available. Difficulty and elevation gain were not present in this inspected table row; their availability elsewhere has not yet been established.
+
 ### Current status and next steps
 - NPS API connectivity and the five-park metadata dataset have been verified.
-- Next, download the official hiking webpages for the five parks, inspect their content, and develop a reproducible acquisition script.
+- The first official hiking webpage has been downloaded and committed; a representative static HTML trail record has been verified.
+- Next, design and implement a reproducible raw-data acquisition script, confirm the target webpage URLs, and download the remaining official hiking webpages. Other parks' HTML structures and overall field coverage have not yet been verified.
 - The final database schema, data cleaning rules, and planning algorithm remain open.
 
 No application source code, automated downloader, or pytest tests have been implemented during this session so far.
