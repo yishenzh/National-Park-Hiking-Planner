@@ -99,10 +99,21 @@ I asked ChatGPT to guide the initial NPS API connection, help configure local AP
 - Retained the static HTML acquisition approach because the required name, distance, and duration for this example are present in the downloaded HTML rather than requiring JavaScript execution.
 - Continued to defer parsing and cleaning rules until more raw data are available. Difficulty and elevation gain were not present in this inspected table row; their availability elsewhere has not yet been established.
 
-### Current status and next steps
-- NPS API connectivity and the five-park metadata dataset have been verified.
-- The first official hiking webpage has been downloaded and committed; a representative static HTML trail record has been verified.
-- Next, design and implement a reproducible raw-data acquisition script, confirm the target webpage URLs, and download the remaining official hiking webpages. Other parks' HTML structures and overall field coverage have not yet been verified.
-- The final database schema, data cleaning rules, and planning algorithm remain open.
+### Follow-up discussion: first automated downloader implementation
 
-No application source code, automated downloader, or pytest tests have been implemented during this session so far.
+**Request:** I asked ChatGPT to start implementing the raw data acquisition module and to consult me about decisions requiring further requirements.
+
+**AI assistance and implementation:**
+- Checked the official hiking indexes and their linked regional pages for the five selected parks. Created `scripts/fetch_data.py` with an explicit initial list of 23 HTML URLs: eight for Yellowstone, seven for Yosemite, one for Mount Rainier, six for Zion, and one for Great Smoky Mountains.
+- Implemented retrieval of park metadata with the NPS API key read from the local environment or `.env`, basic response validation, raw response-body storage, source and UTC retrieval timestamp tracking, and per-source error handling.
+- Chose conservative implementation defaults: skip existing nonempty snapshots unless `--refresh` is supplied, use temporary files before replacing snapshots, keep credentials out of URLs, and make webpage requests sequentially with a short delay. Older manual snapshots have unknown retrieval timestamps. These defaults are proposed implementation choices and can be revised after student review.
+- Added `requirements.txt`, `.env.example`, README instructions, and ignore rules for Python caches and the local virtual environment.
+- Wrote six offline pytest tests for park-code validation, snapshot preservation, failed refreshes, raw-byte preservation and provenance, API authentication, and rejection of non-HTML responses.
+
+**Status and review:** ChatGPT committed the initial implementation and tests to GitHub. I have not yet run or reviewed the new code. The tests and live automated downloads have not been executed or verified. No actual API key was shared with ChatGPT. The URL list is an initial collection of indexes and regional pages, not a complete inventory of individual hiking activities. Yellowstone may require detail pages for distance and difficulty; Great Smoky Mountains may require another official data endpoint for its dynamically loaded list. The decision about collecting individual detail pages and dynamic content remains open. Data extraction, cleaning, normalization, exertion modeling, and route-combination optimization are still deferred.
+
+### Current status and next steps
+- NPS API connectivity, the five-park metadata dataset, and a representative Mount Rainier static HTML trail record have been verified manually.
+- The initial downloader and six offline tests have been implemented and committed, but not executed.
+- Next, run the tests and downloader in WSL, inspect the acquired pages and failures, and review the need for additional trail-detail sources.
+- The final database schema, data cleaning rules, and planning algorithm remain open.
