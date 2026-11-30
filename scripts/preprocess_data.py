@@ -13,7 +13,10 @@ import math
 from pathlib import Path
 import re
 
-from scripts.inspect_data import ROOT, PARKS, inspect
+from scripts.config import PROJECT_ROOT as ROOT, RAW_DIR, PROCESSED_DIR, REPORTS_DIR, PILOT_DIR, PILOT_CODES
+from scripts.inspect_data import inspect, source_park
+
+PARKS = PILOT_CODES
 
 SPEEDS = {"easy": (3.0, 2.0), "normal": (2.5, 1.5),
           "hard": (2.0, 1.0), "unknown": (2.5, 1.5)}
@@ -413,19 +416,19 @@ def validate(trails, park_codes):
             raise ValueError(f"Missing name or provenance: {key}")
 
 
-def build(raw_dir):
-    rows, warnings = inspect(raw_dir)
+def build(raw_dir, parks=None):
+    """Build against the supplied catalog; the legacy fixture format is supported."""
+    if parks is None:
+        raw_parks = json.loads((raw_dir / "parks.json").read_text(encoding="utf-8"))["data"]
+        parks = [{"park_code": p["parkCode"], "name": p["fullName"], "states": p["states"],
+                  "description": p["description"], "source_url": p["url"]} for p in raw_parks]
+    parks = sorted(parks, key=lambda p: p["park_code"])
+    codes = {p["park_code"] for p in parks}
+    if not codes or len(parks) != len(codes) or not all(codes):
+        raise ValueError("Empty or duplicate park catalog.")
+    rows, warnings = inspect(raw_dir, codes)
     if warnings:
         raise ValueError("Raw inspection warnings: " + "; ".join(warnings))
-    raw_parks = json.loads((raw_dir / "parks.json").read_text(encoding="utf-8"))["data"]
-    parks = sorted([
-        {"park_code": p["parkCode"], "name": p["fullName"], "states": p["states"],
-         "description": p["description"], "source_url": p["url"]}
-        for p in raw_parks if p["parkCode"] in PARKS
-    ], key=lambda p: p["park_code"])
-    codes = {p["park_code"] for p in parks}
-    if codes != set(PARKS) or len(parks) != len(codes):
-        raise ValueError("Park metadata does not match the configured five parks.")
     manifest = json.loads((raw_dir / "manifest.json").read_text(encoding="utf-8"))
     listing_sources = {}
     for path, meta in sorted(manifest.items()):
@@ -435,7 +438,7 @@ def build(raw_dir):
             url = doc["PageURL"]
             if isinstance(url, list):
                 url = url[0]
-            key = (path.split("/")[0], url.rsplit("/", 1)[-1])
+            key = (source_park(path), url.rsplit("/", 1)[-1])
             listing_sources.setdefault(key, []).append((path, meta))
     by_id, excluded = {}, []
     for row in rows:
@@ -480,16 +483,29 @@ def write_json(path, value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw-dir", type=Path, default=ROOT / "data" / "raw")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "data" / "processed")
+    parser.add_argument("--raw-dir", type=Path, default=RAW_DIR)
+    parser.add_argument("--output-dir", type=Path, default=None)
+    parser.add_argument("--report-dir", type=Path, default=None)
+    parser.add_argument("--pilot", action="store_true", help="Rebuild the pilot into a separate verification directory.")
     args = parser.parse_args()
-    if args.output_dir.resolve().is_relative_to(args.raw_dir.resolve()):
-        parser.error("Output directory cannot be inside raw data.")
-    parks, trails, report = build(args.raw_dir)
+    args.output_dir = args.output_dir or (PILOT_DIR / "verification" if args.pilot else PROCESSED_DIR)
+    args.report_dir = args.report_dir or (PILOT_DIR / "verification" if args.pilot else REPORTS_DIR)
+    for destination in (args.output_dir, args.report_dir):
+        if destination.resolve().is_relative_to(args.raw_dir.resolve()):
+            parser.error("Output directory cannot be inside raw data.")
+    if args.pilot:
+        catalog_path = PILOT_DIR / "parks.json"
+    else:
+        catalog_path = PROCESSED_DIR / "parks.json"
+    if not catalog_path.is_file():
+        parser.error("Park catalog missing; run fetch_parks first, or use --pilot.")
+    catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+    parks, trails, report = build(args.raw_dir, catalog)
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    args.report_dir.mkdir(parents=True, exist_ok=True)
     write_json(args.output_dir / "parks.json", parks)
     write_json(args.output_dir / "trails.json", trails)
-    write_json(args.output_dir / "preprocessing_report.json", report)
+    write_json(args.report_dir / "preprocessing_report.json", report)
     print(f"Source records: {report['source_records']}; standardized activities: {len(trails)}")
     print(f"Excluded source records: {len(report['excluded_source_records'])}")
     print("By park:", report["activities_by_park"])

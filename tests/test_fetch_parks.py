@@ -5,7 +5,7 @@ from unittest.mock import Mock
 
 import pytest
 
-from scripts import fetch_national_parks as national
+from scripts import fetch_parks as national
 
 
 ROSTER = b"""
@@ -114,12 +114,12 @@ def test_changed_api_total_fails():
 
 def test_offline_replay_uses_raw_snapshots_without_requests(tmp_path, monkeypatch):
     raw = tmp_path / "raw"
-    (raw / "parks_pages").mkdir(parents=True)
-    (raw / "national_park_system.html").write_bytes(ROSTER)
+    (raw / "parks" / "parks_pages").mkdir(parents=True)
+    (raw / "parks" / "national_park_system.html").write_bytes(ROSTER)
     pages = source_pages()
     for path, content in pages.items():
-        (raw / path).write_bytes(content)
-    manifest = {path: {} for path in ["national_park_system.html", *pages]}
+        (raw / "parks" / path).write_bytes(content)
+    manifest = {"parks/" + path: {} for path in ["national_park_system.html", *pages]}
     (raw / "manifest.json").write_text(json.dumps(manifest))
     session = Mock(side_effect=AssertionError("Offline replay must not use network"))
     monkeypatch.setattr(national.requests, "Session", session)

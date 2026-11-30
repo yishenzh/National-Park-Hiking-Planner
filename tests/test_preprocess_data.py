@@ -157,7 +157,7 @@ def test_build_excludes_unusable_distance_and_keeps_valid_activity(tmp_path, mon
     (tmp_path / "manifest.json").write_text("{}")
     valid = row("mora", distance="1 mile roundtrip")
     invalid = row("mora", "Missing Trail")
-    monkeypatch.setattr(preprocess_data, "inspect", lambda path: ([valid, invalid], []))
+    monkeypatch.setattr(preprocess_data, "inspect", lambda path, codes: ([valid, invalid], []))
     p, trails, report = build(tmp_path)
     assert len(p) == 5
     assert len(trails) == 1

@@ -1,6 +1,6 @@
-"""Acquire additional raw NPS hiking listings and linked activity pages.
+"""Acquire reviewed hiking pages, listings, and activity details.
 
-Run from the repository root: python3 -m scripts.fetch_supplementary
+Run from the repository root: python3 -m scripts.fetch_hiking
 No hiking attributes are normalized or estimated here.
 """
 
@@ -14,9 +14,9 @@ from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit
 
 import requests
 
-from scripts.fetch_data import (
-    RAW_DIR, REQUEST_DELAY, TIMEOUT, fetch_html, save_manifest, save_snapshot,
-)
+from scripts.config import RAW_DIR, PROCESSED_DIR, REQUEST_DELAY, TIMEOUT, PILOT_CODES
+from scripts.download_utils import fetch_html, save_manifest, save_snapshot
+from scripts.pilot_sources import HIKING_PAGES
 
 NPS_BASE = "https://www.nps.gov"
 YELLOWSTONE_REGIONS = (
@@ -128,14 +128,23 @@ def listing_links(content, expected_count):
     return links
 
 
-def run(refresh=False, raw_dir=RAW_DIR):
+def run(refresh=False, raw_dir=RAW_DIR, parks=None):
     """Acquire supplementary sources, preserving failures for student review."""
     manifest_path = raw_dir / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     if not isinstance(manifest, dict):
         raise ValueError("Expected a manifest JSON object.")
-    failures = 0
-    targets = {"yell": [], "zion": [], "grsm": []}
+    if parks is None:
+        catalog_path = raw_dir.parent / "processed" / "parks.json"
+        if not catalog_path.exists():
+            raise ValueError("Run fetch_parks first, or specify --parks for pilot acquisition.")
+        parks = [entry["park_code"] for entry in json.loads(catalog_path.read_text(encoding="utf-8"))]
+    parks = set(parks)
+    unsupported = sorted(parks - set(HIKING_PAGES))
+    if unsupported:
+        print("No reviewed acquisition adapters yet:", ", ".join(unsupported))
+    failures = len(unsupported)
+    targets = {code: [] for code in ("yell", "zion", "grsm") if code in parks}
 
     def failed(label, error):
         nonlocal failures
@@ -151,14 +160,23 @@ def run(refresh=False, raw_dir=RAW_DIR):
                     return fetch(session, url)
                 finally:
                     time.sleep(REQUEST_DELAY)
+            relative_path = Path("hiking") / relative_path
             save_snapshot(raw_dir, relative_path, url, download, manifest, refresh)
             save_manifest(raw_dir, manifest)
             return (raw_dir / relative_path).read_bytes()
 
-        for region in YELLOWSTONE_REGIONS:
+        for park in sorted(parks & set(HIKING_PAGES)):
+            for name, url in HIKING_PAGES[park].items():
+                path = Path(park) / (name + ".html")
+                try:
+                    acquire(path, url, fetch_html)
+                except (requests.RequestException, OSError, ValueError, TypeError) as error:
+                    failed(path, error)
+
+        for region in YELLOWSTONE_REGIONS if "yell" in parks else ():
             path = Path("yell") / (region + ".html")
             try:
-                links = discover_static_links((raw_dir / path).read_text(encoding="utf-8"))
+                links = discover_static_links((raw_dir / "hiking" / path).read_text(encoding="utf-8"))
                 if not links:
                     raise ValueError("No activity title links found.")
                 targets["yell"].extend(links)
@@ -167,8 +185,10 @@ def run(refresh=False, raw_dir=RAW_DIR):
                 failed(path, error)
 
         for source, names in DYNAMIC_LISTINGS.items():
+            if source.split("/")[0] not in parks:
+                continue
             try:
-                queries = discover_listing_queries((raw_dir / source).read_text(encoding="utf-8"))
+                queries = discover_listing_queries((raw_dir / "hiking" / source).read_text(encoding="utf-8"))
                 if len(queries) != len(names):
                     raise ValueError("Unexpected number of listing configurations.")
             except (OSError, ValueError, TypeError) as error:
@@ -202,9 +222,10 @@ def run(refresh=False, raw_dir=RAW_DIR):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true", help="Replace existing supplementary snapshots.")
+    parser.add_argument("--parks", nargs="+", help="Limit acquisition to selected park codes.")
     args = parser.parse_args()
     try:
-        return run(refresh=args.refresh)
+        return run(refresh=args.refresh, parks=args.parks)
     except (OSError, ValueError) as error:
         print(f"Supplementary acquisition could not start: {error}")
         return 1

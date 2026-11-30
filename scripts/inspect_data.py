@@ -11,8 +11,18 @@ import json
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parents[1]
-PARKS = ("yell", "yose", "mora", "zion", "grsm")
+from scripts.config import PROJECT_ROOT as ROOT, RAW_DIR, REPORTS_DIR, PILOT_DIR, PILOT_CODES
+
+PARKS = PILOT_CODES
+
+
+def logical_hiking_path(path):
+    """Return the park-relative portion of a raw hiking source path."""
+    return path.removeprefix("hiking/")
+
+
+def source_park(path):
+    return logical_hiking_path(path).split("/")[0]
 FIELDS = ("name", "park_code", "region", "distance", "trail_type",
           "difficulty", "elevation", "duration", "trailhead", "description", "source_url")
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
@@ -320,15 +330,19 @@ def section_records(park, path, url, root):
     return rows
 
 
-def inspect(raw_dir):
+def inspect(raw_dir, park_codes=None):
     manifest = json.loads((raw_dir / "manifest.json").read_text(encoding="utf-8"))
+    allowed = set(park_codes) if park_codes is not None else None
     listings, regions, warnings, rows = {}, {}, [], []
     def load(path):
         return (raw_dir / path).read_text(encoding="utf-8")
     for path in sorted(manifest):
+        park = source_park(path)
+        if allowed is not None and park not in allowed:
+            continue
         try:
             if "/listings/" in path:
-                park = path.split("/")[0]
+                park = source_park(path)
                 name = Path(path).stem
                 for doc in json.loads(load(path))["response"]["docs"]:
                     url = doc["PageURL"]
@@ -341,20 +355,21 @@ def inspect(raw_dir):
                     listings[key] = doc
                     if park == "zion":
                         regions[key] = "kolob_canyons" if name == "kolob_canyons" else "zion_canyon"
-            elif path.startswith("yell/") and "/details/" not in path and path != "yell/hiking.html":
+            elif logical_hiking_path(path).startswith("yell/") and "/details/" not in path and logical_hiking_path(path) != "yell/hiking.html":
                 for link in parse(load(path)).classes("ListingResults-titleLink"):
                     key = ("yell", link.attrs.get("href", "").rsplit("/", 1)[-1])
                     regions[key] = Path(path).stem
         except (OSError, ValueError, KeyError, TypeError) as exc:
             warnings.append(f"{path}: {exc}")
     for path, meta in sorted(manifest.items()):
-        park = path.split("/")[0]
-        if park not in PARKS:
+        park = source_park(path)
+        if allowed is not None and park not in allowed:
             continue
-        is_detail = "/details/" in path
-        is_table = path in ("mora/day_hiking.html", "yose/valley.html")
-        is_section = (park == "yose" and path not in ("yose/hiking.html", "yose/valley.html")
-                      or path in ("zion/east_rim.html", "zion/kolob_terrace.html", "zion/southwest_desert.html"))
+        logical = logical_hiking_path(path)
+        is_detail = "/details/" in logical
+        is_table = logical in ("mora/day_hiking.html", "yose/valley.html")
+        is_section = (park == "yose" and logical not in ("yose/hiking.html", "yose/valley.html")
+                      or logical in ("zion/east_rim.html", "zion/kolob_terrace.html", "zion/southwest_desert.html"))
         if not (is_detail or is_table or is_section):
             continue
         try:
@@ -378,9 +393,10 @@ def inspect(raw_dir):
     return rows, warnings
 
 
-def summarize(rows):
+def summarize(rows, park_codes=None):
     result = {}
-    for park in PARKS:
+    codes = park_codes if park_codes is not None else sorted({r["fields"]["park_code"]["evidence"] for r in rows})
+    for park in codes:
         group = [r for r in rows if r["fields"]["park_code"]["evidence"] == park]
         counts = {}
         for field in FIELDS:
@@ -390,9 +406,9 @@ def summarize(rows):
     return result
 
 
-def write_reports(out, rows, warnings):
+def write_reports(out, rows, warnings, park_codes=None):
     out.mkdir(parents=True, exist_ok=True)
-    summary = summarize(rows)
+    summary = summarize(rows, park_codes)
     report = {
         "definition": "Source-record evidence only; not validated trail count or final field coverage.",
         "statuses": {"explicit": "Structured or directly labeled evidence (may be ambiguous)",
@@ -422,13 +438,16 @@ def write_reports(out, rows, warnings):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw-dir", type=Path, default=ROOT / "data" / "raw")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "data" / "inspection")
+    parser.add_argument("--raw-dir", type=Path, default=RAW_DIR)
+    parser.add_argument("--output-dir", type=Path, default=None)
+    parser.add_argument("--pilot", action="store_true", help="Inspect only the five pilot parks.")
     args = parser.parse_args()
+    args.output_dir = args.output_dir or (PILOT_DIR / "reports" if args.pilot else REPORTS_DIR)
     if args.output_dir.resolve().is_relative_to(args.raw_dir.resolve()):
         parser.error("Inspection output must not be inside raw data.")
-    rows, warnings = inspect(args.raw_dir)
-    write_reports(args.output_dir, rows, warnings)
+    codes = PILOT_CODES if args.pilot else None
+    rows, warnings = inspect(args.raw_dir, codes)
+    write_reports(args.output_dir, rows, warnings, codes)
     return 1 if warnings else 0
 
 

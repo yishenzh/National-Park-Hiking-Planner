@@ -61,9 +61,9 @@ All source records originate from the National Park Service (NPS). Raw responses
 
 The raw hiking sources originate from the official park pages under [Yellowstone](https://www.nps.gov/yell/), [Yosemite](https://www.nps.gov/yose/), [Mount Rainier](https://www.nps.gov/mora/), [Zion](https://www.nps.gov/zion/), and [Great Smoky Mountains](https://www.nps.gov/grsm/). The exact source URLs and retrieval timestamps are recorded in `data/raw/manifest.json`, keyed by raw file path. Older snapshots without a known retrieval timestamp must not be assigned an invented date.
 
-The pilot acquisition script retrieves park metadata and 23 configured hiking HTML pages. The supplementary acquisition script discovers linked Yellowstone activities and reads the dynamic hiking listings of Zion and Great Smoky Mountains, saving listing responses and activity detail pages. The frozen pilot manifest contains 134 source entries: one park JSON response, 23 initial HTML pages, five listing JSON responses, and 105 detail HTML pages. A raw file is not necessarily equivalent to one activity.
+The original pilot acquired park metadata and 23 configured hiking HTML pages. The refactored `fetch_hiking` command integrates the reviewed regional seeds, linked Yellowstone activities, and dynamic listings of Zion and Great Smoky Mountains. The pilot metadata snapshot is archived; the same hiking files are now reused under `data/raw/hiking/`. The frozen pilot manifest contains 134 source entries: one park JSON response, 23 initial HTML pages, five listing JSON responses, and 105 detail HTML pages. A raw file is not necessarily equivalent to one activity.
 
-For nationwide park metadata, `scripts/fetch_national_parks.py` downloads the official [National Park System roster](https://www.nps.gov/aboutus/national-park-system.htm), extracts its National Parks designation section and checks the published heading count against the named entries. It then requests all pages of the parks API using `start` and `limit`, checks for missing pages, repeated codes and inconsistent totals, and joins roster codes to the API records. Unmatched roster codes are an error rather than silent exclusions. Raw HTML and original paginated JSON responses, together with a provenance manifest, are saved under `data/nationwide/raw/`. The metadata-only catalog and coverage report are saved under `data/nationwide/processed/`; the report preserves individual official park names even where API administrative codes are shared. These paths intentionally do not overwrite the pilot. The national hiking discovery, inspection and preprocessing extensions remain TBD. The nationwide script and offline test cases are implemented, but the live run has not yet been verified.
+For nationwide park metadata, `scripts/fetch_parks.py` downloads the official [National Park System roster](https://www.nps.gov/aboutus/national-park-system.htm), extracts its National Parks designation section and checks the published heading count against the named entries. It then requests all pages of the parks API using `start` and `limit`, checks for missing pages, repeated codes and inconsistent totals, and joins roster codes to the API records. Unmatched roster codes are an error rather than silent exclusions. Raw HTML and original paginated JSON responses, together with a provenance manifest, are saved under `data/raw/parks/`. The metadata-only catalog and coverage report are saved under `data/processed/`; the report preserves individual official park names even where API administrative codes are shared. The unified raw manifest is at `data/raw/manifest.json`; the national coverage report is at `data/reports/park_coverage.json`. These paths do not overwrite the archived pilot. The national hiking discovery, inspection and preprocessing extensions remain TBD. The nationwide script and offline test cases are implemented, but the live run has not yet been verified.
 
 The NPS API key is needed only for requests to the parks API. It is supplied locally via an environment variable or an ignored `.env` file, never committed. The saved raw data supports offline inspection and preprocessing without credentials.
 
@@ -71,10 +71,10 @@ The NPS API key is needed only for requests to the parks API. It is supplied loc
 
 | Stage | Implementation | Output |
 |---|---|---|
-| Pilot acquisition | `scripts/fetch_data.py` | Raw pilot park metadata and hiking pages |
-| Nationwide park catalog | `scripts/fetch_national_parks.py` | Official roster, paginated raw API responses, park catalog and coverage report |
+| Pilot acquisition | `scripts/fetch_hiking.py` | Raw pilot park metadata and hiking pages |
+| Nationwide park catalog | `scripts/fetch_parks.py` | Official roster, paginated raw API responses, park catalog and coverage report |
 | Nationwide hiking acquisition and preprocessing | TBD | National activity database |
-| Supplementary acquisition | `scripts/fetch_supplementary.py` | Raw listing and activity detail snapshots |
+| Supplementary acquisition | `scripts/fetch_hiking.py` | Raw listing and activity detail snapshots |
 | Inspection | `scripts/inspect_data.py` | Source-record evidence and field coverage |
 | Preprocessing | `scripts/preprocess_data.py` | Standardized JSON and exclusion report |
 | Domain objects and planner | TBD | TBD |
@@ -101,7 +101,7 @@ The parser combines general extraction rules with reviewed snapshot-specific rou
 
 ### 2.4 Standardized park schema
 
-Pilot `data/processed/parks.json` and nationwide metadata `data/nationwide/processed/parks.json` are JSON arrays with one record per included NPS administrative code. National roster coverage is tracked separately in `park_coverage.json`; individual park handling for shared codes is TBD.
+Pilot `data/pilot/parks.json` and nationwide metadata `data/processed/parks.json` are JSON arrays with one record per included NPS administrative code. National roster coverage is tracked separately in `park_coverage.json`; individual park handling for shared codes is TBD.
 
 | Field | Type | Contract |
 |---|---|---|
@@ -113,7 +113,7 @@ Pilot `data/processed/parks.json` and nationwide metadata `data/nationwide/proce
 
 ### 2.5 Standardized activity schema
 
-`data/processed/trails.json` is a JSON array sorted by trail ID. Field names and types reflect the implemented preprocessor.
+The formal `data/processed/trails.json` and archived pilot `data/pilot/trails.json` are JSON arrays sorted by trail ID. Field names and types reflect the implemented preprocessor.
 
 | Field | Type | Contract |
 |---|---|---|
@@ -163,14 +163,14 @@ The number of activities can exceed the number of retained source records becaus
 From the repository root, with dependencies installed:
 
 ```bash
-python3 -m scripts.inspect_data
-python3 -m scripts.preprocess_data
+python3 -m scripts.inspect_data --pilot
+python3 -m scripts.preprocess_data --pilot
 python3 -m pytest -q
 ```
 
-The first command is optional. Preprocessing writes `parks.json`, `trails.json`, and `preprocessing_report.json` under `data/processed/`. The report records counts, excluded source records, reasons, distance evidence, and limitations. See README.md for setup and acquisition instructions. The raw snapshots are the reproducible data basis for the frozen pilot; changing them may invalidate reviewed exceptions and counts.
+The first command is optional. Pilot replay writes the three files under `data/pilot/verification/`; formal preprocessing writes `parks.json` and `trails.json` under `data/processed/` and the report under `data/reports/`. The report records counts, excluded source records, reasons, distance evidence, and limitations. See README.md for setup and acquisition instructions. The raw snapshots are the reproducible data basis for the frozen pilot; changing them may invalidate reviewed exceptions and counts.
 
-For the nationwide metadata catalog, run `python3 -m scripts.fetch_national_parks` from the repository root with a local API key for initial acquisition. Subsequent runs reuse the saved raw batch offline; `--refresh` requests a new roster and API batch. The nationwide coverage report must be reviewed before expanding the hiking pipeline. Actual nationwide metadata and activity counts are TBD.
+For the nationwide metadata catalog, run `python3 -m scripts.fetch_parks` from the repository root with a local API key for initial acquisition. Subsequent runs reuse the saved raw batch offline; `--refresh` requests a new roster and API batch. The nationwide coverage report must be reviewed before expanding the hiking pipeline. Actual nationwide metadata and activity counts are TBD.
 
 ## 3. Time model and time budget
 
@@ -252,7 +252,7 @@ The project will provide at least three distinct interaction modes, at least one
 
 ## 9. Tests and evaluation
 
-The project uses pytest. Acquisition, inspection, and preprocessing tests are designed to run offline using fixtures, mock responses, or temporary files. The pilot has 37 written test cases. Eight additional offline tests cover national roster membership and shared codes, pagination, coverage validation, and offline reuse. The full 45-case suite has not yet been confirmed passing.
+The project uses pytest. Acquisition, inspection, and preprocessing tests are designed to run offline using fixtures, mock responses, or temporary files. The pilot has 37 written test cases. Eight additional offline tests cover national roster membership and shared codes, pagination, coverage validation, and offline reuse. The refactor retires two pilot-only API tests superseded by national catalog tests and adds two layout/integration tests (including full pilot replay). The full suite has not yet been confirmed passing.
 
 Implemented test coverage includes raw acquisition and response handling, source inspection, nested-table traversal, distance conversion, complete-loop recognition, rejection of partial distances, applicable time interpretation, difficulty fallback, official and estimated duration calculations, variant grouping, duplicate provenance, snapshot access classification, and invalid-record rejection.
 
@@ -273,6 +273,8 @@ Access status is historical snapshot evidence, not real-time clearance to hike. 
 The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval has not yet been verified; nationwide hiking acquisition, inspection and preprocessing, user-facing recommendations, exertion scoring, domain classes, optimization, evaluation, and interaction modes remain to be completed.
 
 ## 12. Outstanding decisions
+
+The repository uses a unified raw/processed/reports layout and one set of processing scripts. The original pilot database is archived at `data/pilot/`, with a separate generated verification directory. The unified manifest references physical raw paths; the archived pilot retains historical relative paths, now resolved under `data/raw/hiking/`. The new `fetch_hiking --parks ...` command supports the reviewed five park seeds only; other park codes are explicitly reported as unsupported rather than silently skipped. Nationwide detail extraction and broader regional page templates are still TBD.
 
 - TBD: nationwide hiking-source discovery, extraction and preprocessing, data coverage evaluation, and shared administrative code handling. Confirm the nationwide catalog run before proceeding.
 

@@ -1,6 +1,6 @@
 """Acquire the nationwide National Park catalog, independently of the pilot.
 
-Run from the repository root: python3 -m scripts.fetch_national_parks
+Run from the repository root: python3 -m scripts.fetch_parks
 Official roster establishes membership; the NPS parks API supplies metadata.
 No hiking pages are downloaded by this stage.
 """
@@ -16,10 +16,10 @@ from urllib.parse import urlencode, urljoin, urlsplit
 import requests
 from dotenv import load_dotenv
 
-from scripts.fetch_data import PROJECT_ROOT, PARKS_URL, TIMEOUT, fetch_html, write_atomic
+from scripts.config import PROJECT_ROOT, DATA_DIR, PARKS_URL, TIMEOUT
+from scripts.download_utils import fetch_html, write_atomic
 from scripts.inspect_data import parse
 
-NATIONWIDE_DIR = PROJECT_ROOT / "data" / "nationwide"
 ROSTER_URL = "https://www.nps.gov/aboutus/national-park-system.htm"
 PAGE_SIZE = 50
 HEADING = re.compile(r"National Parks\s*\(\s*(\d+)\s*\)", re.I)
@@ -173,18 +173,20 @@ def json_bytes(value):
     return (json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n").encode("utf-8")
 
 
-def run(root=NATIONWIDE_DIR, refresh=False):
+def run(root=DATA_DIR, refresh=False):
     """Reuse a completed raw batch by default; acquire a new batch on refresh."""
     raw = root / "raw"
     processed = root / "processed"
+    reports = root / "reports"
     manifest_path = raw / "manifest.json"
-    if manifest_path.exists() and not refresh:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if not isinstance(manifest, dict) or "national_park_system.html" not in manifest:
-            raise ValueError("Incomplete raw manifest; use --refresh.")
-        roster_content = (raw / "national_park_system.html").read_bytes()
-        pages = {path: (raw / path).read_bytes() for path in manifest
-                 if re.fullmatch(r"parks_pages/start_\d{6}\.json", path)}
+    prefix = "parks/"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    if not isinstance(manifest, dict):
+        raise ValueError("Expected a manifest JSON object.")
+    if prefix + "national_park_system.html" in manifest and not refresh:
+        roster_content = (raw / prefix / "national_park_system.html").read_bytes()
+        pages = {path[len(prefix):]: (raw / path).read_bytes() for path in manifest
+                 if re.fullmatch(r"parks/parks_pages/start_\d{6}\.json", path)}
         catalog, report = make_catalog(parse_roster(roster_content), pages)
     else:
         load_dotenv(PROJECT_ROOT / ".env")
@@ -197,14 +199,14 @@ def run(root=NATIONWIDE_DIR, refresh=False):
         catalog, report = make_catalog(roster, pages)
         # Validate the complete batch before replacing snapshots or catalog.
         snapshots["national_park_system.html"] = (roster_content, ROSTER_URL)
-        manifest = {}
+        manifest = {path: meta for path, meta in manifest.items() if not path.startswith(prefix)}
         retrieved_at = datetime.now(timezone.utc).isoformat()
         for path, (content, url) in snapshots.items():
-            write_atomic(raw / path, content)
-            manifest[path] = {"source_url": url, "retrieved_at": retrieved_at}
+            write_atomic(raw / prefix / path, content)
+            manifest[prefix + path] = {"source_url": url, "retrieved_at": retrieved_at}
         write_atomic(manifest_path, json_bytes(manifest))
     write_atomic(processed / "parks.json", json_bytes(catalog))
-    write_atomic(processed / "park_coverage.json", json_bytes(report))
+    write_atomic(reports / "park_coverage.json", json_bytes(report))
     print(f"Official National Parks: {report['official_national_parks']}")
     print(f"NPS API records scanned: {report['api_records_scanned']}")
     print(f"Catalog records (unique administrative codes): {report['catalog_records']}")

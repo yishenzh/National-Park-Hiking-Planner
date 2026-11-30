@@ -1,537 +1,533 @@
 {
-  "grsm/day_hikes.html": {
+  "hiking/grsm/day_hikes.html": {
     "retrieved_at": "2026-11-30T20:57:20.336273+00:00",
     "source_url": "https://www.nps.gov/grsm/planyourvisit/day-hikes.htm"
   },
-  "grsm/details/alum-cave-to-the-bluffs.htm": {
+  "hiking/grsm/details/alum-cave-to-the-bluffs.htm": {
     "retrieved_at": "2026-11-30T21:08:13.126263+00:00",
     "source_url": "https://www.nps.gov/thingstodo/alum-cave-to-the-bluffs.htm"
   },
-  "grsm/details/bradley-fork-trail-to-chasteen-creek-cascade.htm": {
+  "hiking/grsm/details/bradley-fork-trail-to-chasteen-creek-cascade.htm": {
     "retrieved_at": "2026-11-30T21:08:16.197277+00:00",
     "source_url": "https://www.nps.gov/thingstodo/bradley-fork-trail-to-chasteen-creek-cascade.htm"
   },
-  "grsm/details/charlies-bunion-via-appalachian-trail.htm": {
+  "hiking/grsm/details/charlies-bunion-via-appalachian-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:15.174010+00:00",
     "source_url": "https://www.nps.gov/thingstodo/charlies-bunion-via-appalachian-trail.htm"
   },
-  "grsm/details/goldmine-loop.htm": {
+  "hiking/grsm/details/goldmine-loop.htm": {
     "retrieved_at": "2026-11-30T21:08:25.417155+00:00",
     "source_url": "https://www.nps.gov/thingstodo/goldmine-loop.htm"
   },
-  "grsm/details/hike-cooper-road-trail.htm": {
+  "hiking/grsm/details/hike-cooper-road-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:19.271153+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-cooper-road-trail.htm"
   },
-  "grsm/details/hike-cove-hardwood-trail.htm": {
+  "hiking/grsm/details/hike-cove-hardwood-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:20.296329+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-cove-hardwood-trail.htm"
   },
-  "grsm/details/hike-deep-creek-trail-to-indian-creek-falls.htm": {
+  "hiking/grsm/details/hike-deep-creek-trail-to-indian-creek-falls.htm": {
     "retrieved_at": "2026-11-30T21:08:21.320700+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-deep-creek-trail-to-indian-creek-falls.htm"
   },
-  "grsm/details/hike-kephart-prong.htm": {
+  "hiking/grsm/details/hike-kephart-prong.htm": {
     "retrieved_at": "2026-11-30T21:08:29.514408+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-kephart-prong.htm"
   },
-  "grsm/details/hike-on-chestnut-top-trail.htm": {
+  "hiking/grsm/details/hike-on-chestnut-top-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:17.224031+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-on-chestnut-top-trail.htm"
   },
-  "grsm/details/hike-porters-creek.htm": {
+  "hiking/grsm/details/hike-porters-creek.htm": {
     "retrieved_at": "2026-11-30T21:08:42.879392+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-porters-creek.htm"
   },
-  "grsm/details/hike-ramsey-cascades.htm": {
+  "hiking/grsm/details/hike-ramsey-cascades.htm": {
     "retrieved_at": "2026-11-30T21:08:44.929724+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-ramsey-cascades.htm"
   },
-  "grsm/details/hike-schoolhouse-gap-trail.htm": {
+  "hiking/grsm/details/hike-schoolhouse-gap-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:45.954469+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-schoolhouse-gap-trail.htm"
   },
-  "grsm/details/hike-smokemont-nature-trail.htm": {
+  "hiking/grsm/details/hike-smokemont-nature-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:46.982392+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-smokemont-nature-trail.htm"
   },
-  "grsm/details/hike-the-deep-creek-waterfalls-loop.htm": {
+  "hiking/grsm/details/hike-the-deep-creek-waterfalls-loop.htm": {
     "retrieved_at": "2026-11-30T21:08:22.344566+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-the-deep-creek-waterfalls-loop.htm"
   },
-  "grsm/details/hike-the-finley-cane-bote-mountain-lead-cove-loop.htm": {
+  "hiking/grsm/details/hike-the-finley-cane-bote-mountain-lead-cove-loop.htm": {
     "retrieved_at": "2026-11-30T21:08:23.368236+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-the-finley-cane-bote-mountain-lead-cove-loop.htm"
   },
-  "grsm/details/hike-the-gatlinburg-trail.htm": {
+  "hiking/grsm/details/hike-the-gatlinburg-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:24.392513+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-the-gatlinburg-trail.htm"
   },
-  "grsm/details/hike-the-little-river-cucumber-gap-jakes-creek-loop.htm": {
+  "hiking/grsm/details/hike-the-little-river-cucumber-gap-jakes-creek-loop.htm": {
     "retrieved_at": "2026-11-30T21:08:33.610120+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-the-little-river-cucumber-gap-jakes-creek-loop.htm"
   },
-  "grsm/details/hike-the-oconaluftee-river-trail.htm": {
+  "hiking/grsm/details/hike-the-oconaluftee-river-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:41.856538+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-the-oconaluftee-river-trail.htm"
   },
-  "grsm/details/hike-to-abrams-falls.htm": {
+  "hiking/grsm/details/hike-to-abrams-falls.htm": {
     "retrieved_at": "2026-11-30T21:08:12.101272+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-to-abrams-falls.htm"
   },
-  "grsm/details/hike-to-andrews-bald.htm": {
+  "hiking/grsm/details/hike-to-andrews-bald.htm": {
     "retrieved_at": "2026-11-30T21:08:14.150776+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-to-andrews-bald.htm"
   },
-  "grsm/details/hike-to-chimney-tops-overlook.htm": {
+  "hiking/grsm/details/hike-to-chimney-tops-overlook.htm": {
     "retrieved_at": "2026-11-30T21:08:18.248001+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-to-chimney-tops-overlook.htm"
   },
-  "grsm/details/hike-to-grotto-falls.htm": {
+  "hiking/grsm/details/hike-to-grotto-falls.htm": {
     "retrieved_at": "2026-11-30T21:08:26.442118+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-to-grotto-falls.htm"
   },
-  "grsm/details/hike-to-hen-wallow-falls.htm": {
+  "hiking/grsm/details/hike-to-hen-wallow-falls.htm": {
     "retrieved_at": "2026-11-30T21:08:27.466999+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-to-hen-wallow-falls.htm"
   },
-  "grsm/details/hike-to-laurel-falls.htm": {
+  "hiking/grsm/details/hike-to-laurel-falls.htm": {
     "retrieved_at": "2026-11-30T21:08:31.562330+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-to-laurel-falls.htm"
   },
-  "grsm/details/hike-to-lynn-camp-prong-cascades.htm": {
+  "hiking/grsm/details/hike-to-lynn-camp-prong-cascades.htm": {
     "retrieved_at": "2026-11-30T21:08:35.657076+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-to-lynn-camp-prong-cascades.htm"
   },
-  "grsm/details/hike-to-rainbow-falls.htm": {
+  "hiking/grsm/details/hike-to-rainbow-falls.htm": {
     "retrieved_at": "2026-11-30T21:08:43.905195+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-to-rainbow-falls.htm"
   },
-  "grsm/details/hike-west-prong-trail.htm": {
+  "hiking/grsm/details/hike-west-prong-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:51.125402+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-west-prong-trail.htm"
   },
-  "grsm/details/kuwohi.htm": {
+  "hiking/grsm/details/kuwohi.htm": {
     "retrieved_at": "2026-11-30T21:08:30.538609+00:00",
     "source_url": "https://www.nps.gov/thingstodo/kuwohi.htm"
   },
-  "grsm/details/leconte-via-alum-cave-trail.htm": {
+  "hiking/grsm/details/leconte-via-alum-cave-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:36.682482+00:00",
     "source_url": "https://www.nps.gov/thingstodo/leconte-via-alum-cave-trail.htm"
   },
-  "grsm/details/leconte-via-appalachian-trail-boulevard-trail.htm": {
+  "hiking/grsm/details/leconte-via-appalachian-trail-boulevard-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:37.705964+00:00",
     "source_url": "https://www.nps.gov/thingstodo/leconte-via-appalachian-trail-boulevard-trail.htm"
   },
-  "grsm/details/leconte-via-bullhead-trail.htm": {
+  "hiking/grsm/details/leconte-via-bullhead-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:38.729043+00:00",
     "source_url": "https://www.nps.gov/thingstodo/leconte-via-bullhead-trail.htm"
   },
-  "grsm/details/leconte-via-rainbow-falls-trail.htm": {
+  "hiking/grsm/details/leconte-via-rainbow-falls-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:39.750829+00:00",
     "source_url": "https://www.nps.gov/thingstodo/leconte-via-rainbow-falls-trail.htm"
   },
-  "grsm/details/leconte-via-trillium-gap-trail.htm": {
+  "hiking/grsm/details/leconte-via-trillium-gap-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:40.774041+00:00",
     "source_url": "https://www.nps.gov/thingstodo/leconte-via-trillium-gap-trail.htm"
   },
-  "grsm/details/little-greenbrier-school-and-walker-homesite.htm": {
+  "hiking/grsm/details/little-greenbrier-school-and-walker-homesite.htm": {
     "retrieved_at": "2026-11-30T21:08:32.586111+00:00",
     "source_url": "https://www.nps.gov/thingstodo/little-greenbrier-school-and-walker-homesite.htm"
   },
-  "grsm/details/look-rock-tower-trail.htm": {
+  "hiking/grsm/details/look-rock-tower-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:34.633292+00:00",
     "source_url": "https://www.nps.gov/thingstodo/look-rock-tower-trail.htm"
   },
-  "grsm/details/steve-woody-house.htm": {
+  "hiking/grsm/details/steve-woody-house.htm": {
     "retrieved_at": "2026-11-30T21:08:48.052169+00:00",
     "source_url": "https://www.nps.gov/thingstodo/steve-woody-house.htm"
   },
-  "grsm/details/twentymile-cascade.htm": {
+  "hiking/grsm/details/twentymile-cascade.htm": {
     "retrieved_at": "2026-11-30T21:08:50.099711+00:00",
     "source_url": "https://www.nps.gov/thingstodo/twentymile-cascade.htm"
   },
-  "grsm/details/walk-sugarlands-valley-nature-trail.htm": {
+  "hiking/grsm/details/walk-sugarlands-valley-nature-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:49.077010+00:00",
     "source_url": "https://www.nps.gov/thingstodo/walk-sugarlands-valley-nature-trail.htm"
   },
-  "grsm/details/walk-to-john-oliver-cabin.htm": {
+  "hiking/grsm/details/walk-to-john-oliver-cabin.htm": {
     "retrieved_at": "2026-11-30T21:08:28.491568+00:00",
     "source_url": "https://www.nps.gov/thingstodo/walk-to-john-oliver-cabin.htm"
   },
-  "grsm/listings/day_hikes.json": {
+  "hiking/grsm/listings/day_hikes.json": {
     "retrieved_at": "2026-11-30T21:07:03.324423+00:00",
     "source_url": "https://www.nps.gov/solr/?q=csPageID%3A%287762377%5E39+OR+7763971%5E38+OR+7926337%5E37+OR+7764271%5E36+OR+7764249%5E35+OR+7925411%5E34+OR+7928087%5E33+OR+8056710%5E32+OR+8058530%5E31+OR+8080824%5E30+OR+7925398%5E29+OR+8058633%5E28+OR+7926367%5E27+OR+7942288%5E26+OR+7926394%5E25+OR+7928109%5E24+OR+7926407%5E23+OR+7925332%5E22+OR+7925482%5E21+OR+7926423%5E20+OR+7925372%5E19+OR+7926437%5E18+OR+7764317%5E17+OR+7925389%5E16+OR+7926460%5E15+OR+7926469%5E14+OR+7926486%5E13+OR+7926495%5E12+OR+7926505%5E11+OR+7926519%5E10+OR+7973115%5E9+OR+7928021%5E8+OR+7925269%5E7+OR+8080850%5E6+OR+8080878%5E5+OR+7928048%5E4+OR+7928070%5E3+OR+7942417%5E2+OR+8080956%5E1%29&fl=Title%2CAbstract%2CSubtype%2CParks%2COrganizations%2CSites_Item%2CImage_URL%2CImage_Alt_Text%2CDuration%2CTopics%2CActivities%2CActivity_Fee%2CReservations%2CAge%2CPets%2CLocation%2CSeason%2CTime_Of_Day%2CPageURL&defType=edismax&sort=score+desc&start=0&fq=%28Category%3A%22Articles%22+OR+Category%3A%22Trip+Ideas%22+OR+Category%3A%22News%22+OR+Category%3A%22Teacher+Resources%22+OR+Category%3A%22Trip+Ideas%22%29+AND+Type%3A%22Things+To+Do%22+AND+-Allow_Listing_Display%3Afalse&rows=39&wt=json"
   },
-  "mora/day_hiking.html": {
+  "hiking/mora/day_hiking.html": {
     "retrieved_at": null,
     "source_url": "https://www.nps.gov/mora/planyourvisit/day-hiking-at-mount-rainier.htm"
   },
-  "parks.json": {
-    "retrieved_at": null,
-    "source_url": "https://developer.nps.gov/api/v1/parks?parkCode=yell,yose,mora,zion,grsm&limit=50"
-  },
-  "yell/canyon.html": {
+  "hiking/yell/canyon.html": {
     "retrieved_at": "2026-11-30T20:56:45.309140+00:00",
     "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-canyon-area.htm"
   },
-  "yell/details/forces-of-the-northern-range-self-guided-trail.htm": {
+  "hiking/yell/details/forces-of-the-northern-range-self-guided-trail.htm": {
     "retrieved_at": "2026-11-30T21:07:25.928380+00:00",
     "source_url": "https://www.nps.gov/thingstodo/forces-of-the-northern-range-self-guided-trail.htm"
   },
-  "yell/details/yell-mammoth-hot-springs-trails.htm": {
+  "hiking/yell/details/yell-mammoth-hot-springs-trails.htm": {
     "retrieved_at": "2026-11-30T21:07:27.977415+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-mammoth-hot-springs-trails.htm"
   },
-  "yell/details/yell-mud-volcano-trails.htm": {
+  "hiking/yell/details/yell-mud-volcano-trails.htm": {
     "retrieved_at": "2026-11-30T21:07:15.675896+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-mud-volcano-trails.htm"
   },
-  "yell/details/yell-trail-avalanche-peak.htm": {
+  "hiking/yell/details/yell-trail-avalanche-peak.htm": {
     "retrieved_at": "2026-11-30T21:07:13.574117+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-avalanche-peak.htm"
   },
-  "yell/details/yell-trail-beaver-ponds.htm": {
+  "hiking/yell/details/yell-trail-beaver-ponds.htm": {
     "retrieved_at": "2026-11-30T21:07:22.846880+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-beaver-ponds.htm"
   },
-  "yell/details/yell-trail-blacktail-deer-creek-to-yellowstone-river.htm": {
+  "hiking/yell/details/yell-trail-blacktail-deer-creek-to-yellowstone-river.htm": {
     "retrieved_at": "2026-11-30T21:07:23.869617+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-blacktail-deer-creek-to-yellowstone-river.htm"
   },
-  "yell/details/yell-trail-bunsen-peak.htm": {
+  "hiking/yell/details/yell-trail-bunsen-peak.htm": {
     "retrieved_at": "2026-11-30T21:07:24.893584+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-bunsen-peak.htm"
   },
-  "yell/details/yell-trail-cascade-lake.htm": {
+  "hiking/yell/details/yell-trail-cascade-lake.htm": {
     "retrieved_at": "2026-11-30T21:07:04.350129+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-cascade-lake.htm"
   },
-  "yell/details/yell-trail-chittdenden-road-mount-washburn.htm": {
+  "hiking/yell/details/yell-trail-chittdenden-road-mount-washburn.htm": {
     "retrieved_at": "2026-11-30T21:07:05.373921+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-chittdenden-road-mount-washburn.htm"
   },
-  "yell/details/yell-trail-delacy-creek.htm": {
+  "hiking/yell/details/yell-trail-delacy-creek.htm": {
     "retrieved_at": "2026-11-30T21:07:51.623616+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-delacy-creek.htm"
   },
-  "yell/details/yell-trail-duck-lake.htm": {
+  "hiking/yell/details/yell-trail-duck-lake.htm": {
     "retrieved_at": "2026-11-30T21:07:48.552043+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-duck-lake.htm"
   },
-  "yell/details/yell-trail-dunraven-pass-mount-washburn.htm": {
+  "hiking/yell/details/yell-trail-dunraven-pass-mount-washburn.htm": {
     "retrieved_at": "2026-11-30T21:07:06.406753+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-dunraven-pass-mount-washburn.htm"
   },
-  "yell/details/yell-trail-elephant-back-mountain.htm": {
+  "hiking/yell/details/yell-trail-elephant-back-mountain.htm": {
     "retrieved_at": "2026-11-30T21:07:14.597603+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-elephant-back-mountain.htm"
   },
-  "yell/details/yell-trail-fairy-falls.htm": {
+  "hiking/yell/details/yell-trail-fairy-falls.htm": {
     "retrieved_at": "2026-11-30T21:07:33.120404+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-fairy-falls.htm"
   },
-  "yell/details/yell-trail-garnet-hill.htm": {
+  "hiking/yell/details/yell-trail-garnet-hill.htm": {
     "retrieved_at": "2026-11-30T21:07:41.380927+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-garnet-hill.htm"
   },
-  "yell/details/yell-trail-grand-prismatic-overlook.htm": {
+  "hiking/yell/details/yell-trail-grand-prismatic-overlook.htm": {
     "retrieved_at": "2026-11-30T21:07:36.254710+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-grand-prismatic-overlook.htm"
   },
-  "yell/details/yell-trail-grebe-lake.htm": {
+  "hiking/yell/details/yell-trail-grebe-lake.htm": {
     "retrieved_at": "2026-11-30T21:07:07.431993+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-grebe-lake.htm"
   },
-  "yell/details/yell-trail-harlequin-lake.htm": {
+  "hiking/yell/details/yell-trail-harlequin-lake.htm": {
     "retrieved_at": "2026-11-30T21:07:20.797705+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-harlequin-lake.htm"
   },
-  "yell/details/yell-trail-hellroaring.htm": {
+  "hiking/yell/details/yell-trail-hellroaring.htm": {
     "retrieved_at": "2026-11-30T21:07:42.406269+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-hellroaring.htm"
   },
-  "yell/details/yell-trail-howard-eaton-canyon.htm": {
+  "hiking/yell/details/yell-trail-howard-eaton-canyon.htm": {
     "retrieved_at": "2026-11-30T21:07:08.455442+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-howard-eaton-canyon.htm"
   },
-  "yell/details/yell-trail-howard-eaton-old-faithful.htm": {
+  "hiking/yell/details/yell-trail-howard-eaton-old-faithful.htm": {
     "retrieved_at": "2026-11-30T21:07:34.194921+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-howard-eaton-old-faithful.htm"
   },
-  "yell/details/yell-trail-lava-creek.htm": {
+  "hiking/yell/details/yell-trail-lava-creek.htm": {
     "retrieved_at": "2026-11-30T21:07:26.952487+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-lava-creek.htm"
   },
-  "yell/details/yell-trail-lewis-river-channel-dogshead.htm": {
+  "hiking/yell/details/yell-trail-lewis-river-channel-dogshead.htm": {
     "retrieved_at": "2026-11-30T21:07:49.574558+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-lewis-river-channel-dogshead.htm"
   },
-  "yell/details/yell-trail-lone-star-geyser.htm": {
+  "hiking/yell/details/yell-trail-lone-star-geyser.htm": {
     "retrieved_at": "2026-11-30T21:07:37.278087+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-lone-star-geyser.htm"
   },
-  "yell/details/yell-trail-lost-lake.htm": {
+  "hiking/yell/details/yell-trail-lost-lake.htm": {
     "retrieved_at": "2026-11-30T21:07:43.430236+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-lost-lake.htm"
   },
-  "yell/details/yell-trail-mallard-lake.htm": {
+  "hiking/yell/details/yell-trail-mallard-lake.htm": {
     "retrieved_at": "2026-11-30T21:07:38.302777+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-mallard-lake.htm"
   },
-  "yell/details/yell-trail-mount-washburn-spur.htm": {
+  "hiking/yell/details/yell-trail-mount-washburn-spur.htm": {
     "retrieved_at": "2026-11-30T21:07:09.478569+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-mount-washburn-spur.htm"
   },
-  "yell/details/yell-trail-mystic-falls.htm": {
+  "hiking/yell/details/yell-trail-mystic-falls.htm": {
     "retrieved_at": "2026-11-30T21:07:39.327674+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-mystic-falls.htm"
   },
-  "yell/details/yell-trail-natural-bridge.htm": {
+  "hiking/yell/details/yell-trail-natural-bridge.htm": {
     "retrieved_at": "2026-11-30T21:07:16.701704+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-natural-bridge.htm"
   },
-  "yell/details/yell-trail-observation-peak.htm": {
+  "hiking/yell/details/yell-trail-observation-peak.htm": {
     "retrieved_at": "2026-11-30T21:07:10.501815+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-observation-peak.htm"
   },
-  "yell/details/yell-trail-observation-point.htm": {
+  "hiking/yell/details/yell-trail-observation-point.htm": {
     "retrieved_at": "2026-11-30T21:07:40.353262+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-observation-point.htm"
   },
-  "yell/details/yell-trail-osprey-falls.htm": {
+  "hiking/yell/details/yell-trail-osprey-falls.htm": {
     "retrieved_at": "2026-11-30T21:07:29.001867+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-osprey-falls.htm"
   },
-  "yell/details/yell-trail-pelican-creek.htm": {
+  "hiking/yell/details/yell-trail-pelican-creek.htm": {
     "retrieved_at": "2026-11-30T21:07:17.724378+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-pelican-creek.htm"
   },
-  "yell/details/yell-trail-pelican-valley.htm": {
+  "hiking/yell/details/yell-trail-pelican-valley.htm": {
     "retrieved_at": "2026-11-30T21:07:18.750521+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-pelican-valley.htm"
   },
-  "yell/details/yell-trail-purple-mountain.htm": {
+  "hiking/yell/details/yell-trail-purple-mountain.htm": {
     "retrieved_at": "2026-11-30T21:07:21.822153+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-purple-mountain.htm"
   },
-  "yell/details/yell-trail-rescue-creek.htm": {
+  "hiking/yell/details/yell-trail-rescue-creek.htm": {
     "retrieved_at": "2026-11-30T21:07:30.025440+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-rescue-creek.htm"
   },
-  "yell/details/yell-trail-ribbon-lake.htm": {
+  "hiking/yell/details/yell-trail-ribbon-lake.htm": {
     "retrieved_at": "2026-11-30T21:07:11.527476+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-ribbon-lake.htm"
   },
-  "yell/details/yell-trail-riddle-lake.htm": {
+  "hiking/yell/details/yell-trail-riddle-lake.htm": {
     "retrieved_at": "2026-11-30T21:07:50.598420+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-riddle-lake.htm"
   },
-  "yell/details/yell-trail-sentinel-meadows.htm": {
+  "hiking/yell/details/yell-trail-sentinel-meadows.htm": {
     "retrieved_at": "2026-11-30T21:07:35.218915+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-sentinel-meadows.htm"
   },
-  "yell/details/yell-trail-sepulcher-mountain.htm": {
+  "hiking/yell/details/yell-trail-sepulcher-mountain.htm": {
     "retrieved_at": "2026-11-30T21:07:31.064839+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-sepulcher-mountain.htm"
   },
-  "yell/details/yell-trail-seven-mile-hole.htm": {
+  "hiking/yell/details/yell-trail-seven-mile-hole.htm": {
     "retrieved_at": "2026-11-30T21:07:12.550342+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-seven-mile-hole.htm"
   },
-  "yell/details/yell-trail-slough-creek.htm": {
+  "hiking/yell/details/yell-trail-slough-creek.htm": {
     "retrieved_at": "2026-11-30T21:07:44.453556+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-slough-creek.htm"
   },
-  "yell/details/yell-trail-specimen-ridge-day-hike.htm": {
+  "hiking/yell/details/yell-trail-specimen-ridge-day-hike.htm": {
     "retrieved_at": "2026-11-30T21:07:45.478855+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-specimen-ridge-day-hike.htm"
   },
-  "yell/details/yell-trail-storm-point.htm": {
+  "hiking/yell/details/yell-trail-storm-point.htm": {
     "retrieved_at": "2026-11-30T21:07:19.774470+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-storm-point.htm"
   },
-  "yell/details/yell-trail-trout-lake.htm": {
+  "hiking/yell/details/yell-trail-trout-lake.htm": {
     "retrieved_at": "2026-11-30T21:07:46.502200+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-trout-lake.htm"
   },
-  "yell/details/yell-trail-west-thumb-geyser-basin.htm": {
+  "hiking/yell/details/yell-trail-west-thumb-geyser-basin.htm": {
     "retrieved_at": "2026-11-30T21:07:52.646865+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-west-thumb-geyser-basin.htm"
   },
-  "yell/details/yell-trail-wraith-falls.htm": {
+  "hiking/yell/details/yell-trail-wraith-falls.htm": {
     "retrieved_at": "2026-11-30T21:07:32.095117+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-wraith-falls.htm"
   },
-  "yell/details/yell-trail-yellowstone-lake-overlook.htm": {
+  "hiking/yell/details/yell-trail-yellowstone-lake-overlook.htm": {
     "retrieved_at": "2026-11-30T21:07:53.669887+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-yellowstone-lake-overlook.htm"
   },
-  "yell/details/yell-trail-yellowstone-river-picnic-area.htm": {
+  "hiking/yell/details/yell-trail-yellowstone-river-picnic-area.htm": {
     "retrieved_at": "2026-11-30T21:07:47.528961+00:00",
     "source_url": "https://www.nps.gov/thingstodo/yell-trail-yellowstone-river-picnic-area.htm"
   },
-  "yell/grant.html": {
+  "hiking/yell/grant.html": {
     "retrieved_at": "2026-11-30T20:56:51.401194+00:00",
     "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-grant-area.htm"
   },
-  "yell/hiking.html": {
+  "hiking/yell/hiking.html": {
     "retrieved_at": "2026-11-30T20:56:44.292476+00:00",
     "source_url": "https://www.nps.gov/yell/planyourvisit/hiking.htm"
   },
-  "yell/lake.html": {
+  "hiking/yell/lake.html": {
     "retrieved_at": "2026-11-30T20:56:46.323436+00:00",
     "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-lake-area.htm"
   },
-  "yell/madison.html": {
+  "hiking/yell/madison.html": {
     "retrieved_at": "2026-11-30T20:56:47.340284+00:00",
     "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-madison-area.htm"
   },
-  "yell/mammoth.html": {
+  "hiking/yell/mammoth.html": {
     "retrieved_at": "2026-11-30T20:56:48.355439+00:00",
     "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-mammoth-area.htm"
   },
-  "yell/old_faithful.html": {
+  "hiking/yell/old_faithful.html": {
     "retrieved_at": "2026-11-30T20:56:49.371085+00:00",
     "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-old-faithful-area.htm"
   },
-  "yell/tower.html": {
+  "hiking/yell/tower.html": {
     "retrieved_at": "2026-11-30T20:56:50.386072+00:00",
     "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-tower-area.htm"
   },
-  "yose/crane_flat_white_wolf.html": {
+  "hiking/yose/crane_flat_white_wolf.html": {
     "retrieved_at": "2026-11-30T20:57:10.272766+00:00",
     "source_url": "https://home.nps.gov/yose/planyourvisit/whitewolf.htm"
   },
-  "yose/glacier_point.html": {
+  "hiking/yose/glacier_point.html": {
     "retrieved_at": "2026-11-30T20:57:00.279552+00:00",
     "source_url": "https://home.nps.gov/yose/planyourvisit/glacierhikes.htm"
   },
-  "yose/hetch_hetchy.html": {
+  "hiking/yose/hetch_hetchy.html": {
     "retrieved_at": "2026-11-30T20:57:07.427389+00:00",
     "source_url": "https://home.nps.gov/yose/planyourvisit/hetchhetchy.htm"
   },
-  "yose/hiking.html": {
+  "hiking/yose/hiking.html": {
     "retrieved_at": "2026-11-30T20:56:53.879865+00:00",
     "source_url": "https://home.nps.gov/yose/planyourvisit/hiking.htm"
   },
-  "yose/tuolumne_meadows.html": {
+  "hiking/yose/tuolumne_meadows.html": {
     "retrieved_at": "2026-11-30T20:57:13.218436+00:00",
     "source_url": "https://home.nps.gov/yose/planyourvisit/tmhikes.htm"
   },
-  "yose/valley.html": {
+  "hiking/yose/valley.html": {
     "retrieved_at": "2026-11-30T20:56:57.393429+00:00",
     "source_url": "https://home.nps.gov/yose/planyourvisit/valleyhikes.htm"
   },
-  "yose/wawona.html": {
+  "hiking/yose/wawona.html": {
     "retrieved_at": "2026-11-30T20:57:04.458671+00:00",
     "source_url": "https://home.nps.gov/yose/planyourvisit/wawonahikes.htm"
   },
-  "zion/details/hike-angels-landing.htm": {
+  "hiking/zion/details/hike-angels-landing.htm": {
     "retrieved_at": "2026-11-30T21:08:08.001331+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-angels-landing.htm"
   },
-  "zion/details/hike-canyon-overlook.htm": {
+  "hiking/zion/details/hike-canyon-overlook.htm": {
     "retrieved_at": "2026-11-30T21:08:02.883707+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-canyon-overlook.htm"
   },
-  "zion/details/hike-grotto-trail.htm": {
+  "hiking/zion/details/hike-grotto-trail.htm": {
     "retrieved_at": "2026-11-30T21:07:58.788435+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-grotto-trail.htm"
   },
-  "zion/details/hike-kayenta-trail.htm": {
+  "hiking/zion/details/hike-kayenta-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:03.907708+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-kayenta-trail.htm"
   },
-  "zion/details/hike-lower-emerald-pool-trail.htm": {
+  "hiking/zion/details/hike-lower-emerald-pool-trail.htm": {
     "retrieved_at": "2026-11-30T21:07:55.718353+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-lower-emerald-pool-trail.htm"
   },
-  "zion/details/hike-middle-emerald-pools-trail.htm": {
+  "hiking/zion/details/hike-middle-emerald-pools-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:00.836903+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-middle-emerald-pools-trail.htm"
   },
-  "zion/details/hike-pa-rus-trail.htm": {
+  "hiking/zion/details/hike-pa-rus-trail.htm": {
     "retrieved_at": "2026-11-30T21:07:54.695803+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-pa-rus-trail.htm"
   },
-  "zion/details/hike-riverside-walk.htm": {
+  "hiking/zion/details/hike-riverside-walk.htm": {
     "retrieved_at": "2026-11-30T21:07:56.741280+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-riverside-walk.htm"
   },
-  "zion/details/hike-sand-bench.htm": {
+  "hiking/zion/details/hike-sand-bench.htm": {
     "retrieved_at": "2026-11-30T21:08:04.932062+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-sand-bench.htm"
   },
-  "zion/details/hike-the-narrows.htm": {
+  "hiking/zion/details/hike-the-narrows.htm": {
     "retrieved_at": "2026-11-30T21:08:05.954910+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-the-narrows.htm"
   },
-  "zion/details/hike-to-scout-lookout.htm": {
+  "hiking/zion/details/hike-to-scout-lookout.htm": {
     "retrieved_at": "2026-11-30T21:08:06.977973+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-to-scout-lookout.htm"
   },
-  "zion/details/hike-upper-emerald-pools.htm": {
+  "hiking/zion/details/hike-upper-emerald-pools.htm": {
     "retrieved_at": "2026-11-30T21:08:01.860272+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-upper-emerald-pools.htm"
   },
-  "zion/details/hike-watchman-trail.htm": {
+  "hiking/zion/details/hike-watchman-trail.htm": {
     "retrieved_at": "2026-11-30T21:07:59.812920+00:00",
     "source_url": "https://www.nps.gov/thingstodo/hike-watchman-trail.htm"
   },
-  "zion/details/la-verkin-creek-trail-to-kolob-arch.htm": {
+  "hiking/zion/details/la-verkin-creek-trail-to-kolob-arch.htm": {
     "retrieved_at": "2026-11-30T21:08:11.072827+00:00",
     "source_url": "https://www.nps.gov/thingstodo/la-verkin-creek-trail-to-kolob-arch.htm"
   },
-  "zion/details/taylor-creek-trail.htm": {
+  "hiking/zion/details/taylor-creek-trail.htm": {
     "retrieved_at": "2026-11-30T21:08:10.048244+00:00",
     "source_url": "https://www.nps.gov/thingstodo/taylor-creek-trail.htm"
   },
-  "zion/details/timber-creek-overlook.htm": {
+  "hiking/zion/details/timber-creek-overlook.htm": {
     "retrieved_at": "2026-11-30T21:08:09.024718+00:00",
     "source_url": "https://www.nps.gov/thingstodo/timber-creek-overlook.htm"
   },
-  "zion/details/weeping-rock.htm": {
+  "hiking/zion/details/weeping-rock.htm": {
     "retrieved_at": "2026-11-30T21:07:57.764233+00:00",
     "source_url": "https://www.nps.gov/thingstodo/weeping-rock.htm"
   },
-  "zion/east_rim.html": {
+  "hiking/zion/east_rim.html": {
     "retrieved_at": "2026-11-30T20:57:18.301594+00:00",
     "source_url": "https://www.nps.gov/zion/planyourvisit/east-rim-wilderness-trail-descriptions.htm"
   },
-  "zion/hiking.html": {
+  "hiking/zion/hiking.html": {
     "retrieved_at": "2026-11-30T20:57:14.237063+00:00",
     "source_url": "https://www.nps.gov/zion/planyourvisit/hiking-in-zion.htm"
   },
-  "zion/kolob_canyons.html": {
+  "hiking/zion/kolob_canyons.html": {
     "retrieved_at": "2026-11-30T20:57:16.270251+00:00",
     "source_url": "https://www.nps.gov/zion/planyourvisit/kolob-canyons-wilderness-hiking-trails.htm"
   },
-  "zion/kolob_terrace.html": {
+  "hiking/zion/kolob_terrace.html": {
     "retrieved_at": "2026-11-30T20:57:17.286475+00:00",
     "source_url": "https://www.nps.gov/zion/planyourvisit/kolob-terrace-wilderness-trail-descriptions.htm"
   },
-  "zion/listings/easy.json": {
+  "hiking/zion/listings/easy.json": {
     "retrieved_at": "2026-11-30T21:06:59.053907+00:00",
     "source_url": "https://www.nps.gov/solr/?q=csPageID%3A%287120231%5E5+OR+7120405%5E4+OR+7120831%5E3+OR+7187866%5E2+OR+7121445%5E1%29&fl=Title%2CAbstract%2CSubtype%2CParks%2COrganizations%2CSites_Item%2CImage_URL%2CImage_Alt_Text%2CDuration%2CTopics%2CActivities%2CActivity_Fee%2CReservations%2CAge%2CPets%2CLocation%2CSeason%2CTime_Of_Day%2CPageURL&defType=edismax&sort=score+desc&start=0&fq=%28Category%3A%22Articles%22+OR+Category%3A%22Trip+Ideas%22+OR+Category%3A%22News%22+OR+Category%3A%22Teacher+Resources%22+OR+Category%3A%22Trip+Ideas%22%29+AND+Type%3A%22Things+To+Do%22+AND+-Allow_Listing_Display%3Afalse&rows=5&wt=json"
   },
-  "zion/listings/kolob_canyons.json": {
+  "hiking/zion/listings/kolob_canyons.json": {
     "retrieved_at": "2026-11-30T21:07:02.225513+00:00",
     "source_url": "https://www.nps.gov/solr/?q=csPageID%3A%287178062%5E3+OR+7177993%5E2+OR+7187701%5E1%29&fl=Title%2CAbstract%2CSubtype%2CParks%2COrganizations%2CSites_Item%2CImage_URL%2CImage_Alt_Text%2CDuration%2CTopics%2CActivities%2CActivity_Fee%2CReservations%2CAge%2CPets%2CLocation%2CSeason%2CTime_Of_Day%2CPageURL&defType=edismax&sort=score+desc&start=0&fq=%28Category%3A%22Articles%22+OR+Category%3A%22Trip+Ideas%22+OR+Category%3A%22News%22+OR+Category%3A%22Teacher+Resources%22+OR+Category%3A%22Trip+Ideas%22%29+AND+Type%3A%22Things+To+Do%22+AND+-Allow_Listing_Display%3Afalse&rows=3&wt=json"
   },
-  "zion/listings/moderate.json": {
+  "hiking/zion/listings/moderate.json": {
     "retrieved_at": "2026-11-30T21:07:00.112819+00:00",
     "source_url": "https://www.nps.gov/solr/?q=csPageID%3A%287119762%5E6+OR+7120345%5E5+OR+7124481%5E4+OR+7121494%5E3+OR+7124464%5E2+OR+7121592%5E1%29&fl=Title%2CAbstract%2CSubtype%2CParks%2COrganizations%2CSites_Item%2CImage_URL%2CImage_Alt_Text%2CDuration%2CTopics%2CActivities%2CActivity_Fee%2CReservations%2CAge%2CPets%2CLocation%2CSeason%2CTime_Of_Day%2CPageURL&defType=edismax&sort=score+desc&start=0&fq=%28Category%3A%22Articles%22+OR+Category%3A%22Trip+Ideas%22+OR+Category%3A%22News%22+OR+Category%3A%22Teacher+Resources%22+OR+Category%3A%22Trip+Ideas%22%29+AND+Type%3A%22Things+To+Do%22+AND+-Allow_Listing_Display%3Afalse&rows=6&wt=json"
   },
-  "zion/listings/strenuous.json": {
+  "hiking/zion/listings/strenuous.json": {
     "retrieved_at": "2026-11-30T21:07:01.168063+00:00",
     "source_url": "https://www.nps.gov/solr/?q=csPageID%3A%287124563%5E3+OR+7124522%5E2+OR+7124539%5E1%29&fl=Title%2CAbstract%2CSubtype%2CParks%2COrganizations%2CSites_Item%2CImage_URL%2CImage_Alt_Text%2CDuration%2CTopics%2CActivities%2CActivity_Fee%2CReservations%2CAge%2CPets%2CLocation%2CSeason%2CTime_Of_Day%2CPageURL&defType=edismax&sort=score+desc&start=0&fq=%28Category%3A%22Articles%22+OR+Category%3A%22Trip+Ideas%22+OR+Category%3A%22News%22+OR+Category%3A%22Teacher+Resources%22+OR+Category%3A%22Trip+Ideas%22%29+AND+Type%3A%22Things+To+Do%22+AND+-Allow_Listing_Display%3Afalse&rows=3&wt=json"
   },
-  "zion/southwest_desert.html": {
+  "hiking/zion/southwest_desert.html": {
     "retrieved_at": "2026-11-30T20:57:19.316810+00:00",
     "source_url": "https://www.nps.gov/zion/planyourvisit/southwest-desert-wilderness-hiking-trails.htm"
   },
-  "zion/zion_canyon.html": {
+  "hiking/zion/zion_canyon.html": {
     "retrieved_at": "2026-11-30T20:57:15.254227+00:00",
     "source_url": "https://www.nps.gov/zion/planyourvisit/zion-canyon-trail-descriptions.htm"
   }

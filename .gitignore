@@ -3,3 +3,7 @@
 __pycache__/
 .pytest_cache/
 data/inspection/
+data/reports/coverage.json
+data/reports/records.csv
+data/pilot/reports/
+data/pilot/verification/

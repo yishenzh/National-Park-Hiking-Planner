@@ -5,7 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from scripts.fetch_supplementary import (
+from scripts.fetch_hiking import (
     activity_url, discover_static_links, discover_listing_queries, listing_links,
 )
 

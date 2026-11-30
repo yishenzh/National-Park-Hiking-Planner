@@ -7,15 +7,8 @@ from unittest.mock import Mock
 import pytest
 import requests
 
-from scripts import fetch_data
-
-
-def test_validate_parks_rejects_missing_or_duplicate_codes():
-    valid = {"data": [{"parkCode": code} for code in fetch_data.PARK_CODES]}
-    fetch_data.validate_parks(json.dumps(valid).encode())
-    valid["data"][-1] = valid["data"][0]
-    with pytest.raises(ValueError):
-        fetch_data.validate_parks(json.dumps(valid).encode())
+from scripts import download_utils as fetch_data
+from scripts.config import PARKS_URL
 
 
 def test_existing_snapshot_is_preserved(tmp_path):
@@ -38,7 +31,7 @@ def test_failed_refresh_preserves_existing_snapshot(tmp_path):
     manifest = {}
     with pytest.raises(requests.Timeout):
         fetch_data.save_snapshot(
-            tmp_path, path, fetch_data.PARKS_URL, download, manifest, True
+            tmp_path, path, PARKS_URL, download, manifest, True
         )
     assert (tmp_path / path).read_bytes() == b"original"
     assert manifest == {}
@@ -57,20 +50,6 @@ def test_successful_refresh_preserves_response_bytes(tmp_path):
     stored = json.loads((tmp_path / "manifest.json").read_text())
     assert stored[path.as_posix()]["retrieved_at"]
     assert stored[path.as_posix()]["source_url"] == "https://www.nps.gov/example.htm"
-
-
-def test_api_key_sent_only_in_api_header():
-    session = Mock()
-    response = session.get.return_value
-    response.status_code = 200
-    response.content = json.dumps({
-        "data": [{"parkCode": code} for code in fetch_data.PARK_CODES]
-    }).encode()
-    assert fetch_data.fetch_parks(session, "test-key") == response.content
-    kwargs = session.get.call_args.kwargs
-    assert kwargs["headers"] == {"X-Api-Key": "test-key"}
-    assert "test-key" not in str(kwargs["params"])
-    assert kwargs["allow_redirects"] is False
 
 
 def test_html_rejects_non_html_response():
