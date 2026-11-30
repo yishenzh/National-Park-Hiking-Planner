@@ -116,3 +116,103 @@ def test_invalid_park_code_rejected(tmp_path):
     (processed / "parks.json").write_text('[{"park_code":"acad"}]')
     with pytest.raises(ValueError, match="Unknown park codes"):
         fh.run(raw_dir=tmp_path / "raw", parks=["other"])
+
+
+# The live Arches guide revealed a filter-based Place listing rather than
+# the pilot's explicit page-ID list. Preserve its actual query structure.
+ARCH_QUERY = '/solr/?q=*&fl=Title,Abstract,Subtype,Parks,Organizations,Image_URL,Image_Alt_Text,PageURL&defType=edismax&sort=Title asc&start=0&fq=Category:"Articles" AND Type:"Place" AND (Tags_Item:"easy trail" OR Tags_Item:"moderate trail") AND Sites_Codes_Item:"arch" AND -Allow_Listing_Display:false&rows=10'
+
+
+def listing_html(*queries):
+    return "<html>" + " ".join("searchURLReady: " + json.dumps(q) for q in queries) + "</html>"
+
+
+def test_arches_query_and_independent_unsupported_listing():
+    from urllib.parse import parse_qs, urlsplit
+    bad = ARCH_QUERY.replace('Sites_Codes_Item:"arch"', 'Sites_Codes_Item:"acad"')
+    good, rejected = list(hd.listing_specs(listing_html(ARCH_QUERY, bad), "arch"))
+    pairs, expected, error = good
+    assert expected is None and error is None
+    params = parse_qs(urlsplit(hd.listing_page_url(pairs, 50)).query)
+    assert params["q"] == ["*"]
+    assert params["start"] == ["50"]
+    assert params["rows"] == ["50"]
+    assert 'Type:"Place"' in params["fq"][0]
+    assert 'Sites_Codes_Item:"arch"' in params["fq"][0]
+    assert rejected[2]
+
+
+def test_pagination_and_place_candidates(tmp_path, monkeypatch):
+    from urllib.parse import parse_qs, urlsplit
+    home = "https://www.nps.gov/arch/index.htm"
+    guide = "https://www.nps.gov/arch/planyourvisit/hiking.htm"
+    monkeypatch.setattr(hd, "LISTING_PAGE_SIZE", 2)
+
+    def download(session, url, *args):
+        if url == home:
+            return f'<html><a href="{guide}">Hiking</a></html>'.encode()
+        if url == guide:
+            return listing_html(ARCH_QUERY).encode()
+        if "/solr/?" in url:
+            start = int(parse_qs(urlsplit(url).query)["start"][0])
+            docs = [{"PageURL": f"/places/arch-trail-{n}.htm"} for n in range(start, min(start+2, 3))]
+            return json.dumps({"response":{"numFound":3,"start":start,"docs":docs}}).encode()
+        return b"<html><h1>Trail</h1></html>"
+
+    monkeypatch.setattr(hd, "bounded_fetch", download)
+    manifest = {}
+    result = hd.discover_park(Mock(), tmp_path, manifest, "arch", home,
+                              fh.discover_listing_queries, fh.listing_links)
+    assert result["status"] == "candidates_acquired"
+    assert result["listing_attempts"] == 2
+    assert result["listings"][0]["docs_read"] == 3
+    assert result["listings"][0]["complete"]
+    assert len(result["detail_snapshots"]) == 3
+    assert "hiking/arch/candidate_details/places--arch-trail-0.htm" in manifest
+
+
+def test_rejects_wrong_page_offset_and_external_result():
+    bad = {"response":{"numFound":2,"start":1,"docs":[{"PageURL":"/places/a.htm"}]}}
+    with pytest.raises(ValueError, match="Inconsistent"):
+        hd.parse_listing_page(json.dumps(bad), 0, "arch")
+    bad["response"]["start"] = 0
+    bad["response"]["docs"] = [{"PageURL":"https://example.com/places/a.htm"},
+                               {"PageURL":"/places/b.htm"}]
+    total, count, urls, rejected = hd.parse_listing_page(json.dumps(bad), 0, "arch")
+    assert (total, count) == (2, 2)
+    assert urls == ["https://www.nps.gov/places/b.htm"]
+    assert len(rejected) == 1
+
+
+def test_narrow_gateway_and_safety_filter():
+    html = """<a href="/arch/learn/historyculture/index.htm">History</a>
+    <a href="/arch/getinvolved/index.htm">Get Involved</a>
+    <a href="/arch/planyourvisit/index.htm">Plan Your Visit</a>
+    <a href="/arch/planyourvisit/safety.htm">Hiking Tips</a>
+    <a href="/arch/planyourvisit/fiery-furnace-permit.htm">Hike permits</a>
+    <a href="/arch/planyourvisit/fiery-furnace-hike.htm">Fiery Furnace Hike</a>"""
+    assert dict(hd.discover_links(html, "https://www.nps.gov/arch/index.htm", "arch")) == {
+        "https://www.nps.gov/arch/planyourvisit/index.htm": "gateway",
+        "https://www.nps.gov/arch/planyourvisit/fiery-furnace-hike.htm": "guide",
+    }
+
+
+def test_listing_limit_reports_incomplete(tmp_path, monkeypatch):
+    home = "https://www.nps.gov/arch/index.htm"
+    guide = "https://www.nps.gov/arch/planyourvisit/hiking.htm"
+    monkeypatch.setattr(hd, "LISTING_PAGE_SIZE", 1)
+
+    def download(session, url, *args):
+        if url == home:
+            return f'<html><a href="{guide}">Hiking</a></html>'.encode()
+        if url == guide:
+            return listing_html(ARCH_QUERY).encode()
+        return b'{"response":{"numFound":2,"start":0,"docs":[{"PageURL":"/places/a.htm"}]}}'
+
+    monkeypatch.setattr(hd, "bounded_fetch", download)
+    result = hd.discover_park(Mock(), tmp_path, {}, "arch", home,
+                              fh.discover_listing_queries, fh.listing_links,
+                              discover_only=True, max_listings=1)
+    assert result["status"] == "partial"
+    assert result["limits"]["listings_skipped"] == 1
+    assert not result["listings"][0]["complete"]
