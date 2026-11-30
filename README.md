@@ -81,3 +81,30 @@ No API key, network requests, or saved inspection reports are needed. The prepro
 The preprocessor uses general field parsing plus named, snapshot-specific rules for ambiguous route variants. It prioritizes explicit distances and imperial units, excludes records without a reliable complete-activity distance, and merges reviewed duplicate sources. An official time range gives its mean and upper bound; missing or inapplicable times are estimated using the agreed distance/difficulty speed model. Unknown difficulty is retained and uses Normal speed for calculation. The minute values are not discretized here: rounding each activity upward to a half-hour slot belongs to the planner.
 
 The database is a demo, not a live hiking or safety advisory. Source access statements are snapshots; Unknown does not establish that an activity is open. Named exceptions and known duplicate/group relationships are specific to the currently committed sources and must be reviewed if the raw data is refreshed. Distance ranges without identifiable complete routes and partial-route distances are excluded rather than invented. The preprocessing report should be reviewed before the processed database is used by the planner. The exertion model and recommendation algorithm are not yet implemented.
+
+
+## Nationwide National Park catalog
+
+The original five-park dataset (198 activities) is a frozen pilot for testing the data acquisition and preprocessing workflow. The final dataset targets every formally designated U.S. National Park, not every NPS-managed site.
+
+Run from the repository root:
+
+```bash
+python3 -m scripts.fetch_national_parks
+python3 -m pytest -q
+```
+
+The first command uses the same local `NPS_API_KEY` described above. It retrieves the official NPS National Park System roster and all pages of the parks API, validates the roster count and pagination, and matches park codes. It does not hardcode the number of National Parks. Shared administrative codes (such as Sequoia and Kings Canyon) are preserved and explicitly reported. The initial metadata-only output is separate from the pilot:
+
+```text
+data/nationwide/
+├── raw/
+│   ├── national_park_system.html
+│   ├── parks_pages/
+│   └── manifest.json
+└── processed/
+    ├── parks.json
+    └── park_coverage.json
+```
+
+Subsequent runs reuse the completed raw batch offline. Use `--refresh` to request a fresh official roster and API batch. If roster extraction or API coverage fails, the command reports an error rather than silently omitting official parks. The national catalog contains one record per unique NPS administrative code; the coverage report separately lists each formally designated park name and its code. Nationwide hiking source discovery and standardized trail records have not yet been implemented. Do not treat this catalog as a complete hiking database. The existing pilot commands and paths are unchanged.
