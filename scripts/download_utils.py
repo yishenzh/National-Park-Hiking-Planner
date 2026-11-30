@@ -3,6 +3,7 @@ import json
 import os
 import tempfile
 from datetime import datetime, timezone
+from pathlib import Path
 
 from scripts.config import TIMEOUT
 
