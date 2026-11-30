@@ -1,0 +1,43 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":1,
+    "params":{
+      "q":"*",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Image_URL,Image_Alt_Text,PageURL",
+      "start":"0",
+      "sort":"Title asc",
+      "fq":"Category:\"Articles\" AND Type:\"Place\" AND Tags_Item:\"strenuous hike\" AND Sites_Codes_Item:\"arch\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":4,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Title":"Delicate Arch Trail",
+        "Abstract":"This trail hikes up 538 feet (164 m) to the most famous arch in the park, crossing open slickrock with no shade. Pass historic Wolfe Ranch and a rock markings panel, then climb steadily; follow the rock cairns and signs. Just before you get to Delicate Arch, the trail traverses a narrow rock ledge for about 200 yards (183 m). Take at least 2 quarts (2 L) of water per person. Roundtrip distance: 3 miles (4.8 km) \nTime: 2-3 hours",
+        "PageURL":"/places/wolfe-ranch-trailhead.htm",
+        "Image_URL":"/common/uploads/cropped_image/BA9AC357-031A-A9DD-F0A95715AD66E1EB.jpg",
+        "Image_Alt_Text":"Visitors read the Delicate Arch Trailhead panel before embarking on a hike.",
+        "Parks":"Arches National Park"},
+      {
+        "Title":"Devils Garden Trail",
+        "Abstract":"This trailhead offers a range of hikes, from short to strenuous. Beyond Landscape Arch (listed above), the trail climbs sandstone slabs. Footing is rocky, with narrow ledges, exposure to heights, rock scrambling, and few trail markers. Avoid when rock is wet or snowy. Bring at least 3 quarts (3 L) of water per person. Roundtrip just to Double O Arch: 4.0 miles (6.4 km), 2-3 hours. Whole Trail: 7.9 miles (12.7 km), 3-5 hours",
+        "PageURL":"/places/devils-garden-trailhead.htm",
+        "Image_URL":"/common/uploads/cropped_image/BB39A68C-FCBB-328C-5F2416B75059050A.jpg",
+        "Image_Alt_Text":"Hikers reading a trailhead sign near a fence, sandstone walls in background",
+        "Parks":"Arches National Park"},
+      {
+        "Title":"Fiery Furnace Viewpoint and Permit Area",
+        "Abstract":"The Fiery Furnace is a labyrinth of narrow sandstone canyons that requires agility to explore. One route is marked, but getting lost is still possible. Entering the Fiery Furnace requires tickets for a ranger-led hike or permits for exploring on your own. Both must be reserved in advance through Recreation.gov.",
+        "PageURL":"/places/fiery-furnace-viewpoint.htm",
+        "Image_URL":"/common/uploads/cropped_image/6E4373DD-F9D1-84E1-B17C1C64F98668F2.jpg",
+        "Image_Alt_Text":"Fiery Furnace Overlook",
+        "Parks":"Arches National Park"},
+      {
+        "Title":"Tower Arch Trail",
+        "Abstract":"This trail climbs up a rock wall, cuts across a valley, and then meanders through sandstone fins and sand dunes. Reaching this trailhead requires driving 8 mi (14 km) on unpaved roads, which wash out quickly in rainstorms. Roundtrip Distance: 2.6 mi (4.2 km) \nTime: 2-3 hours \nElevation Change: 290 ft (89 m) ",
+        "PageURL":"/places/tower-arch-trail.htm",
+        "Image_URL":"/common/uploads/cropped_image/46876FB8-F0BC-835F-565697BF1EE0AA35.jpg",
+        "Image_Alt_Text":"A stone arch opening frames a view of the valley below",
+        "Parks":"Arches National Park"}]
+  }}

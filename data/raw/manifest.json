@@ -51,6 +51,82 @@
     "retrieved_at": "2026-11-30T23:11:37.518786+00:00",
     "source_url": "https://www.nps.gov/thingstodo/arches-sunrise-lasal-mountains.htm"
   },
+  "hiking/arch/candidate_details/articles--archeology-house-rules.htm": {
+    "retrieved_at": "2026-11-30T23:16:11.449999+00:00",
+    "source_url": "https://www.nps.gov/articles/archeology-house-rules.htm"
+  },
+  "hiking/arch/candidate_details/articles--ephemeral-pools.htm": {
+    "retrieved_at": "2026-11-30T23:16:12.475421+00:00",
+    "source_url": "https://www.nps.gov/articles/ephemeral-pools.htm"
+  },
+  "hiking/arch/candidate_details/articles--seug-soil-crust.htm": {
+    "retrieved_at": "2026-11-30T23:16:13.500162+00:00",
+    "source_url": "https://www.nps.gov/articles/seug-soil-crust.htm"
+  },
+  "hiking/arch/candidate_details/places--arches-visitor-center-nature-trail.htm": {
+    "retrieved_at": "2026-11-30T23:16:14.525294+00:00",
+    "source_url": "https://www.nps.gov/places/arches-visitor-center-nature-trail.htm"
+  },
+  "hiking/arch/candidate_details/places--balanced-rock-viewing-area.htm": {
+    "retrieved_at": "2026-11-30T23:16:15.549263+00:00",
+    "source_url": "https://www.nps.gov/places/balanced-rock-viewing-area.htm"
+  },
+  "hiking/arch/candidate_details/places--broken-arch-trail.htm": {
+    "retrieved_at": "2026-11-30T23:16:16.577065+00:00",
+    "source_url": "https://www.nps.gov/places/broken-arch-trail.htm"
+  },
+  "hiking/arch/candidate_details/places--courthouse-towers-viewpoint.htm": {
+    "retrieved_at": "2026-11-30T23:16:17.603059+00:00",
+    "source_url": "https://www.nps.gov/places/courthouse-towers-viewpoint.htm"
+  },
+  "hiking/arch/candidate_details/places--courthouse-wash-panel.htm": {
+    "retrieved_at": "2026-11-30T23:16:18.628482+00:00",
+    "source_url": "https://www.nps.gov/places/courthouse-wash-panel.htm"
+  },
+  "hiking/arch/candidate_details/places--delicate-arch-viewpoints.htm": {
+    "retrieved_at": "2026-11-30T23:16:19.654003+00:00",
+    "source_url": "https://www.nps.gov/places/delicate-arch-viewpoints.htm"
+  },
+  "hiking/arch/candidate_details/places--devils-garden-trailhead.htm": {
+    "retrieved_at": "2026-11-30T23:16:20.680414+00:00",
+    "source_url": "https://www.nps.gov/places/devils-garden-trailhead.htm"
+  },
+  "hiking/arch/candidate_details/places--double-arch.htm": {
+    "retrieved_at": "2026-11-30T23:16:21.705661+00:00",
+    "source_url": "https://www.nps.gov/places/double-arch.htm"
+  },
+  "hiking/arch/candidate_details/places--fiery-furnace-viewpoint.htm": {
+    "retrieved_at": "2026-11-30T23:16:22.731091+00:00",
+    "source_url": "https://www.nps.gov/places/fiery-furnace-viewpoint.htm"
+  },
+  "hiking/arch/candidate_details/places--landscape-arch-trail.htm": {
+    "retrieved_at": "2026-11-30T23:16:23.756040+00:00",
+    "source_url": "https://www.nps.gov/places/landscape-arch-trail.htm"
+  },
+  "hiking/arch/candidate_details/places--park-avenue-viewpoint-and-trailhead.htm": {
+    "retrieved_at": "2026-11-30T23:16:24.793647+00:00",
+    "source_url": "https://www.nps.gov/places/park-avenue-viewpoint-and-trailhead.htm"
+  },
+  "hiking/arch/candidate_details/places--sand-dune-arch-trail.htm": {
+    "retrieved_at": "2026-11-30T23:16:25.819483+00:00",
+    "source_url": "https://www.nps.gov/places/sand-dune-arch-trail.htm"
+  },
+  "hiking/arch/candidate_details/places--skyline-arch.htm": {
+    "retrieved_at": "2026-11-30T23:16:26.844738+00:00",
+    "source_url": "https://www.nps.gov/places/skyline-arch.htm"
+  },
+  "hiking/arch/candidate_details/places--the-windows-section-trailhead.htm": {
+    "retrieved_at": "2026-11-30T23:16:27.869098+00:00",
+    "source_url": "https://www.nps.gov/places/the-windows-section-trailhead.htm"
+  },
+  "hiking/arch/candidate_details/places--tower-arch-trail.htm": {
+    "retrieved_at": "2026-11-30T23:16:28.895082+00:00",
+    "source_url": "https://www.nps.gov/places/tower-arch-trail.htm"
+  },
+  "hiking/arch/candidate_details/places--wolfe-ranch-trailhead.htm": {
+    "retrieved_at": "2026-11-30T23:16:29.919077+00:00",
+    "source_url": "https://www.nps.gov/places/wolfe-ranch-trailhead.htm"
+  },
   "hiking/arch/discovery/courthouse-towers-2e627bbcefa2.html": {
     "retrieved_at": "2026-11-30T23:11:34.429252+00:00",
     "source_url": "https://www.nps.gov/arch/planyourvisit/courthouse-towers.htm"
@@ -110,6 +186,14 @@
   "hiking/arch/discovery/index-f09debd76dd7.html": {
     "retrieved_at": "2026-11-30T23:11:25.224394+00:00",
     "source_url": "https://www.nps.gov/arch/learn/nature/index.htm"
+  },
+  "hiking/arch/discovery/listing-26319b736143dd8b.json": {
+    "retrieved_at": "2026-11-30T23:16:10.387550+00:00",
+    "source_url": "https://www.nps.gov/solr/?q=%2A&fl=Title%2CAbstract%2CSubtype%2CParks%2COrganizations%2CImage_URL%2CImage_Alt_Text%2CPageURL&defType=edismax&sort=Title+asc&fq=Category%3A%22Articles%22+AND+Type%3A%22Place%22+AND+Tags_Item%3A%22strenuous+hike%22+AND+Sites_Codes_Item%3A%22arch%22+AND+-Allow_Listing_Display%3Afalse&start=0&rows=50&wt=json"
+  },
+  "hiking/arch/discovery/listing-d02a9160e142b52f.json": {
+    "retrieved_at": "2026-11-30T23:16:09.271781+00:00",
+    "source_url": "https://www.nps.gov/solr/?q=%2A&fl=Title%2CAbstract%2CSubtype%2CParks%2COrganizations%2CImage_URL%2CImage_Alt_Text%2CPageURL&defType=edismax&sort=Title+asc&fq=Category%3A%22Articles%22+AND+Type%3A%22Place%22+AND+%28Tags_Item%3A%22easy+trail%22+OR+Tags_Item%3A%22moderate+trail%22%29+AND+Sites_Codes_Item%3A%22arch%22+AND+-Allow_Listing_Display%3Afalse&start=0&rows=50&wt=json"
   },
   "hiking/arch/discovery/placestogo-2315399a6210.html": {
     "retrieved_at": "2026-11-30T23:11:33.405363+00:00",
