@@ -169,3 +169,19 @@ The first batch acquisition has completed successfully, and ChatGPT inspected th
 
 ### Updated status
 The initial batch acquisition is complete and the supplementary downloader has been implemented and committed. The next step is to run the offline tests and supplementary acquisition locally, review the listing responses and any failures, and commit the resulting snapshots. Final preprocessing rules, database schema, exertion model, and planning algorithm remain open.
+
+### Follow-up discussion: supplementary acquisition verification
+
+**Request:** I asked ChatGPT to record the completed supplementary download after running the program locally and pushing the raw data to GitHub.
+
+**What I completed:** I ran the supplementary acquisition workflow in WSL, reported that it succeeded, and committed the resulting raw snapshots to the project repository.
+
+**AI assistance and verification:**
+- Checked the committed `data/raw/manifest.json` and confirmed that it lists 105 supplementary activity detail HTML files: 49 for Yellowstone, 17 for Zion, and 39 for Great Smoky Mountains.
+- Retrieved and parsed all five committed dynamic-listing JSON files. Each contained the expected number of records in `response.docs`, matching `response.numFound`: 5 easy, 6 moderate, and 3 strenuous Zion Canyon activities; 3 Kolob Canyons activities; and 39 Great Smoky Mountains activities.
+- Confirmed that the website's public `/solr/` endpoint returned usable JSON in the local acquisition workflow. The previously unverified response-format assumption is therefore supported by the actual saved responses, without requiring browser automation.
+- Verified that the manifest now contains 134 source entries: 1 park metadata JSON, 23 initial hiking HTML pages, 5 supplementary listing JSON files, and 105 supplementary detail HTML files.
+
+**What I kept and why:** The supplementary acquisition results are retained as raw snapshots with provenance, consistent with the previously agreed design. There is no immediate need to introduce Selenium or Playwright for these listings. The 105 activity detail pages are source records, not necessarily 105 distinct, eligible complete hiking activities.
+
+**Current limitations and next steps:** The first and supplementary acquisition runs have been reported successful. The manifest counts and all five listing responses were verified through GitHub; the contents and field completeness of all 105 detail pages have not yet been systematically inspected. The exact pytest output has not been provided, so the status of the 13 offline tests is not independently confirmed. Next, inspect the complete raw dataset, quantify field availability, and agree on extraction and preprocessing rules before implementing them. The final database schema, exertion model, optimization objective, and algorithm remain undecided.
