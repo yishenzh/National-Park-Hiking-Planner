@@ -1,0 +1,273 @@
+# National Park Hiking Trail Planner — System Specification
+
+**Course:** SI 507, Fall 2026  
+**Last updated:** 2026-11-30  
+**Status:** Living specification; first dataset version frozen. Planner implementation pending.
+
+This document distinguishes accepted system requirements from implemented behavior and unresolved decisions. Sections marked **TBD** will be completed before the corresponding implementation is finalized.
+
+## 1. System purpose and scope
+
+The National Park Hiking Trail Planner helps visitors choose combinations of independent day-hiking activities in a selected national park, subject to their available hiking time and acceptable physical exertion. It is a data-driven course demonstration, not a navigation system or a real-time hiking advisory.
+
+### 1.1 Inputs and outputs
+
+| Input | Meaning | Status |
+|---|---|---|
+| National park | One of the five supported parks | Defined |
+| Available hiking time | Time available within a single day | Defined; input representation and validation TBD |
+| Duration mode | Average or Pessimistic | Defined |
+| Exertion budget | User's acceptable physical exertion | Required; units and input scale TBD |
+| Other filters | TBD | TBD |
+
+The planned output is a combination of eligible hiking activities within the user's constraints, with the corresponding distance, time, difficulty, and source information available to the user. The precise optimization objective, presentation of results, and handling of tied or empty solutions are TBD. Recommendations are not yet implemented.
+
+### 1.2 Supported parks
+
+| Park code | National park | Standardized activities |
+|---|---|---:|
+| `yell` | Yellowstone | 56 |
+| `yose` | Yosemite | 55 |
+| `mora` | Mount Rainier | 24 |
+| `zion` | Zion | 23 |
+| `grsm` | Great Smoky Mountains | 40 |
+| | **Total** | **198** |
+
+### 1.3 Dataset scope and completeness
+
+Each activity represents a complete, independently selectable hike rather than an individual physical trail segment. A complete activity may be an out-and-back hike to a specified destination or a complete loop; it need not traverse the entire physical trail. A one-way distance may be converted into an out-and-back activity when returning along the same route is feasible.
+
+Only activities whose complete hiking distances can be reliably determined from the acquired sources are included. The system does not guarantee exhaustive coverage of any park. Even well-known trails may be excluded when the collected source describes only a partial route or does not establish a usable complete distance. For example, the acquired Angels Landing detail page describes a partial segment, not the full hike from the accessible trailhead.
+
+This is an intentional constraint intended to prevent partial-route distances from underestimating time and exertion costs. The first dataset version is frozen. No targeted acquisition for individual missing trails or additional generic link-following crawler is planned. GIS-based routing, trail-network shortest paths, live access updates, and multi-day itinerary optimization are outside the current scope. Treatment of travel between trailheads and point-to-point hikes requiring transportation is TBD.
+
+## 2. Data contract
+
+### 2.1 Sources and acquisition
+
+All source records originate from the National Park Service (NPS). Raw responses are retained separately from derived data.
+
+| Source | Fields used | Format and acquisition assumptions |
+|---|---|---|
+| [NPS Data API](https://www.nps.gov/subjects/developer/api-documentation.htm), parks endpoint (`https://developer.nps.gov/api/v1/parks`) | Park code, full name, states, description, official URL | Authenticated JSON response with a `data` array; park metadata may be incomplete. Filter to the five configured park codes. |
+| Official NPS day-hiking and regional pages | Activity names, region, distance, route type, duration, difficulty, elevation, trailhead, descriptions, access information where available | HTML tables, headings, labeled fields, and narrative text; layouts and available fields differ between parks. |
+| Official NPS activity detail pages | Activity-specific distances, route descriptions, duration, difficulty, trailhead, access and other evidence | HTML metadata, accordions, labels, and narrative text; a page may describe only a segment, alternative hikes, or access directions. |
+| NPS public search listings | Activity page URLs, titles, descriptions, duration and regional/category evidence where available | JSON results from query configurations embedded in existing NPS pages, using the public `/solr/` endpoint. The parser assumes a `response.docs` collection and verifies listing counts during acquisition; this is separate from the documented NPS Data API. |
+
+The raw hiking sources originate from the official park pages under [Yellowstone](https://www.nps.gov/yell/), [Yosemite](https://www.nps.gov/yose/), [Mount Rainier](https://www.nps.gov/mora/), [Zion](https://www.nps.gov/zion/), and [Great Smoky Mountains](https://www.nps.gov/grsm/). The exact source URLs and retrieval timestamps are recorded in `data/raw/manifest.json`, keyed by raw file path. Older snapshots without a known retrieval timestamp must not be assigned an invented date.
+
+The initial acquisition script retrieves park metadata and 23 configured hiking HTML pages. The supplementary acquisition script discovers linked Yellowstone activities and reads the dynamic hiking listings of Zion and Great Smoky Mountains, saving listing responses and activity detail pages. The frozen manifest contains 134 source entries: one park JSON response, 23 initial HTML pages, five listing JSON responses, and 105 detail HTML pages. A raw file is not necessarily equivalent to one activity.
+
+The NPS API key is needed only for requests to the parks API. It is supplied locally via an environment variable or an ignored `.env` file, never committed. The saved raw data supports offline inspection and preprocessing without credentials.
+
+### 2.2 Processing pipeline
+
+| Stage | Implementation | Output |
+|---|---|---|
+| Initial acquisition | `scripts/fetch_data.py` | Raw park metadata and hiking pages |
+| Supplementary acquisition | `scripts/fetch_supplementary.py` | Raw listing and activity detail snapshots |
+| Inspection | `scripts/inspect_data.py` | Source-record evidence and field coverage |
+| Preprocessing | `scripts/preprocess_data.py` | Standardized JSON and exclusion report |
+| Domain objects and planner | TBD | TBD |
+| User interface | TBD | TBD |
+
+Inspection distinguishes explicit, candidate, and missing field evidence. Explicit means directly labeled or structured evidence; candidate means potentially relevant narrative evidence; neither alone guarantees a correct normalized value. The preprocessor invokes the inspector directly, so separately generated inspection reports are optional.
+
+Acquisition and preprocessing are independent of user interactions. The planner is intended to use the standardized local data rather than making network requests during planning.
+
+### 2.3 Normalization and missing-value rules
+
+- **Identity:** Every activity has a unique trail ID and a nonempty group ID. Activities belong to one supported park.
+- **Distance:** Use complete-activity miles. Prefer an explicit imperial distance over an inconsistent metric equivalent; convert other recognized units when needed. Double a one-way distance only when modeling a return along the same route. Do not double an already complete loop or round trip. Do not use road access distances, unrelated hike distances, or partial segments as the complete activity distance. Unresolvable distance records are excluded with reasons.
+- **Route type:** Use `out_and_back`, `loop`, or `unknown`. An unknown shape is acceptable only when the complete activity distance is otherwise established. A loop starting and ending at the same parking lot is not one-way merely because its entrances differ.
+- **Difficulty:** Normalize to `easy`, `normal`, `hard`, or `unknown`. Moderate maps to Normal; Strenuous, Difficult, and Hard map to Hard when recognized as ratings. The current implementation uses the higher category for recognized mixed ratings. Unknown remains a distinct displayed category (no reliable source difficulty); it uses Normal parameters for time estimation and the agreed difficulty fallback in calculations. The exertion formula itself is TBD.
+- **Duration:** Use applicable official duration evidence where available, otherwise the estimation model in Section 3. Interpret its scope separately from distance. An official time covering only part of a hike must not be used as the time for the entire activity. Preserve provenance and the applicable source time bounds.
+- **Elevation:** Retain usable elevation-gain evidence in feet, otherwise null. Net elevation change and segment-specific ascent are not automatically treated as total ascent. Elevation is not used in the initial time model.
+- **Variants:** Retain clearly identifiable complete route variants as separate activities; assign variants of the same recognized hike a common group ID. A recommendation may select at most one member of each group.
+- **Duplicates and conflicts:** Merge reviewed duplicates and retain provenance. Structured distance evidence is preferred in the general extraction policy; use applicable detail evidence and fill missing fields where possible. The current implementation uses source-specific rules for ambiguous records and stable first-valid selection for conflicting merged distances, retaining a processing note. With matching distances, it can replace estimated duration with applicable official duration. This is a deterministic simplification, not an assurance that conflicting evidence has been resolved correctly.
+- **Access:** Retain `open`, `closed`, or `unknown` based on snapshot evidence. Only explicit opening information justifies Open. Absence of a closure notice is not proof of accessibility. Preserve recognized closure, permit, and seasonal restriction notes. The intended planner policy is to exclude known closed activities and permit Unknown with a warning; the final eligibility contract, including permit and seasonal handling, is TBD.
+- **Optional text:** Region, trailhead, access notes, and activity description may be null. A park description may be empty; Yellowstone currently has an empty description. Missing optional text does not invalidate a complete activity.
+
+The parser combines general extraction rules with reviewed snapshot-specific route exceptions and aliases. It does not attempt unrestricted natural-language or geographic inference. Raw data remains unchanged, and no missing source distance is invented.
+
+### 2.4 Standardized park schema
+
+`data/processed/parks.json` is a JSON array with one record per supported park.
+
+| Field | Type | Contract |
+|---|---|---|
+| `park_code` | string | Unique configured NPS park code |
+| `name` | string | Official full park name |
+| `states` | string | Source state abbreviations, comma-separated if multiple |
+| `description` | string | Source description; may be empty |
+| `source_url` | string | Official park URL |
+
+### 2.5 Standardized activity schema
+
+`data/processed/trails.json` is a JSON array sorted by trail ID. Field names and types reflect the implemented preprocessor.
+
+| Field | Type | Contract |
+|---|---|---|
+| `trail_id` | string | Unique activity identifier |
+| `trail_group_id` | string | Nonempty mutual-exclusion group identifier |
+| `park_code` | string | References a supported park |
+| `name` | string | Activity name, with variant suffix where applicable |
+| `region` | string or null | Source region when available |
+| `distance_miles` | number | Finite, positive complete-activity distance |
+| `trail_type` | string | `out_and_back`, `loop`, `unknown` |
+| `difficulty` | string | `easy`, `normal`, `hard`, `unknown` |
+| `duration_average_min` | number | Finite, positive Average duration in minutes |
+| `duration_pessimistic_min` | number | Finite, positive Pessimistic duration, not less than Average |
+| `duration_source` | string | `official` or `estimated` |
+| `duration_source_min` | number or null | Lower applicable official time bound, in minutes; null for estimated |
+| `duration_source_max` | number or null | Upper applicable official time bound, in minutes; null for estimated |
+| `elevation_gain_ft` | number or null | Usable ascent evidence in feet |
+| `trailhead` | string or null | Source starting location or access description |
+| `access_status` | string | `open`, `closed`, `unknown` |
+| `access_notes` | string or null | Recognized source restrictions; not live status |
+| `description` | string or null | Source descriptive evidence |
+| `source_urls` | array of strings | Nonempty list of contributing source URLs |
+| `source_records` | array of objects | Raw file references, evidence and retrieval timestamp where available |
+| `processing_notes` | array of strings | Conversion, exception, and conflict notes when applicable |
+
+An activity-detail or regional source record contains `file`, `name`, `distance_evidence`, `duration_evidence`, `difficulty_evidence`, `elevation_evidence`, and `retrieved_at`. Listing-source records may contain only `file` and `retrieved_at`. Evidence strings may be empty. Time bounds are expressed for the complete activity, including conversion of explicitly scoped one-way time when applicable. Numeric distance and planning duration outputs are rounded to six decimal places by the preprocessor, not to half-hour slots.
+
+The preprocessor validates park identity, unique activity identity, nonempty group IDs, enum membership, positive finite distance and planning durations, ordering of durations, and nonempty names and source URLs. Additional domain-object validation and loader error handling are TBD.
+
+### 2.6 Frozen dataset and reproduction
+
+The corrected preprocessing run on November 30, 2026 produced:
+
+| Measure | Count |
+|---|---:|
+| Inspected source records | 192 |
+| Standardized activities | 198 |
+| Excluded source records | 16 |
+| Official duration | 108 |
+| Estimated duration | 90 |
+| Access unknown | 189 |
+| Access closed | 9 |
+| Access explicitly open | 0 |
+
+The number of activities can exceed the number of retained source records because one source record can describe several complete route variants. The exclusion count is a source-record count, not a count of unique missing activities.
+
+From the repository root, with dependencies installed:
+
+```bash
+python3 -m scripts.inspect_data
+python3 -m scripts.preprocess_data
+python3 -m pytest -q
+```
+
+The first command is optional. Preprocessing writes `parks.json`, `trails.json`, and `preprocessing_report.json` under `data/processed/`. The report records counts, excluded source records, reasons, distance evidence, and limitations. See README.md for setup and acquisition instructions. The raw snapshots are the reproducible data basis for the frozen version; changing them may invalidate reviewed exceptions and counts.
+
+## 3. Time model and time budget
+
+### 3.1 Official durations
+
+For an applicable official time range with lower bound L and upper bound U, both expressed in minutes:
+
+- Average = (L + U) / 2.
+- Pessimistic = U.
+
+For one applicable reported duration, set L = U. Preserve the time bounds. Explicitly one-way durations may be doubled for an out-and-back conversion; already round-trip durations must not be doubled. When complete-activity duration cannot be established, estimate it instead.
+
+### 3.2 Estimated durations
+
+For complete distance D in miles and assumed speed V in miles per hour:
+
+```
+duration_minutes = 60 * D / V
+```
+
+| Difficulty | Average speed (mph) | Pessimistic speed (mph) |
+|---|---:|---:|
+| Easy | 3.0 | 2.0 |
+| Normal | 2.5 | 1.5 |
+| Hard | 2.0 | 1.0 |
+| Unknown | 2.5 | 1.5 |
+
+Calculate each mode independently using its speed; do not average the two model estimates. The speeds are simplified assumptions, not official NPS values, personalized forecasts, or guaranteed upper bounds. Terrain, elevation, weather, stops, and individual fitness are not explicitly modeled.
+
+Example: a 5-mile activity of Unknown difficulty without official time has an Average estimate of 120 minutes and a Pessimistic estimate of 200 minutes. It remains Unknown in the database.
+
+### 3.3 Planning discretization
+
+A day is represented by up to 48 half-hour slots. For each selected activity with duration t in minutes under the selected mode:
+
+```
+activity_slots = ceil(t / 30)
+```
+
+Round each activity upward individually, not the sum of all selected durations. This may reject combinations feasible at minute-level precision but avoids underestimating modeled activity costs through rounding. The database retains minute values; discretization belongs to the planner and is not yet implemented.
+
+The exact user time-window representation, conversion of arbitrary user-supplied budgets, input validation, and treatment of transfers or non-hiking time are TBD.
+
+## 4. Object-oriented design — TBD
+
+The domain is naturally composed of parks, independent hiking activities, and a database/catalog of activities. Previously discussed candidate class names are `Trail`, `NationalPark`, and `ParkDatabase`; their final responsibilities, relationships, attributes, methods, and in-memory indexing are TBD.
+
+The final design will document class invariants in docstrings, enforce the data contract where appropriate, and separate data loading, domain representation, optimization, and user interaction.
+
+## 5. Physical exertion model — TBD
+
+The user supplies an acceptable exertion budget as a planning constraint. Difficulty and complete distance are relevant inputs; Unknown difficulty uses the Normal fallback in calculations. The exact cost formula, units, scaling, budget representation, rounding, use of elevation, and handling of infeasible inputs are TBD. No exertion costs are generated by the current preprocessor.
+
+## 6. Optimization contract — TBD
+
+The planned recommendation selects a subset of independent activities in the user's chosen park, respecting its time and exertion budgets. Each activity can be selected at most once, and at most one activity from each recognized trail group may be selected. These are requirements, not implemented functionality.
+
+The exact scoring function, objective, handling of ties, empty solutions, required filters, access eligibility rules, and transfer-time treatment are TBD. No optimality claim is made until an objective and algorithm have been defined and tested.
+
+## 7. Data structures and algorithms decision — TBD
+
+Earlier discussions considered exhaustive subset search, greedy selection, ordinary 0-1 knapsack, and grouped knapsack. A grouped dynamic-programming approach with time and exertion constraints is a candidate, because ordinary independent item selection does not by itself enforce mutual exclusion between route variants. No final algorithm or comparison baseline has been selected.
+
+The completed section must specify:
+
+| Required decision | Status |
+|---|---|
+| Chosen in-memory data structures and their operations | TBD |
+| Chosen recommendation algorithm and why | TBD |
+| Straightforward alternative with a comparable contract | TBD |
+| Correctness or performance failure mode of the alternative | TBD |
+| Expected time and space complexity, with defined input parameters | TBD |
+| Complexity budget and experimental scaling evidence | TBD |
+| Reproducible comparison and counterexample inputs | TBD |
+
+## 8. User interaction modes — TBD
+
+The project will provide at least three distinct interaction modes, at least one of which exercises the selected data structure or algorithm. The primary planning interaction has been agreed; the remaining interaction modes, exact input/output formats, and choice of CLI or Streamlit are TBD. All modes remain to be implemented.
+
+## 9. Tests and evaluation
+
+The project uses pytest. Acquisition, inspection, and preprocessing tests are designed to run offline using fixtures, mock responses, or temporary files. As of the frozen dataset, 37 test cases have been written across these modules; the final pass/fail summary has not been provided.
+
+Implemented test coverage includes raw acquisition and response handling, source inspection, nested-table traversal, distance conversion, complete-loop recognition, rejection of partial distances, applicable time interpretation, difficulty fallback, official and estimated duration calculations, variant grouping, duplicate provenance, snapshot access classification, and invalid-record rejection.
+
+**Planner evaluation — TBD:** Define tests for the finalized domain classes, input boundaries, infeasible instances, time discretization, group mutual exclusion, exertion constraints, and optimization correctness. Specify a straightforward baseline, discriminating cases that would fail under a plausible incorrect algorithm, and performance measurements as a function of input size and resource budgets. Actual planner test results and timing evidence are TBD.
+
+## 10. Falsification line
+
+If the standardized database contains a duplicate trail ID, a trail referencing an unsupported park, or an activity with nonpositive or nonfinite complete distance or planning duration, the implemented data contract is broken.
+
+**Optimization falsification — TBD:** Add a concrete check against the finalized optimization objective and comparison baseline, in addition to feasibility and mutual-exclusion checks, once the planner contract is finalized.
+
+## 11. Guarantees and limitations
+
+The current implementation produces and validates a reproducible standardized data snapshot from the acquired NPS sources. It does not guarantee that every extracted source value is semantically correct, every overlapping hike is grouped, or every activity in a park is present. Some route shapes may be imperfectly classified, some restriction notes may be incidental to the hike, and official and modeled times for different variants need not be monotonically ordered by distance.
+
+Access status is historical snapshot evidence, not real-time clearance to hike. Unknown does not mean open. A Pessimistic time is a model or source-bound estimate, not a guarantee of completion within that time. Users must independently verify current conditions, permits, closures, transportation arrangements, and their own abilities.
+
+The frozen data pipeline is implemented; user-facing recommendations, exertion scoring, domain classes, optimization, evaluation, and interaction modes are not yet implemented. Further routine acquisition and cleaning are out of scope unless a material issue is found.
+
+## 12. Outstanding decisions
+
+- TBD: domain classes, their invariants, relationships, and indexing.
+- TBD: exertion cost and user budget.
+- TBD: precise optimization objective and eligibility, time-window handling, transfer treatment, and tie-breaking.
+- TBD: data structure and algorithm selection, baseline, complexity analysis, and comparative evidence.
+- TBD: three interaction modes and interface implementation.
+- TBD: final algorithm-specific falsification condition, discriminating tests, performance results, and complete test-suite verification.
+
+See `AI_LOG.md` for the chronology of design decisions and model assistance; this specification defines the system contract rather than duplicating that chronology.
