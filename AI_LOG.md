@@ -273,3 +273,12 @@ The report shows that Great Smoky Mountains lacks recognized duration informatio
 | Explicitly open access status | 0 |
 
 **Accepted decision and status:** I approved freezing the first standardized dataset and ending further routine acquisition and cleaning work for this demo. The corrected preprocessing run was confirmed by my WSL output. There are now 37 written offline tests across the acquisition, inspection, and preprocessing modules; the final pytest pass/fail summary has not been provided, so a fully passing test suite is not yet confirmed. The freeze is a scope decision, not a claim that all source data are accurate, all overlaps are identified, or all trails are currently accessible. The next phase is domain class and data structure design, followed by the exertion model, optimization objective, algorithm selection and evaluation, and user interactions. These planner components remain to be implemented.
+
+
+### Follow-up discussion: living system specification
+
+**Request:** I pointed out that SPEC.md should be written during development rather than postponed until the end of the project, since the project scope and data contract were already agreed. I requested an initial SPEC.md with unfinished sections marked TBD.
+
+**AI assistance:** ChatGPT reviewed the course specification, the existing AI log, the README, and the implemented preprocessing schema, then created SPEC.md at the repository root. It documents the purpose, planned inputs and outputs, supported parks, complete-activity inclusion policy, official data sources, acquisition and normalization rules, implemented JSON fields, frozen dataset statistics, time estimation and discretization rules, validation, current test status, and limitations. It includes a checkable falsification condition for the implemented data contract. It explicitly marks the domain class design, exertion model, optimization objective, final DS&A choice and alternative, complexity analysis, algorithm-specific falsification, evaluation, and interface details TBD.
+
+**What I kept and why:** The specification is a living contract, to be updated as each outstanding decision is made before implementation. This separates the system's requirements from the chronological AI usage log and prevents undocumented assumptions from being treated as finalized design decisions. No planner code or dataset changes were made. The specification draft remains subject to student review, and its algorithm-specific sections must be completed before final submission.
