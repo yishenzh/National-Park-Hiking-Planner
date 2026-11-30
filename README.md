@@ -62,3 +62,22 @@ python3 -m scripts.inspect_data
 ```
 
 This generates `data/inspection/coverage.json` (field coverage counts) and `data/inspection/records.csv` (source-record evidence). These files are excluded from Git and do not need to be supplied separately. Inspection results are preliminary and are not a cleaned trail database.
+
+## Data preprocessing
+
+Generate the standardized database from the committed raw snapshots:
+
+```bash
+python3 -m scripts.preprocess_data
+python3 -m pytest -q
+```
+
+No API key, network requests, or saved inspection reports are needed. The preprocessor invokes the inspector directly and writes:
+
+- `data/processed/parks.json`: selected park metadata.
+- `data/processed/trails.json`: complete hiking activities with unique IDs, mutual-exclusion group IDs, miles, difficulty, Average and Pessimistic durations in minutes, source/estimation indicators, snapshot access status, and source provenance.
+- `data/processed/preprocessing_report.json`: activity counts and excluded source records with reasons.
+
+The preprocessor uses general field parsing plus named, snapshot-specific rules for ambiguous route variants. It prioritizes explicit distances and imperial units, excludes records without a reliable complete-activity distance, and merges reviewed duplicate sources. An official time range gives its mean and upper bound; missing or inapplicable times are estimated using the agreed distance/difficulty speed model. Unknown difficulty is retained and uses Normal speed for calculation. The minute values are not discretized here: rounding each activity upward to a half-hour slot belongs to the planner.
+
+The database is a demo, not a live hiking or safety advisory. Source access statements are snapshots; Unknown does not establish that an activity is open. Named exceptions and known duplicate/group relationships are specific to the currently committed sources and must be reviewed if the raw data is refreshed. Distance ranges without identifiable complete routes and partial-route distances are excluded rather than invented. The preprocessing report should be reviewed before the processed database is used by the planner. The exertion model and recommendation algorithm are not yet implemented.
