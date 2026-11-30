@@ -254,7 +254,7 @@ def routes_for(row):
         # Do not take mileage from trailhead directions or safety warnings.
         if park == "yell":
             candidates = [s for s in text.split(" | ") if re.search(
-                r"^This is (?:a|an)\b.*\btrail that begins and ends\b", s, re.I)]
+                r"^This is (?:a|an)\b.*\btrail(?:\s+of\b[^.!?]*?)?\s+that begins and ends\b", s, re.I)]
             if len(candidates) != 1:
                 return []
             text = candidates[0]
@@ -265,6 +265,10 @@ def routes_for(row):
     miles = parse_distance(text)
     if miles is None or miles <= 0:
         return []
+    # A loop can have distinct entrances in the same parking lot.
+    # An explicitly shared start/end location takes precedence over that phrase.
+    if LOOP.search(text) and re.search(r"\bbegins and ends at the same\b", text, re.I):
+        return [R("", miles, "loop")]
     if ONEWAY.search(text):
         # A one-way source time is not automatically a round-trip time.
         bounds = parse_duration(evidence(row, "duration"))
