@@ -26,3 +26,17 @@ python -m pytest -q
 ```
 
 The initial tests use mock responses and temporary files; they do not require API access. Full trail detail-page coverage, dynamically loaded hiking lists, data cleaning, and the final planning algorithm are outside this initial downloader.
+
+## Supplementary raw data acquisition
+
+After downloading the initial hiking webpages, run this command from the repository root:
+
+```bash
+python3 -m scripts.fetch_supplementary
+```
+
+This separate stage discovers Yellowstone's linked activity pages from saved regional HTML. It also reads the public NPS search query configurations embedded in the Zion Canyon, Kolob Canyons, and Great Smoky Mountains webpages, saves their JSON responses, and attempts to download the returned official activity pages. It does not require an API key for these public webpages or search requests.
+
+Results are saved under each park's `details/` and (where applicable) `listings/` directories. The existing manifest is extended. Existing snapshots are skipped by default; `--refresh` explicitly replaces them. An unfamiliar listing response or a discrepancy in the number of returned records is reported as a failure, and any valid JSON response remains available for inspection. The NPS search endpoint is not the documented NPS Data API and its live response format has not yet been verified.
+
+Run the offline checks using `python3 -m pytest -q`. They do not establish live endpoint availability or trail field completeness.
