@@ -242,3 +242,34 @@ The report shows that Great Smoky Mountains lacks recognized duration informatio
 **Implementation choices and limitations:** ChatGPT used named rules rather than attempting general natural-language route extraction. Ambiguous published distance ranges without identifiable complete routes (including the currently inspected Half Dome and Vernal/Nevada Fall records) are excluded pending better source evidence; all clearly identified variants supported by the implemented rules are retained. Conflicting values follow deterministic selection conventions. Ambiguous combined difficulty ratings are mapped conservatively to the higher difficulty, and unscoped duration values are not reused for different route variants. Grouping and access classifications cover reviewed cases rather than all possible geographical overlaps or real-time conditions. The generated report must be reviewed to assess the resulting data coverage and exclusions. Named exceptions need review if the source snapshots change. No additional external distances were invented.
 
 **Status:** The preprocessing code, tests, and README updates were committed to GitHub. The new tests and full preprocessing run have not yet been executed in the student's WSL environment, and the standardized record count has not been verified. There are now 35 written offline test cases across the acquisition, inspection, and preprocessing modules. Next, run the tests and preprocessor, inspect the output and exclusions, and only then finalize the domain classes, exertion model, objective, and optimization algorithm. Half-hour rounding and group mutual exclusion are planner rules, not implemented recommendation functionality at this stage.
+
+
+### Follow-up discussion: database acceptance, parser correction, and scope freeze
+
+**Request:** I ran the preprocessor in WSL, shared the initial output and generated database content, discussed excluded activities with ChatGPT, requested a small parser correction, and approved freezing the first dataset version.
+
+**Observed results:** The initial run generated 197 activities from 192 source records and excluded 17 source records. We reviewed the park metadata, trail data, and exclusion report. Yellowstone's missing park description is acceptable because it is not needed by the optimizer. The review also identified limitations in route-type classification, consistency between estimated and official durations for variants, restriction-note relevance, and incomplete geographic overlap grouping. These limitations are not claims of comprehensive semantic validation.
+
+**AI assistance and correction:** The exclusion report contained Mud Volcano Trail even though its source explicitly described a 0.6-mile loop beginning and ending at the same parking lot. ChatGPT modified the generic parser to recognize intervening trail descriptions and to prioritize an explicitly complete loop with a shared start/end location over the phrase "different trailheads." No trail-specific distance override was added for this correction. Two regression tests were added: the same-parking-lot loop must remain 0.6 miles, and a genuinely one-way route between distinct trailheads must still be converted to a round trip.
+
+**Scope decision:** I questioned the exclusion of Angels Landing. Its acquired detail page gives a partial segment rather than the complete hike from the accessible starting point. ChatGPT discussed targeted supplementary acquisition and a bounded generic link-following crawler. I rejected special acquisition for individual famous trails, emphasized generality, and ultimately agreed not to add a supplementary crawler. This follows the original Session 1 decision to represent complete, independently selectable hiking activities rather than physical trail segments. Only activities with reliably identifiable complete distances in the acquired sources are included. Exhaustive coverage is not a requirement; famous hikes may be absent. This intentional limitation and its rationale (avoiding underestimated time and exertion costs) should be stated in SPEC.md. No new external source data was added in this discussion.
+
+**Final observed preprocessing results (after the correction):**
+
+| Measure | Count |
+|---|---:|
+| Raw source records inspected | 192 |
+| Standardized activities | 198 |
+| Excluded source records | 16 |
+| Great Smoky Mountains | 40 |
+| Mount Rainier | 24 |
+| Yellowstone | 56 |
+| Yosemite | 55 |
+| Zion | 23 |
+| Official duration | 108 |
+| Estimated duration | 90 |
+| Unknown access status | 189 |
+| Closed access status | 9 |
+| Explicitly open access status | 0 |
+
+**Accepted decision and status:** I approved freezing the first standardized dataset and ending further routine acquisition and cleaning work for this demo. The corrected preprocessing run was confirmed by my WSL output. There are now 37 written offline tests across the acquisition, inspection, and preprocessing modules; the final pytest pass/fail summary has not been provided, so a fully passing test suite is not yet confirmed. The freeze is a scope decision, not a claim that all source data are accurate, all overlaps are identified, or all trails are currently accessible. The next phase is domain class and data structure design, followed by the exertion model, optimization objective, algorithm selection and evaluation, and user interactions. These planner components remain to be implemented.
