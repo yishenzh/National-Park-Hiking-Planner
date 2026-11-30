@@ -1,20 +1,32 @@
 # National-Park-Hiking-Planner
 SI507 2026FA Final Project
 
-## Raw data acquisition
+## Setup and reuse
 
-Run these commands from the repository root in WSL (Python 3.10 or later).
+Run commands from the repository root using Python 3.10 or later. Install the dependencies listed in the committed `requirements.txt` in your Python environment:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
-Keep the NPS API key in a local `.env` file using the setting `NPS_API_KEY`. Never commit the real key.
+A virtual environment is optional. The repository already contains the original data snapshots and their provenance manifest under `data/raw/`. To inspect these snapshots or run the offline tests, no additional data files, API key, or network access are required once the dependencies are available.
+
+### Additional local file for API access
+
+If you want to retrieve or refresh park metadata from the NPS Data API, obtain your own API key at https://www.nps.gov/subjects/developer/get-started.htm and create a file named `.env` in the repository root with the following content:
+
+```dotenv
+NPS_API_KEY=your_own_api_key
+```
+
+Replace the placeholder with your actual key. The `.env` file is intentionally excluded from Git. Alternatively, set the `NPS_API_KEY` environment variable directly. Do not commit or share your real key.
+
+The credential is only needed when actually requesting park metadata from the API; public hiking webpage downloads and supplementary listings do not require it. Use `--skip-api` if you only need to retrieve hiking webpages. Generated inspection reports are not included in Git and can be recreated locally.
+
+## Raw data acquisition
 
 ```bash
-python scripts/fetch_data.py
+python3 scripts/fetch_data.py
 ```
 
 The script retrieves the five selected parks from the NPS parks API and downloads an explicit initial set of 23 official hiking pages. Existing nonempty snapshots are skipped by default. Use `--refresh` to explicitly replace snapshots, or `--skip-api` to retrieve only public hiking webpages. A failed request or basic response validation does not overwrite the existing data. The process returns a nonzero exit code when any configured source fails.
@@ -22,7 +34,7 @@ The script retrieves the five selected parks from the NPS parks API and download
 The response bodies are saved under `data/raw/`, with source URLs and UTC retrieval timestamps in `data/raw/manifest.json`. Older manually downloaded snapshots have an unknown timestamp unless refreshed. Basic response validation does not establish that each webpage contains all desired trail fields.
 
 ```bash
-python -m pytest -q
+python3 -m pytest -q
 ```
 
 The initial tests use mock responses and temporary files; they do not require API access. Full trail detail-page coverage, dynamically loaded hiking lists, data cleaning, and the final planning algorithm are outside this initial downloader.
@@ -37,6 +49,16 @@ python3 -m scripts.fetch_supplementary
 
 This separate stage discovers Yellowstone's linked activity pages from saved regional HTML. It also reads the public NPS search query configurations embedded in the Zion Canyon, Kolob Canyons, and Great Smoky Mountains webpages, saves their JSON responses, and attempts to download the returned official activity pages. It does not require an API key for these public webpages or search requests.
 
-Results are saved under each park's `details/` and (where applicable) `listings/` directories. The existing manifest is extended. Existing snapshots are skipped by default; `--refresh` explicitly replaces them. An unfamiliar listing response or a discrepancy in the number of returned records is reported as a failure, and any valid JSON response remains available for inspection. The NPS search endpoint is not the documented NPS Data API and its live response format has not yet been verified.
+Results are saved under each park's `details/` and (where applicable) `listings/` directories. The existing manifest is extended. Existing snapshots are skipped by default; `--refresh` explicitly replaces them. An unfamiliar listing response or a discrepancy in the number of returned records is reported as a failure, and any valid JSON response remains available for inspection. The NPS search endpoint is separate from the documented NPS Data API. Its response format was verified against the five committed listing snapshots; future availability and format are not guaranteed.
 
 Run the offline checks using `python3 -m pytest -q`. They do not establish live endpoint availability or trail field completeness.
+
+## Raw data inspection
+
+To regenerate the inspection reports from the committed snapshots without downloading data again:
+
+```bash
+python3 -m scripts.inspect_data
+```
+
+This generates `data/inspection/coverage.json` (field coverage counts) and `data/inspection/records.csv` (source-record evidence). These files are excluded from Git and do not need to be supplied separately. Inspection results are preliminary and are not a cleaned trail database.
