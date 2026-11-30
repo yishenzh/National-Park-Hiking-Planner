@@ -1,0 +1,474 @@
+"""Normalize saved NPS sources into a reproducible demo hiking database.
+
+Run: python3 -m scripts.preprocess_data
+No network requests; raw files remain unchanged. The inspection heuristics are
+not treated as validated values. Named exceptions describe reviewed snapshots.
+"""
+
+import argparse
+from collections import Counter
+from dataclasses import dataclass
+import json
+import math
+from pathlib import Path
+import re
+
+from scripts.inspect_data import ROOT, PARKS, inspect
+
+SPEEDS = {"easy": (3.0, 2.0), "normal": (2.5, 1.5),
+          "hard": (2.0, 1.0), "unknown": (2.5, 1.5)}
+NUMBER = r"(?:\d[\d,]*(?:\.\d+)?|\.\d+)"
+MILES = re.compile(r"(?<![\d.])(" + NUMBER + r")\s*[- ]?\s*mi(?:les?)?\b", re.I)
+YARDS = re.compile(r"(?<![\d.])(" + NUMBER + r")\s*[- ]?\s*(?:yards?|yds?)\b", re.I)
+KM = re.compile(r"(?<![\d.])(" + NUMBER + r")\s*[- ]?\s*(?:km|kilomet(?:er|re)s?)\b", re.I)
+TIME = re.compile(r"(" + NUMBER + r")(?:\s*[-–—]\s*(" + NUMBER +
+                  r"))?\s*(hours?|hrs?|minutes?|mins?)\b", re.I)
+FEET = re.compile(r"(" + NUMBER + r")\s*[- ]?\s*(?:feet|ft)\b", re.I)
+ROUND = re.compile(r"round[\s-]*trip|there[\s-]+and[\s-]+back|out[\s-]+and[\s-]+back|(?:lake|falls) & back", re.I)
+ONEWAY = re.compile(r"one[\s-]+way|through[\s-]+hike|through trail|from one end to the other|different trailheads", re.I)
+LOOP = re.compile(r"\bloop\b", re.I)
+RESTRICTION = re.compile(r"\b(?:closed|closure|permit|rockfall|washed out|seasonal(?:ly)?|no public access|inaccessible)\b", re.I)
+
+
+@dataclass(frozen=True)
+class Route:
+    """A complete activity, with reviewed overrides where necessary.
+
+    time: 'source' uses the inspected duration; None requests estimation;
+    a pair contains explicitly scoped source minutes for this variant.
+    """
+    suffix: str
+    miles: float
+    kind: str
+    time: object = "source"
+    elevation: float | None = None
+    difficulty: str | None = None
+    trailhead: str | None = None
+    status: str | None = None
+    note: str = ""
+
+
+# These exceptions are based on the inspected NPS snapshots, not outside
+# estimates of distance. Distances below already describe complete activities.
+# Unscoped variant durations are estimated rather than copied from another route.
+R = Route
+ROUTES = {
+    ("grsm", "Hike to Alum Cave Bluffs"): [
+        R("", 4.6, "out_and_back", None),
+        R("Arch Rock", 2.8, "out_and_back", None, difficulty="normal")],
+    ("grsm", "Hike Cooper Road Trail"): [R("", 21.8, "out_and_back", None, note="10.9 miles one way, doubled.")],
+    ("grsm", "Hike Porters Creek Trail"): [R("Fern Branch Falls", 4, "out_and_back", None, difficulty="normal")],
+    ("grsm", "Hike West Prong Trail"): [R("", 5.4, "out_and_back", None)],
+    ("mora", "Emmons Vista & Silver Forest Trail"): [
+        R("Emmons Vista", 0.8, "out_and_back", None, note="0.4 miles to overlooks, return by same route."),
+        R("Silver Forest", 1.6, "out_and_back")],
+    ("mora", "Sunrise Nature Trail"): [R("", 1.5, "loop", note="Distance column paired with round-trip hiking time.")],
+    ("mora", "Glacier Basin Trail"): [R("", 7, "out_and_back", note="Distance column paired with round-trip hiking time.")],
+    ("mora", "Hot Springs Nature Trail"): [R("", 0.5, "loop", status="closed")],
+    ("mora", "Silver Falls Trail"): [
+        R("Campground loop", 3, "loop", status="closed"),
+        R("From Grove of the Patriarchs parking lot", 1, "out_and_back", (45, 45),
+          trailhead="Grove of the Patriarchs parking lot via Eastside Trail",
+          status="unknown", note="Alternate trailhead row beneath Silver Falls in the source table.")],
+    ("yell", "Forces of the Northern Range Self-guided Trail"): [R("", 0.5, "unknown", note="Source describes a complete 0.5-mile boardwalk hike; shape is unspecified.")],
+    ("yell", "Avalanche Peak Trail"): [R("", 4.2, "out_and_back", note="2.1-mile ascent; source directs hikers to return the same way.")],
+    ("yell", "Fairy Falls Trail"): [
+        R("5.4-mile route", 5.4, "out_and_back", None),
+        R("6.7-mile route", 6.7, "out_and_back", None),
+        R("5.4-mile route with geyser extension", 6.6, "out_and_back", None),
+        R("6.7-mile route with geyser extension", 7.9, "out_and_back", None)],
+    ("yell", "Howard Eaton Trail (Canyon Area)"): [
+        R("Cascade Lake", 5.2, "out_and_back", None),
+        R("Grebe Lake", 9, "out_and_back", None),
+        R("Wolf Lake", 12.6, "out_and_back", None),
+        R("Ice Lake", 21.4, "out_and_back", None)],
+    ("yell", "Lava Creek Trail"): [R("", 8.4, "out_and_back", None, note="Source directs hikers to return by the same route; bridge access is restricted.")],
+    ("yell", "Rescue Creek Trail"): [R("", 16, "out_and_back", None, note="Source directs hikers to return by the same route; bridge access is restricted.")],
+    ("yell", "Mystic Falls Trail"): [
+        R("", 2.4, "out_and_back"),
+        R("Extended route", 3.9, "loop", None, note="Source adds 1.5 miles to the main route.")],
+    ("yell", "Observation Point Trail"): [
+        R("", 1.6, "out_and_back"),
+        R("Via Solitary Geyser", 2.5, "loop", None)],
+    ("yell", "Slough Creek Trail"): [
+        R("First meadow", 3.4, "out_and_back"),
+        R("Second meadow", 8.6, "out_and_back", None)],
+    ("yose", "Smith Peak"): [
+        R("From beyond entrance station", 13, "out_and_back", None, 3700,
+          trailhead="Six miles beyond the entrance station"),
+        R("From entrance station", 16, "out_and_back", None, 3300,
+          trailhead="Hetch Hetchy entrance station")],
+    ("yose", "Laurel/Vernon/Rancheria Loop"): [
+        R("Short day hike", 8, "out_and_back", None, difficulty="hard",
+          note="The 29-mile source itinerary is explicitly a multi-day hike and is excluded.")],
+    ("yose", "Dog Lake & Lembert Dome"): [
+        R("", 3.8, "out_and_back", "source", 850),
+        R("Full loop", 5, "loop", None)],
+    ("yose", "Mirror Lake Loop"): [
+        R("Lake and back", 2, "out_and_back", None, 100, "easy"),
+        R("Full loop", 5, "loop", None, 200, "normal")],
+    ("yose", "Valley Loop Trail"): [
+        R("Half loop", 6.5, "loop", None),
+        R("Full loop", 13, "loop", None)],
+    ("yose", "Yosemite Falls Trail"): [
+        R("Short route", 2, "out_and_back", None, 1000, "normal"),
+        R("Long route", 7.2, "out_and_back", None, 2700, "hard")],
+    ("yose", "Vernal Fall and Nevada Fall Trails"): [
+        R("Reported short option", 1.6, "out_and_back", None, 400, "normal",
+          note="Short endpoint of the published route-distance range; exact endpoint not specified in the table."),
+        R("Reported long option", 8, "out_and_back", None, 2000, "hard",
+          note="Long endpoint of the published route-distance range; exact endpoint not specified in the table.")],
+    ("yose", "Half Dome Trail"): [
+        R("Reported shorter option", 14, "out_and_back", None, 4800,
+          note="Endpoint of published distance range; exact route not specified."),
+        R("Reported longer option", 16.4, "out_and_back", None, 4800,
+          note="Endpoint of published distance range; exact route not specified.")],
+    ("yose", "Alder Creek"): [
+        R("", 12, "out_and_back", "source", 2500),
+        R("From Mosquito Creek", 7.4, "out_and_back", None,
+          trailhead="Mosquito Creek Trailhead on Wawona Road")],
+    ("zion", "Canyon Overlook"): [R("", 1, "out_and_back")],
+    ("zion", "Pa'rus Trail"): [R("", 7, "out_and_back", None, note="Saved detail page reports 3.5 miles from one end to the other; doubled per project rule.")],
+    ("zion", "East Rim Trail"): [
+        R("To Stave Spring", 11.8, "out_and_back", (360, 360)),
+        R("To Observation Point", 21.2, "out_and_back", (480, 840))],
+    ("zion", "East Mesa Trail to Observation Point"): [
+        R("To East Rim Trail", 6, "out_and_back", None),
+        R("To Observation Point", 6.8, "out_and_back", (180, 180))],
+    ("zion", "Stave Spring Trail"): [R("", 0.6, "out_and_back", None)],
+    ("zion", "Deertrap Mountain Trail"): [
+        R("From East Rim Trailhead", 20.4, "out_and_back", None, trailhead="East Rim Trailhead"),
+        R("From Stave Spring Trailhead", 9.8, "out_and_back", None, trailhead="Stave Spring Trailhead")],
+    ("zion", "Cable Mountain Trail"): [
+        R("From East Entrance", 17.6, "out_and_back", None, trailhead="East Entrance Trailhead"),
+        R("From Stave Spring", 7, "out_and_back", None, trailhead="Stave Spring Trailhead")],
+    ("zion", "Chinle Trail"): [
+        R("To Coalpits Wash Trailhead", 23.4, "out_and_back", None),
+        R("To Coalpits Spring", 16.4, "out_and_back", None)],
+    ("zion", "Coalpits Wash Trail"): [
+        R("To Coalpits Spring", 7.2, "out_and_back", (240, 240)),
+        R("To Chinle Trailhead", 23.4, "out_and_back", None)],
+}
+
+# Known aliases and overlapping alternatives are intentionally limited to the
+# reviewed dataset, not a claim to model all geographic overlap.
+ALIASES = {("zion", "Canyon Overlook"): "Canyon Overlook Trail"}
+GROUPS = {
+    ("grsm", "Hike to Alum Cave Bluffs"): "Alum Cave Trail",
+    ("grsm", "Hike to Mount Le Conte on Alum Cave Trail"): "Alum Cave Trail",
+    ("yell", "Chittenden Road - Mount Washburn Trail"): "Mount Washburn",
+    ("yell", "Dunraven Pass - Mount Washburn Trail"): "Mount Washburn",
+    ("yell", "Mount Washburn Spur Trail"): "Mount Washburn",
+    ("yose", "Tioga Road to Lukens Lake"): "Lukens Lake",
+    ("yose", "White Wolf to Lukens Lake"): "Lukens Lake",
+    ("zion", "Chinle Trail"): "Chinle and Coalpits Wash",
+    ("zion", "Coalpits Wash Trail"): "Chinle and Coalpits Wash",
+}
+CLOSED = {
+    ("grsm", "Hike to Laurel Falls"): "Source states trail is closed for rehabilitation.",
+    ("mora", "Grove of the Patriarchs Trail"): "Source states closed to public entry until bridge replacement.",
+}
+CARBON = {"Carbon River Rain Forest Nature Trail", "Old Mine Trail",
+          "Chenuis Falls Trail", "Green Lake Trail", "Tolmie Peak Trail"}
+
+
+def number(value):
+    return float(value.replace(",", ""))
+
+
+def evidence(row, field):
+    return row["fields"].get(field, {}).get("evidence", "")
+
+
+def explicit(row, field):
+    return row["fields"].get(field, {}).get("status") == "explicit"
+
+
+def slug(value):
+    return re.sub(r"[^a-z0-9]+", "_", value.lower()).strip("_")
+
+
+def parse_distance(text):
+    """Return one unambiguous imperial mileage (or converted metric value).
+
+    Multiple unequal mileage values require a route-specific rule.
+    """
+    for pattern, factor in ((MILES, 1.0), (YARDS, 1 / 1760), (KM, 1 / 1.609344)):
+        values = {number(m.group(1)) * factor for m in pattern.finditer(text)}
+        if values:
+            return next(iter(values)) if len(values) == 1 else None
+    return None
+
+
+def parse_duration(text):
+    matches = list(TIME.finditer(text))
+    if len(matches) != 1:
+        return None
+    m = matches[0]
+    factor = 60 if m.group(3).lower().startswith("h") else 1
+    lo = number(m.group(1)) * factor
+    hi = number(m.group(2) or m.group(1)) * factor
+    return (lo, hi) if 0 < lo <= hi else None
+
+
+def difficulty(row):
+    text = evidence(row, "difficulty").lower()
+    # Narrative candidates are accepted only when they actually rate a hike.
+    # A moderate grade, climb, or unrelated alternative is not a hike rating.
+    if not explicit(row, "difficulty"):
+        if not re.search(r"\b(?:easy|moderate(?:ly)?|strenuous|challenging|difficult)\s+(?:hike|trail)\b|(?:hike|trail)\s+is\s+(?:easy|moderate|strenuous|challenging|difficult)\b|^(?:moderately (?:easy|strenuous)|easy|moderate|strenuous)(?:[,. ]|$)", text):
+            return "unknown"
+        if re.search(r"alternative|turning around|option to continue|return hike|return route", text):
+            return "unknown"
+    if re.search(r"\b(?:hard|strenuous|difficult|challenging)\b", text):
+        return "hard"
+    if re.search(r"\bmoderate(?:ly)?\b", text) and "moderately easy" not in text:
+        return "normal"
+    if re.search(r"\beasy\b", text):
+        return "easy"
+    return "unknown"
+
+
+def estimate_duration(miles, level):
+    avg_speed, pess_speed = SPEEDS[level]
+    return miles / avg_speed * 60, miles / pess_speed * 60
+
+
+def duration_values(route, row, level):
+    bounds = (parse_duration(evidence(row, "duration"))
+              if route.time == "source" and explicit(row, "duration")
+              else route.time if isinstance(route.time, tuple) else None)
+    if bounds:
+        lo, hi = bounds
+        return (lo + hi) / 2, hi, "official", lo, hi
+    avg, pess = estimate_duration(route.miles, level)
+    return avg, pess, "estimated", None, None
+
+
+def routes_for(row):
+    park, name = evidence(row, "park_code"), evidence(row, "name")
+    key = (park, name)
+    if key in ROUTES:
+        return ROUTES[key]
+    text = evidence(row, "distance")
+    if not explicit(row, "distance"):
+        # Yellowstone's duration accordion usually contains a sentence of
+        # the form "This is a ... trail that begins and ends ...".
+        # Do not take mileage from trailhead directions or safety warnings.
+        if park == "yell":
+            candidates = [s for s in text.split(" | ") if re.search(
+                r"^This is (?:a|an)\b.*\btrail that begins and ends\b", s, re.I)]
+            if len(candidates) != 1:
+                return []
+            text = candidates[0]
+        elif park == "zion" and name in ("Grotto Trail", "Middle Emerald Pools Trail", "Watchman Trail"):
+            pass  # reviewed narrative statements give complete round-trip distance
+        else:
+            return []
+    miles = parse_distance(text)
+    if miles is None or miles <= 0:
+        return []
+    if ONEWAY.search(text):
+        # A one-way source time is not automatically a round-trip time.
+        bounds = parse_duration(evidence(row, "duration"))
+        if ROUND.search(evidence(row, "duration")):
+            time = "source"
+        elif ONEWAY.search(evidence(row, "duration")) and bounds:
+            time = (bounds[0] * 2, bounds[1] * 2)
+        else:
+            time = None
+        return [R("", miles * 2, "out_and_back", time,
+                  note="One-way distance doubled for return by same route.")]
+    if LOOP.search(text) or LOOP.search(name):
+        return [R("", miles, "loop")]
+    if ROUND.search(text):
+        return [R("", miles, "out_and_back")]
+    # Unlabeled distances cannot establish a complete hike.
+    return []
+
+
+def access(row, route):
+    key = (evidence(row, "park_code"), evidence(row, "name"))
+    desc = evidence(row, "description")
+    head = evidence(row, "trailhead")
+    notes = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\s+\|\s+", desc)
+             if RESTRICTION.search(s)]
+    if RESTRICTION.search(head):
+        notes.append(head)
+    status = route.status or "unknown"
+    if key in CLOSED:
+        status = "closed"
+        notes.append(CLOSED[key])
+    if key[0] == "mora" and key[1] in CARBON:
+        status = "closed"
+        notes.append("Regional source states no public access via SR 165 and no alternate route.")
+    # Do not infer open from the absence of restrictions; no blanket
+    # interpretation of seasonal notices or unrelated closure statements.
+    return status, " | ".join(dict.fromkeys(notes)) or None
+
+
+def elevation(row, route):
+    if route.elevation is not None:
+        return route.elevation
+    text = evidence(row, "elevation")
+    if (route.suffix or not explicit(row, "elevation")
+            or route.note.startswith("One-way")
+            or re.search(r"elevation change|does not include|loss", text, re.I)):
+        # A net elevation change or a partial segment is not total ascent.
+        return None
+    values = {number(m.group(1)) for m in FEET.finditer(text)}
+    return next(iter(values)) if len(values) == 1 else None
+
+
+def normalize(row, route):
+    park, original = evidence(row, "park_code"), evidence(row, "name")
+    key = (park, original)
+    base = ALIASES.get(key, original)
+    name = base + (" — " + route.suffix if route.suffix else "")
+    group = GROUPS.get(key, base)
+    level = route.difficulty or difficulty(row)
+    avg, pess, source, lo, hi = duration_values(route, row, level)
+    status, notes = access(row, route)
+    return {
+        "trail_id": park + "_" + slug(name),
+        "trail_group_id": park + "_" + slug(group),
+        "park_code": park, "name": name,
+        "region": evidence(row, "region") or None,
+        "distance_miles": round(route.miles, 6),
+        "trail_type": route.kind, "difficulty": level,
+        "duration_average_min": round(avg, 6),
+        "duration_pessimistic_min": round(pess, 6),
+        "duration_source": source,
+        "duration_source_min": lo, "duration_source_max": hi,
+        "elevation_gain_ft": elevation(row, route),
+        "trailhead": route.trailhead or evidence(row, "trailhead") or None,
+        "access_status": status, "access_notes": notes,
+        "description": evidence(row, "description") or None,
+        "source_urls": [evidence(row, "source_url")],
+        "source_records": [{"file": row["source_file"], "name": original}],
+        "processing_notes": [route.note] if route.note else [],
+    }
+
+
+def merge(existing, incoming):
+    """Stable priority: structured regional distance, then first valid value.
+
+    The only automatic cross-source aliases are reviewed duplicates.
+    Preserve both source URLs. Prefer official duration over estimation.
+    """
+    existing["source_urls"] = sorted(set(existing["source_urls"] + incoming["source_urls"]))
+    existing["source_records"].extend(incoming["source_records"])
+    if existing["distance_miles"] != incoming["distance_miles"]:
+        existing["processing_notes"].append("Conflicting distances; kept first valid distance.")
+        return existing
+    for field in ("region", "elevation_gain_ft", "trailhead", "description"):
+        if existing[field] is None:
+            existing[field] = incoming[field]
+    if existing["difficulty"] == "unknown":
+        existing["difficulty"] = incoming["difficulty"]
+    if existing["duration_source"] == "estimated" and incoming["duration_source"] == "official":
+        for field in ("duration_average_min", "duration_pessimistic_min", "duration_source",
+                      "duration_source_min", "duration_source_max"):
+            existing[field] = incoming[field]
+    if existing["duration_source"] == "estimated":
+        avg, pess = estimate_duration(existing["distance_miles"], existing["difficulty"])
+        existing["duration_average_min"] = round(avg, 6)
+        existing["duration_pessimistic_min"] = round(pess, 6)
+    if incoming["access_status"] == "closed":
+        existing["access_status"] = "closed"
+    elif existing["access_status"] == "unknown":
+        existing["access_status"] = incoming["access_status"]
+    existing["access_notes"] = " | ".join(dict.fromkeys(
+        n for n in (existing["access_notes"], incoming["access_notes"]) if n)) or None
+    existing["processing_notes"].extend(incoming["processing_notes"])
+    return existing
+
+
+def validate(trails, park_codes):
+    ids = set()
+    for trail in trails:
+        key = trail["trail_id"]
+        if key in ids or not key or not trail["trail_group_id"] or trail["park_code"] not in park_codes:
+            raise ValueError(f"Invalid identity: {key}")
+        ids.add(key)
+        if trail["difficulty"] not in SPEEDS or trail["trail_type"] not in {"out_and_back", "loop", "unknown"}:
+            raise ValueError(f"Invalid route type or difficulty: {key}")
+        if trail["access_status"] not in {"open", "closed", "unknown"}:
+            raise ValueError(f"Invalid access status: {key}")
+        d, a, p = (trail[f] for f in ("distance_miles", "duration_average_min", "duration_pessimistic_min"))
+        if not all(math.isfinite(v) and v > 0 for v in (d, a, p)) or a > p:
+            raise ValueError(f"Invalid distance or duration: {key}")
+        if trail["duration_source"] not in {"official", "estimated"}:
+            raise ValueError(f"Invalid duration provenance: {key}")
+        if not trail["name"] or not trail["source_urls"] or not all(trail["source_urls"]):
+            raise ValueError(f"Missing name or provenance: {key}")
+
+
+def build(raw_dir):
+    rows, warnings = inspect(raw_dir)
+    if warnings:
+        raise ValueError("Raw inspection warnings: " + "; ".join(warnings))
+    raw_parks = json.loads((raw_dir / "parks.json").read_text(encoding="utf-8"))["data"]
+    parks = sorted([
+        {"park_code": p["parkCode"], "name": p["fullName"], "states": p["states"],
+         "description": p["description"], "source_url": p["url"]}
+        for p in raw_parks if p["parkCode"] in PARKS
+    ], key=lambda p: p["park_code"])
+    codes = {p["park_code"] for p in parks}
+    if codes != set(PARKS) or len(parks) != len(codes):
+        raise ValueError("Park metadata does not match the configured five parks.")
+    by_id, excluded = {}, []
+    for row in rows:
+        routes = routes_for(row)
+        if not routes:
+            excluded.append({"park_code": evidence(row, "park_code"), "name": evidence(row, "name"),
+                             "source_file": row["source_file"], "reason": "No reliable complete-activity distance recognized.",
+                             "distance_evidence": evidence(row, "distance")})
+        for route in routes:
+            trail = normalize(row, route)
+            key = trail["trail_id"]
+            if key in by_id:
+                merge(by_id[key], trail)
+            else:
+                by_id[key] = trail
+    trails = sorted(by_id.values(), key=lambda t: t["trail_id"])
+    validate(trails, codes)
+    report = {"source_records": len(rows), "activities": len(trails),
+              "activities_by_park": dict(Counter(t["park_code"] for t in trails)),
+              "duration_sources": dict(Counter(t["duration_source"] for t in trails)),
+              "access_statuses": dict(Counter(t["access_status"] for t in trails)),
+              "excluded_source_records": excluded,
+              "limitations": ["Reviewed snapshot-specific exceptions, not a general-purpose route parser.",
+                              "Source availability is not real-time; unknown does not mean open.",
+                              "Only recognized complete activities and explicitly quantified variants are retained.",
+                              "No geographic overlap detection, exertion model, or recommendation algorithm."]}
+    return parks, trails, report
+
+
+def write_json(path, value):
+    path.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--raw-dir", type=Path, default=ROOT / "data" / "raw")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "data" / "processed")
+    args = parser.parse_args()
+    if args.output_dir.resolve().is_relative_to(args.raw_dir.resolve()):
+        parser.error("Output directory cannot be inside raw data.")
+    parks, trails, report = build(args.raw_dir)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    write_json(args.output_dir / "parks.json", parks)
+    write_json(args.output_dir / "trails.json", trails)
+    write_json(args.output_dir / "preprocessing_report.json", report)
+    print(f"Source records: {report['source_records']}; standardized activities: {len(trails)}")
+    print(f"Excluded source records: {len(report['excluded_source_records'])}")
+    print("By park:", report["activities_by_park"])
+    print("Duration sources:", report["duration_sources"])
+    print("Access statuses:", report["access_statuses"])
+    print(f"Results written to {args.output_dir}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
