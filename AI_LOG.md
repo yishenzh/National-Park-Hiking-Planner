@@ -152,3 +152,20 @@ These findings are preliminary inspections, not a finalized trail inventory or a
 
 ### Current status
 The first batch acquisition has completed successfully, and ChatGPT inspected the committed raw files. The six offline pytest test results have not been confirmed. No new application code or preprocessing rules were implemented in this session. The supplementary acquisition strategy, final schema, exertion model, and planning algorithm remain undecided.
+
+### Follow-up discussion: supplementary acquisition implementation
+
+**Request:** I asked ChatGPT to continue supplementary data acquisition following the first inspection of the 23 raw webpages.
+
+**AI assistance and implementation:**
+- Rediscovered 49 Yellowstone activity detail links from the seven downloaded regional pages and checked the official Cascade Lake Trail detail page, which reports a 4.4-mile there-and-back hike, a 2–3 hour duration, and an easy difficulty.
+- Found the public `/solr/` listing query configurations embedded in the downloaded Zion and Great Smoky Mountains HTML. The configured page-ID counts are 14 for Zion Canyon, 3 for Kolob Canyons, and 39 for Great Smoky Mountains. These are query targets, not confirmed returned records.
+- Implemented `scripts/fetch_supplementary.py` as a separate acquisition stage. It discovers links from local snapshots, attempts to retrieve listing JSON, validates the expected record count and official detail URLs, downloads linked activity pages, and extends the existing provenance manifest.
+- Reused the existing snapshot-preservation behavior and request delay. Added seven offline pytest cases in `tests/test_fetch_supplementary.py` and documented the command in README.md.
+
+**What I kept and why:** I authorized continuation of supplementary acquisition. The implementation retains official NPS sources, raw snapshots, and separation of acquisition from preprocessing. ChatGPT selected direct HTTP access to the public website search endpoint as the first attempt, avoiding browser automation and additional Python dependencies. No data normalization or exertion model was introduced.
+
+**Limitations:** The live `/solr/` response could not be verified in ChatGPT's browsing environment. The expected `response.docs` JSON structure is an implementation assumption that must be tested in WSL. The script preserves valid JSON for inspection and reports unrecognized or incomplete responses rather than silently accepting them. The new code and tests have not yet been executed. The 105 combined activity targets are not a verified final trail count.
+
+### Updated status
+The initial batch acquisition is complete and the supplementary downloader has been implemented and committed. The next step is to run the offline tests and supplementary acquisition locally, review the listing responses and any failures, and commit the resulting snapshots. Final preprocessing rules, database schema, exertion model, and planning algorithm remain open.
