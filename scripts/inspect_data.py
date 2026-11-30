@@ -215,10 +215,21 @@ def table_records(park, path, url, root):
             region = table.text()
         if table.tag != "table":
             continue
-        trs = [n for n in table.nodes() if n.tag == "tr"]
+        # Only rows owned by this table, not by nested layout/content tables.
+        trs = []
+        for child in table.children:
+            if not isinstance(child, Node):
+                continue
+            if child.tag == "tr":
+                trs.append(child)
+            elif child.tag in ("thead", "tbody", "tfoot"):
+                trs.extend(n for n in child.children if isinstance(n, Node) and n.tag == "tr")
         if not trs:
             continue
-        header = trs[0].text().lower()
+        header_cells = [n for n in trs[0].children if isinstance(n, Node) and n.tag in ("td", "th")]
+        if len(header_cells) != (5 if park == "mora" else 4):
+            continue
+        header = " ".join(n.text() for n in header_cells).lower()
         if "trail" not in header or "distance" not in header:
             continue
         if park == "mora" and "hiking time" not in header:
