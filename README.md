@@ -11,7 +11,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Keep the NPS API key in a local `.env` file (see `.env.example`). Never commit the real key.
+Keep the NPS API key in a local `.env` file using the setting `NPS_API_KEY`. Never commit the real key.
 
 ```bash
 python scripts/fetch_data.py
