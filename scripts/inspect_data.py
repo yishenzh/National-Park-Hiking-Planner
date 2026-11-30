@@ -5,7 +5,6 @@ Coverage describes source records and evidence, not validated hiking activities.
 """
 
 import argparse
-from collections import defaultdict
 import csv
 from html.parser import HTMLParser
 import json
@@ -207,7 +206,15 @@ def detail_record(park, path, url, root, listing, region):
 
 def table_records(park, path, url, root):
     rows = []
-    for table in (n for n in root.nodes() if n.tag == "table"):
+    region = ""
+    for table in root.nodes():
+        if park == "mora" and table.tag in HEADINGS and table.text() in (
+            "Longmire Area", "Paradise Area", "Ohanapecosh Area", "Sunrise Area",
+            "Carbon River & Mowich Area",
+        ):
+            region = table.text()
+        if table.tag != "table":
+            continue
         trs = [n for n in table.nodes() if n.tag == "tr"]
         if not trs:
             continue
@@ -231,7 +238,7 @@ def table_records(park, path, url, root):
             else:
                 name, difficulty, distance, elevation = cells
                 vals = {"difficulty": difficulty, "distance": distance, "elevation": elevation}
-            row = record(park, path, url, name, "valley" if park == "yose" else "")
+            row = record(park, path, url, name, "valley" if park == "yose" else region)
             for key, value in vals.items():
                 put(row, key, value)
             route_clue(row, distance, "explicit")
