@@ -1,0 +1,73 @@
+{
+  "definition": "Candidate source acquisition only; not validated trail coverage.",
+  "mode": "acquire",
+  "requested_park_codes": [
+    "arch"
+  ],
+  "limits_per_park": {
+    "pages": 35,
+    "details": 150,
+    "listings": 30
+  },
+  "parks": {
+    "arch": {
+      "status": "partial",
+      "page_attempts": 17,
+      "gateway_pages": [
+        "https://www.nps.gov/arch/index.htm",
+        "https://www.nps.gov/arch/espanol/index.htm",
+        "https://www.nps.gov/arch/learn/historyculture/index.htm",
+        "https://www.nps.gov/arch/learn/index.htm",
+        "https://www.nps.gov/arch/learn/nature/index.htm",
+        "https://www.nps.gov/arch/planyourvisit/index.htm",
+        "https://www.nps.gov/arch/learn/education/index.htm",
+        "https://www.nps.gov/arch/learn/kidsyouth/index.htm",
+        "https://www.nps.gov/arch/learn/management/index.htm",
+        "https://www.nps.gov/arch/learn/news/index.htm",
+        "https://www.nps.gov/arch/learn/photosmultimedia/index.htm",
+        "https://www.nps.gov/arch/planyourvisit/placestogo.htm"
+      ],
+      "guide_pages": [
+        "https://www.nps.gov/arch/planyourvisit/hiking.htm",
+        "https://www.nps.gov/arch/planyourvisit/safety.htm",
+        "https://www.nps.gov/arch/planyourvisit/courthouse-towers.htm",
+        "https://www.nps.gov/arch/planyourvisit/fiery-furnace-hike.htm",
+        "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm"
+      ],
+      "listing_urls": [],
+      "listing_attempts": 0,
+      "detail_candidates": [
+        {
+          "url": "https://www.nps.gov/thingstodo/arches-sunrise-lasal-mountains.htm",
+          "discovered_from": "https://www.nps.gov/arch/planyourvisit/courthouse-towers.htm"
+        }
+      ],
+      "detail_attempts": 1,
+      "detail_snapshots": [
+        "https://www.nps.gov/thingstodo/arches-sunrise-lasal-mountains.htm"
+      ],
+      "limits": {
+        "queued_pages_remaining": 0,
+        "depth_skipped": 0,
+        "listings_skipped": 0,
+        "details_over_limit": 0
+      },
+      "failures": [
+        {
+          "url": "https://www.nps.gov/arch/planyourvisit/hiking.htm",
+          "stage": "listing_discovery",
+          "error": "ValueError: Unexpected listing page-ID query."
+        },
+        {
+          "url": "https://www.nps.gov/arch/planyourvisit/safety.htm",
+          "stage": "listing_discovery",
+          "error": "ValueError: Unexpected listing page-ID query."
+        }
+      ]
+    }
+  },
+  "summary": {
+    "partial": 1
+  },
+  "processed_park_codes": 1
+}

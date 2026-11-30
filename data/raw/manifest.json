@@ -1,4 +1,124 @@
 {
+  "hiking/acad/discovery/calendar-4c18bd4d246c.html": {
+    "retrieved_at": "2026-11-30T23:11:19.095813+00:00",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/calendar.htm"
+  },
+  "hiking/acad/discovery/index-29928576c8a8.html": {
+    "retrieved_at": "2026-11-30T23:11:17.052033+00:00",
+    "source_url": "https://www.nps.gov/acad/learn/photosmultimedia/index.htm"
+  },
+  "hiking/acad/discovery/index-383ec4f49db3.html": {
+    "retrieved_at": "2026-11-30T23:11:10.898549+00:00",
+    "source_url": "https://www.nps.gov/acad/learn/index.htm"
+  },
+  "hiking/acad/discovery/index-3b854ffe0191.html": {
+    "retrieved_at": "2026-11-30T23:11:13.975736+00:00",
+    "source_url": "https://www.nps.gov/acad/learn/management/index.htm"
+  },
+  "hiking/acad/discovery/index-5c0eb5e553f4.html": {
+    "retrieved_at": "2026-11-30T23:11:12.946353+00:00",
+    "source_url": "https://www.nps.gov/acad/learn/historyculture/index.htm"
+  },
+  "hiking/acad/discovery/index-6dae812e5493.html": {
+    "retrieved_at": "2026-11-30T23:11:09.875757+00:00",
+    "source_url": "https://www.nps.gov/acad/getinvolved/index.htm"
+  },
+  "hiking/acad/discovery/index-808d34145457.html": {
+    "retrieved_at": "2026-11-30T23:11:11.921265+00:00",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/index.htm"
+  },
+  "hiking/acad/discovery/index-90f2f9e88842.html": {
+    "retrieved_at": "2026-11-30T23:11:08.849661+00:00",
+    "source_url": "https://www.nps.gov/acad/espanol/index.htm"
+  },
+  "hiking/acad/discovery/index-983750c454b3.html": {
+    "retrieved_at": "2026-11-30T23:11:16.032351+00:00",
+    "source_url": "https://www.nps.gov/acad/learn/news/index.htm"
+  },
+  "hiking/acad/discovery/index-989e39a1cda9.html": {
+    "retrieved_at": "2026-11-30T23:11:15.003397+00:00",
+    "source_url": "https://www.nps.gov/acad/learn/nature/index.htm"
+  },
+  "hiking/acad/discovery/index-c737ad1d2d0c.html": {
+    "retrieved_at": "2026-11-30T23:11:07.813039+00:00",
+    "source_url": "https://www.nps.gov/acad/index.htm"
+  },
+  "hiking/acad/discovery/placestogo-35486a42ddd1.html": {
+    "retrieved_at": "2026-11-30T23:11:18.073277+00:00",
+    "source_url": "https://www.nps.gov/acad/planyourvisit/placestogo.htm"
+  },
+  "hiking/arch/candidate_details/arches-sunrise-lasal-mountains.htm": {
+    "retrieved_at": "2026-11-30T23:11:37.518786+00:00",
+    "source_url": "https://www.nps.gov/thingstodo/arches-sunrise-lasal-mountains.htm"
+  },
+  "hiking/arch/discovery/courthouse-towers-2e627bbcefa2.html": {
+    "retrieved_at": "2026-11-30T23:11:34.429252+00:00",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/courthouse-towers.htm"
+  },
+  "hiking/arch/discovery/fiery-furnace-hike-9e3e92ba5bb0.html": {
+    "retrieved_at": "2026-11-30T23:11:35.448720+00:00",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-hike.htm"
+  },
+  "hiking/arch/discovery/fiery-furnace-permit-456f0dac103c.html": {
+    "retrieved_at": "2026-11-30T23:11:36.469816+00:00",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/fiery-furnace-permit.htm"
+  },
+  "hiking/arch/discovery/hiking-cd5ab94ca88c.html": {
+    "retrieved_at": "2026-11-30T23:11:21.143280+00:00",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/hiking.htm"
+  },
+  "hiking/arch/discovery/index-13595d18c29b.html": {
+    "retrieved_at": "2026-11-30T23:11:26.248385+00:00",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/index.htm"
+  },
+  "hiking/arch/discovery/index-22c91d716a2d.html": {
+    "retrieved_at": "2026-11-30T23:11:20.119840+00:00",
+    "source_url": "https://www.nps.gov/arch/index.htm"
+  },
+  "hiking/arch/discovery/index-34cb235d147c.html": {
+    "retrieved_at": "2026-11-30T23:11:30.339167+00:00",
+    "source_url": "https://www.nps.gov/arch/learn/news/index.htm"
+  },
+  "hiking/arch/discovery/index-3735ed5d104a.html": {
+    "retrieved_at": "2026-11-30T23:11:27.276605+00:00",
+    "source_url": "https://www.nps.gov/arch/learn/education/index.htm"
+  },
+  "hiking/arch/discovery/index-624c2053049b.html": {
+    "retrieved_at": "2026-11-30T23:11:31.358063+00:00",
+    "source_url": "https://www.nps.gov/arch/learn/photosmultimedia/index.htm"
+  },
+  "hiking/arch/discovery/index-628f07f90401.html": {
+    "retrieved_at": "2026-11-30T23:11:28.297983+00:00",
+    "source_url": "https://www.nps.gov/arch/learn/kidsyouth/index.htm"
+  },
+  "hiking/arch/discovery/index-8f220809a915.html": {
+    "retrieved_at": "2026-11-30T23:11:22.165621+00:00",
+    "source_url": "https://www.nps.gov/arch/espanol/index.htm"
+  },
+  "hiking/arch/discovery/index-b9f77b54a0a7.html": {
+    "retrieved_at": "2026-11-30T23:11:23.185163+00:00",
+    "source_url": "https://www.nps.gov/arch/learn/historyculture/index.htm"
+  },
+  "hiking/arch/discovery/index-be48ace8c54e.html": {
+    "retrieved_at": "2026-11-30T23:11:24.204376+00:00",
+    "source_url": "https://www.nps.gov/arch/learn/index.htm"
+  },
+  "hiking/arch/discovery/index-bebecd170daf.html": {
+    "retrieved_at": "2026-11-30T23:11:29.317867+00:00",
+    "source_url": "https://www.nps.gov/arch/learn/management/index.htm"
+  },
+  "hiking/arch/discovery/index-f09debd76dd7.html": {
+    "retrieved_at": "2026-11-30T23:11:25.224394+00:00",
+    "source_url": "https://www.nps.gov/arch/learn/nature/index.htm"
+  },
+  "hiking/arch/discovery/placestogo-2315399a6210.html": {
+    "retrieved_at": "2026-11-30T23:11:33.405363+00:00",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/placestogo.htm"
+  },
+  "hiking/arch/discovery/safety-9d6082f66791.html": {
+    "retrieved_at": "2026-11-30T23:11:32.381543+00:00",
+    "source_url": "https://www.nps.gov/arch/planyourvisit/safety.htm"
+  },
   "hiking/grsm/day_hikes.html": {
     "retrieved_at": "2026-11-30T20:57:20.336273+00:00",
     "source_url": "https://www.nps.gov/grsm/planyourvisit/day-hikes.htm"
@@ -166,6 +286,82 @@
   "hiking/mora/day_hiking.html": {
     "retrieved_at": null,
     "source_url": "https://www.nps.gov/mora/planyourvisit/day-hiking-at-mount-rainier.htm"
+  },
+  "hiking/olym/discovery/hoh-lake-trail-5462b88626f2.html": {
+    "retrieved_at": "2026-11-30T23:11:59.226399+00:00",
+    "source_url": "https://www.nps.gov/olym/planyourvisit/hoh-lake-trail.htm"
+  },
+  "hiking/olym/discovery/hoh-river-trail-e150b84d2c64.html": {
+    "retrieved_at": "2026-11-30T23:12:00.248840+00:00",
+    "source_url": "https://www.nps.gov/olym/planyourvisit/hoh-river-trail.htm"
+  },
+  "hiking/olym/discovery/index-1cd97edbc83b.html": {
+    "retrieved_at": "2026-11-30T23:11:41.606913+00:00",
+    "source_url": "https://www.nps.gov/olym/planyourvisit/index.htm"
+  },
+  "hiking/olym/discovery/index-221c3fe465be.html": {
+    "retrieved_at": "2026-11-30T23:11:39.561061+00:00",
+    "source_url": "https://www.nps.gov/olym/espanol/index.htm"
+  },
+  "hiking/olym/discovery/index-29c20985b6f2.html": {
+    "retrieved_at": "2026-11-30T23:11:47.757418+00:00",
+    "source_url": "https://www.nps.gov/olym/learn/news/index.htm"
+  },
+  "hiking/olym/discovery/index-49a3fd15ee0a.html": {
+    "retrieved_at": "2026-11-30T23:11:40.583538+00:00",
+    "source_url": "https://www.nps.gov/olym/learn/index.htm"
+  },
+  "hiking/olym/discovery/index-49f91bdd3a2b.html": {
+    "retrieved_at": "2026-11-30T23:11:42.627861+00:00",
+    "source_url": "https://www.nps.gov/olym/learn/education/index.htm"
+  },
+  "hiking/olym/discovery/index-537f4c1bafd6.html": {
+    "retrieved_at": "2026-11-30T23:11:38.535879+00:00",
+    "source_url": "https://www.nps.gov/olym/index.htm"
+  },
+  "hiking/olym/discovery/index-707458a5c0cb.html": {
+    "retrieved_at": "2026-11-30T23:11:48.780911+00:00",
+    "source_url": "https://www.nps.gov/olym/learn/photosmultimedia/index.htm"
+  },
+  "hiking/olym/discovery/index-a715b6b0da9c.html": {
+    "retrieved_at": "2026-11-30T23:11:46.734115+00:00",
+    "source_url": "https://www.nps.gov/olym/learn/nature/index.htm"
+  },
+  "hiking/olym/discovery/index-be174173eb80.html": {
+    "retrieved_at": "2026-11-30T23:11:43.645930+00:00",
+    "source_url": "https://www.nps.gov/olym/learn/historyculture/index.htm"
+  },
+  "hiking/olym/discovery/index-c0bd8613ad53.html": {
+    "retrieved_at": "2026-11-30T23:11:56.126408+00:00",
+    "source_url": "https://www.nps.gov/olym/learn/education/learning/index.htm"
+  },
+  "hiking/olym/discovery/index-d2ab29cc1f56.html": {
+    "retrieved_at": "2026-11-30T23:11:55.067269+00:00",
+    "source_url": "https://www.nps.gov/olym/learn/education/classrooms/index.htm"
+  },
+  "hiking/olym/discovery/index-d66da7d72ff3.html": {
+    "retrieved_at": "2026-11-30T23:11:54.045675+00:00",
+    "source_url": "https://www.nps.gov/olym/forteachers/classrooms/index.htm"
+  },
+  "hiking/olym/discovery/index-fd6305420199.html": {
+    "retrieved_at": "2026-11-30T23:11:45.696548+00:00",
+    "source_url": "https://www.nps.gov/olym/learn/management/index.htm"
+  },
+  "hiking/olym/discovery/index-fed6c34fe9e5.html": {
+    "retrieved_at": "2026-11-30T23:11:44.675515+00:00",
+    "source_url": "https://www.nps.gov/olym/learn/kidsyouth/index.htm"
+  },
+  "hiking/olym/discovery/places-to-go-068ab95a2cb1.html": {
+    "retrieved_at": "2026-11-30T23:11:49.802141+00:00",
+    "source_url": "https://www.nps.gov/olym/planyourvisit/places-to-go.htm"
+  },
+  "hiking/olym/discovery/queets-river-trail-1f2bf9348c6e.html": {
+    "retrieved_at": "2026-11-30T23:11:57.157188+00:00",
+    "source_url": "https://www.nps.gov/olym/planyourvisit/queets-river-trail.htm"
+  },
+  "hiking/olym/discovery/visiting-the-hoh-9ff0148f0312.html": {
+    "retrieved_at": "2026-11-30T23:11:58.199601+00:00",
+    "source_url": "https://www.nps.gov/olym/planyourvisit/visiting-the-hoh.htm"
   },
   "hiking/yell/canyon.html": {
     "retrieved_at": "2026-11-30T20:56:45.309140+00:00",
@@ -531,48 +727,48 @@
     "retrieved_at": "2026-11-30T20:57:15.254227+00:00",
     "source_url": "https://www.nps.gov/zion/planyourvisit/zion-canyon-trail-descriptions.htm"
   },
+  "parks/national_park_system.html": {
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://www.nps.gov/aboutus/national-park-system.htm"
+  },
   "parks/parks_pages/start_000000.json": {
-    "source_url": "https://developer.nps.gov/api/v1/parks?start=0&limit=50",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://developer.nps.gov/api/v1/parks?start=0&limit=50"
   },
   "parks/parks_pages/start_000050.json": {
-    "source_url": "https://developer.nps.gov/api/v1/parks?start=50&limit=50",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://developer.nps.gov/api/v1/parks?start=50&limit=50"
   },
   "parks/parks_pages/start_000100.json": {
-    "source_url": "https://developer.nps.gov/api/v1/parks?start=100&limit=50",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://developer.nps.gov/api/v1/parks?start=100&limit=50"
   },
   "parks/parks_pages/start_000150.json": {
-    "source_url": "https://developer.nps.gov/api/v1/parks?start=150&limit=50",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://developer.nps.gov/api/v1/parks?start=150&limit=50"
   },
   "parks/parks_pages/start_000200.json": {
-    "source_url": "https://developer.nps.gov/api/v1/parks?start=200&limit=50",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://developer.nps.gov/api/v1/parks?start=200&limit=50"
   },
   "parks/parks_pages/start_000250.json": {
-    "source_url": "https://developer.nps.gov/api/v1/parks?start=250&limit=50",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://developer.nps.gov/api/v1/parks?start=250&limit=50"
   },
   "parks/parks_pages/start_000300.json": {
-    "source_url": "https://developer.nps.gov/api/v1/parks?start=300&limit=50",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://developer.nps.gov/api/v1/parks?start=300&limit=50"
   },
   "parks/parks_pages/start_000350.json": {
-    "source_url": "https://developer.nps.gov/api/v1/parks?start=350&limit=50",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://developer.nps.gov/api/v1/parks?start=350&limit=50"
   },
   "parks/parks_pages/start_000400.json": {
-    "source_url": "https://developer.nps.gov/api/v1/parks?start=400&limit=50",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://developer.nps.gov/api/v1/parks?start=400&limit=50"
   },
   "parks/parks_pages/start_000450.json": {
-    "source_url": "https://developer.nps.gov/api/v1/parks?start=450&limit=50",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
-  },
-  "parks/national_park_system.html": {
-    "source_url": "https://www.nps.gov/aboutus/national-park-system.htm",
-    "retrieved_at": "2026-11-30T23:03:38.582284+00:00"
+    "retrieved_at": "2026-11-30T23:03:38.582284+00:00",
+    "source_url": "https://developer.nps.gov/api/v1/parks?start=450&limit=50"
   }
 }
