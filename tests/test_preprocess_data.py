@@ -75,6 +75,22 @@ def test_yellowstone_ignores_trailhead_distance():
     assert routes_for(row(candidates=("distance",), distance="Trailhead: 1 mile north.")) == []
 
 
+def test_complete_loop_with_different_entrances_at_same_parking_lot():
+    r = row("yell", "Mud Volcano Trail", candidates=("distance",),
+            distance="This is a 0.6-mile (1 km) loop trail of boardwalks and pavement that begins and ends at the same parking lot, though at different trailheads.")
+    [route] = routes_for(r)
+    assert route.miles == 0.6
+    assert route.kind == "loop"
+
+
+def test_different_start_and_end_locations_remain_one_way():
+    r = row("yell", candidates=("distance",),
+            distance="This is a 2-mile trail that begins and ends at different trailheads.")
+    [route] = routes_for(r)
+    assert route.miles == 4
+    assert route.kind == "out_and_back"
+
+
 def test_variants_have_unique_ids_but_share_group():
     r = row("yose", "Mirror Lake Loop", distance="2 mi / 3.2 km (lake & back) 5 mi / 8 km (entire loop)")
     variants = [normalize(r, route) for route in routes_for(r)]
