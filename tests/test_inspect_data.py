@@ -115,3 +115,17 @@ def test_summary_and_reports_distinguish_missing_from_candidate(tmp_path):
     write_reports(output, rows, warnings)
     assert (output / "records.csv").exists()
     assert json.loads((output / "coverage.json").read_text())["parks"]["grsm"]["records"] == 1
+
+
+def test_nested_layout_table_does_not_duplicate_hike_rows():
+    html = """
+    <table><tr><td><h2>Sunrise Area</h2>
+      <table><thead><tr><th>Trail</th><th>Description</th><th>Trailhead</th>
+      <th>Distance</th><th>Est. Hiking Time</th></tr></thead>
+      <tbody><tr><td>Naches Peak Loop</td><td>Meadows</td><td>Tipsoo Lake</td>
+      <td>3.5 mi roundtrip</td><td>2 hrs</td></tr></tbody></table>
+    </td></tr></table>
+    """
+    [row] = table_records("mora", "mora/day_hiking.html", "", parse(html))
+    assert evidence(row, "name")["evidence"] == "Naches Peak Loop"
+    assert evidence(row, "region")["evidence"] == "Sunrise Area"
