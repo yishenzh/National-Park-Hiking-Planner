@@ -1,0 +1,98 @@
+{
+  "grsm/day_hikes.html": {
+    "retrieved_at": "2026-11-30T20:57:20.336273+00:00",
+    "source_url": "https://www.nps.gov/grsm/planyourvisit/day-hikes.htm"
+  },
+  "mora/day_hiking.html": {
+    "retrieved_at": null,
+    "source_url": "https://www.nps.gov/mora/planyourvisit/day-hiking-at-mount-rainier.htm"
+  },
+  "parks.json": {
+    "retrieved_at": null,
+    "source_url": "https://developer.nps.gov/api/v1/parks?parkCode=yell,yose,mora,zion,grsm&limit=50"
+  },
+  "yell/canyon.html": {
+    "retrieved_at": "2026-11-30T20:56:45.309140+00:00",
+    "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-canyon-area.htm"
+  },
+  "yell/grant.html": {
+    "retrieved_at": "2026-11-30T20:56:51.401194+00:00",
+    "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-grant-area.htm"
+  },
+  "yell/hiking.html": {
+    "retrieved_at": "2026-11-30T20:56:44.292476+00:00",
+    "source_url": "https://www.nps.gov/yell/planyourvisit/hiking.htm"
+  },
+  "yell/lake.html": {
+    "retrieved_at": "2026-11-30T20:56:46.323436+00:00",
+    "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-lake-area.htm"
+  },
+  "yell/madison.html": {
+    "retrieved_at": "2026-11-30T20:56:47.340284+00:00",
+    "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-madison-area.htm"
+  },
+  "yell/mammoth.html": {
+    "retrieved_at": "2026-11-30T20:56:48.355439+00:00",
+    "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-mammoth-area.htm"
+  },
+  "yell/old_faithful.html": {
+    "retrieved_at": "2026-11-30T20:56:49.371085+00:00",
+    "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-old-faithful-area.htm"
+  },
+  "yell/tower.html": {
+    "retrieved_at": "2026-11-30T20:56:50.386072+00:00",
+    "source_url": "https://www.nps.gov/tripideas/day-hikes-in-the-tower-area.htm"
+  },
+  "yose/crane_flat_white_wolf.html": {
+    "retrieved_at": "2026-11-30T20:57:10.272766+00:00",
+    "source_url": "https://home.nps.gov/yose/planyourvisit/whitewolf.htm"
+  },
+  "yose/glacier_point.html": {
+    "retrieved_at": "2026-11-30T20:57:00.279552+00:00",
+    "source_url": "https://home.nps.gov/yose/planyourvisit/glacierhikes.htm"
+  },
+  "yose/hetch_hetchy.html": {
+    "retrieved_at": "2026-11-30T20:57:07.427389+00:00",
+    "source_url": "https://home.nps.gov/yose/planyourvisit/hetchhetchy.htm"
+  },
+  "yose/hiking.html": {
+    "retrieved_at": "2026-11-30T20:56:53.879865+00:00",
+    "source_url": "https://home.nps.gov/yose/planyourvisit/hiking.htm"
+  },
+  "yose/tuolumne_meadows.html": {
+    "retrieved_at": "2026-11-30T20:57:13.218436+00:00",
+    "source_url": "https://home.nps.gov/yose/planyourvisit/tmhikes.htm"
+  },
+  "yose/valley.html": {
+    "retrieved_at": "2026-11-30T20:56:57.393429+00:00",
+    "source_url": "https://home.nps.gov/yose/planyourvisit/valleyhikes.htm"
+  },
+  "yose/wawona.html": {
+    "retrieved_at": "2026-11-30T20:57:04.458671+00:00",
+    "source_url": "https://home.nps.gov/yose/planyourvisit/wawonahikes.htm"
+  },
+  "zion/east_rim.html": {
+    "retrieved_at": "2026-11-30T20:57:18.301594+00:00",
+    "source_url": "https://www.nps.gov/zion/planyourvisit/east-rim-wilderness-trail-descriptions.htm"
+  },
+  "zion/hiking.html": {
+    "retrieved_at": "2026-11-30T20:57:14.237063+00:00",
+    "source_url": "https://www.nps.gov/zion/planyourvisit/hiking-in-zion.htm"
+  },
+  "zion/kolob_canyons.html": {
+    "retrieved_at": "2026-11-30T20:57:16.270251+00:00",
+    "source_url": "https://www.nps.gov/zion/planyourvisit/kolob-canyons-wilderness-hiking-trails.htm"
+  },
+  "zion/kolob_terrace.html": {
+    "retrieved_at": "2026-11-30T20:57:17.286475+00:00",
+    "source_url": "https://www.nps.gov/zion/planyourvisit/kolob-terrace-wilderness-trail-descriptions.htm"
+  },
+  "zion/southwest_desert.html": {
+    "retrieved_at": "2026-11-30T20:57:19.316810+00:00",
+    "source_url": "https://www.nps.gov/zion/planyourvisit/southwest-desert-wilderness-hiking-trails.htm"
+  },
+  "zion/zion_canyon.html": {
+    "retrieved_at": "2026-11-30T20:57:15.254227+00:00",
+    "source_url": "https://www.nps.gov/zion/planyourvisit/zion-canyon-trail-descriptions.htm"
+  }
+}
