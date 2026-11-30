@@ -105,24 +105,17 @@ ROUTES = {
         R("", 3.8, "out_and_back", "source", 850),
         R("Full loop", 5, "loop", None)],
     ("yose", "Mirror Lake Loop"): [
-        R("Lake and back", 2, "out_and_back", None, 100, "easy"),
-        R("Full loop", 5, "loop", None, 200, "normal")],
+        R("Lake and back", 2, "out_and_back", None, 100),
+        R("Full loop", 5, "loop", None, 200)],
     ("yose", "Valley Loop Trail"): [
         R("Half loop", 6.5, "loop", None),
         R("Full loop", 13, "loop", None)],
     ("yose", "Yosemite Falls Trail"): [
-        R("Short route", 2, "out_and_back", None, 1000, "normal"),
-        R("Long route", 7.2, "out_and_back", None, 2700, "hard")],
-    ("yose", "Vernal Fall and Nevada Fall Trails"): [
-        R("Reported short option", 1.6, "out_and_back", None, 400, "normal",
-          note="Short endpoint of the published route-distance range; exact endpoint not specified in the table."),
-        R("Reported long option", 8, "out_and_back", None, 2000, "hard",
-          note="Long endpoint of the published route-distance range; exact endpoint not specified in the table.")],
-    ("yose", "Half Dome Trail"): [
-        R("Reported shorter option", 14, "out_and_back", None, 4800,
-          note="Endpoint of published distance range; exact route not specified."),
-        R("Reported longer option", 16.4, "out_and_back", None, 4800,
-          note="Endpoint of published distance range; exact route not specified.")],
+        R("Short route", 2, "out_and_back", None, 1000),
+        R("Long route", 7.2, "out_and_back", None, 2700)],
+    # Published ranges without identifiable endpoints are not variants.
+    ("yose", "Vernal Fall and Nevada Fall Trails"): [],
+    ("yose", "Half Dome Trail"): [],
     ("yose", "Alder Creek"): [
         R("", 12, "out_and_back", "source", 2500),
         R("From Mosquito Creek", 7.4, "out_and_back", None,
@@ -154,8 +147,12 @@ ROUTES = {
 # reviewed dataset, not a claim to model all geographic overlap.
 ALIASES = {("zion", "Canyon Overlook"): "Canyon Overlook Trail"}
 GROUPS = {
-    ("grsm", "Hike to Alum Cave Bluffs"): "Alum Cave Trail",
-    ("grsm", "Hike to Mount Le Conte on Alum Cave Trail"): "Alum Cave Trail",
+    ("grsm", "Hike to Alum Cave Bluffs"): "Mount Le Conte and Alum Cave",
+    ("grsm", "Hike to Mount Le Conte on Alum Cave Trail"): "Mount Le Conte and Alum Cave",
+    ("grsm", "Hike to Mount Le Conte on the Appalachian Trail and Boulevard Trail"): "Mount Le Conte and Alum Cave",
+    ("grsm", "Hike to Mount Le Conte on Bullhead Trail"): "Mount Le Conte and Alum Cave",
+    ("grsm", "Hike to Mount Le Conte on Rainbow Falls Trail"): "Mount Le Conte and Alum Cave",
+    ("grsm", "Hike to Mount Le Conte on Trillium Gap Trail"): "Mount Le Conte and Alum Cave",
     ("yell", "Chittenden Road - Mount Washburn Trail"): "Mount Washburn",
     ("yell", "Dunraven Pass - Mount Washburn Trail"): "Mount Washburn",
     ("yell", "Mount Washburn Spur Trail"): "Mount Washburn",
@@ -302,8 +299,12 @@ def access(row, route):
     if key[0] == "mora" and key[1] in CARBON:
         status = "closed"
         notes.append("Regional source states no public access via SR 165 and no alternate route.")
-    # Do not infer open from the absence of restrictions; no blanket
-    # interpretation of seasonal notices or unrelated closure statements.
+    # Accept only a direct affirmative statement with no recognized restriction.
+    if status == "unknown" and not notes:
+        direct = r"(?:this trail|" + re.escape(key[1]) + r")\s+is\s+(?:currently\s+)?open(?:\s+to\s+hikers|\s+for\s+hiking)?[.!]?"
+        if any(re.fullmatch(direct, sentence.strip(), re.I)
+               for sentence in re.split(r"(?<=[.!?])\s+|\s+\|\s+", desc)):
+            status = "open"
     return status, " | ".join(dict.fromkeys(notes)) or None
 
 
@@ -345,7 +346,11 @@ def normalize(row, route):
         "access_status": status, "access_notes": notes,
         "description": evidence(row, "description") or None,
         "source_urls": [evidence(row, "source_url")],
-        "source_records": [{"file": row["source_file"], "name": original}],
+        "source_records": [{"file": row["source_file"], "name": original,
+                            "distance_evidence": evidence(row, "distance"),
+                            "duration_evidence": evidence(row, "duration"),
+                            "difficulty_evidence": evidence(row, "difficulty"),
+                            "elevation_evidence": evidence(row, "elevation")}],
         "processing_notes": [route.note] if route.note else [],
     }
 
@@ -417,15 +422,35 @@ def build(raw_dir):
     codes = {p["park_code"] for p in parks}
     if codes != set(PARKS) or len(parks) != len(codes):
         raise ValueError("Park metadata does not match the configured five parks.")
+    manifest = json.loads((raw_dir / "manifest.json").read_text(encoding="utf-8"))
+    listing_sources = {}
+    for path, meta in sorted(manifest.items()):
+        if "/listings/" not in path:
+            continue
+        for doc in json.loads((raw_dir / path).read_text(encoding="utf-8"))["response"]["docs"]:
+            url = doc["PageURL"]
+            if isinstance(url, list):
+                url = url[0]
+            key = (path.split("/")[0], url.rsplit("/", 1)[-1])
+            listing_sources.setdefault(key, []).append((path, meta))
     by_id, excluded = {}, []
     for row in rows:
         routes = routes_for(row)
         if not routes:
+            reason = ("Published distance range does not identify separate complete routes."
+                      if (evidence(row, "park_code"), evidence(row, "name")) in ROUTES
+                      else "No reliable complete-activity distance recognized.")
             excluded.append({"park_code": evidence(row, "park_code"), "name": evidence(row, "name"),
-                             "source_file": row["source_file"], "reason": "No reliable complete-activity distance recognized.",
+                             "source_file": row["source_file"], "reason": reason,
                              "distance_evidence": evidence(row, "distance")})
         for route in routes:
             trail = normalize(row, route)
+            source = trail["source_records"][0]
+            source["retrieved_at"] = manifest.get(row["source_file"], {}).get("retrieved_at")
+            lookup = (trail["park_code"], Path(row["source_file"]).name)
+            for path, meta in listing_sources.get(lookup, []):
+                trail["source_records"].append({"file": path, "retrieved_at": meta.get("retrieved_at")})
+                trail["source_urls"].append(meta["source_url"])
             key = trail["trail_id"]
             if key in by_id:
                 merge(by_id[key], trail)
