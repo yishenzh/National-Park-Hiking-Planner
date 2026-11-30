@@ -117,3 +117,38 @@ I asked ChatGPT to guide the initial NPS API connection, help configure local AP
 - The initial downloader and six offline tests have been implemented and committed, but not executed.
 - Next, run the tests and downloader in WSL, inspect the acquired pages and failures, and review the need for additional trail-detail sources.
 - The final database schema, data cleaning rules, and planning algorithm remain open.
+
+## Session 3 — 2026-11-30
+
+**AI tool:** ChatGPT
+
+### Request
+I asked ChatGPT to check the project's progress, guide the first batch acquisition of official hiking webpages, and inspect the downloaded data before designing the preprocessing stage.
+
+### AI assistance
+- Reviewed the repository and previous development log to identify the outstanding downloader verification work.
+- Suggested checking the number of downloaded HTML files against the configured source list and committing the raw snapshots.
+- Inspected the committed acquisition manifest and all 23 HTML files, comparing their structure and identifying the availability and limitations of trail-related fields.
+
+### What I kept, changed, and why
+- Ran the previously implemented downloader in WSL. It reported `Acquisition finished: 0 failed source(s).` I confirmed that 23 HTML files were present and committed the raw data to GitHub.
+- Retained the snapshot-based acquisition workflow. The manifest records the configured source URLs and retrieval timestamps for newly downloaded pages; the earlier manually downloaded park metadata and Mount Rainier page have unknown timestamps.
+- Kept data acquisition separate from preprocessing, since a successful HTTP download does not guarantee that the desired hiking information is present.
+
+### Data inspection findings
+- **Yellowstone:** The seven regional pages contain 49 listed hiking activities in total. Their static activity cards contain names, estimated duration ranges, descriptions, and links to individual activity pages. Distance and difficulty often require the detail pages.
+- **Yosemite:** The pages contain both tables and structured text, with varying availability of distance, difficulty, elevation gain, and duration. Some records describe multiple route variants or one-way distances that require careful interpretation.
+- **Mount Rainier:** Five regional tables contain 22 named hiking entries and two additional alternative-route information rows. Distance and estimated duration are generally available, while difficulty and elevation gain are not standard table fields. Some entries or access routes have closure notices.
+- **Zion:** Several wilderness pages provide distance, elevation change, and duration as static text, but the Zion Canyon and Kolob Canyons listings use JavaScript-populated results. Some distances and times refer to one-way trips.
+- **Great Smoky Mountains:** The downloaded day-hikes page contains an empty results list intended to be populated by JavaScript, so the static HTML alone does not supply the desired trail records.
+
+These findings are preliminary inspections, not a finalized trail inventory or a measured field-completeness report.
+
+### Proposed next steps (pending my approval)
+- Download the Yellowstone activity detail pages to supplement the regional listings.
+- Investigate official data endpoints for the dynamic Zion and Great Smoky Mountains listings before considering browser automation or manual extraction as alternatives.
+- Retain the existing Yosemite and Mount Rainier snapshots for the initial extraction experiments.
+- Finalize extraction, validation, and preprocessing rules after obtaining the supplementary data.
+
+### Current status
+The first batch acquisition has completed successfully, and ChatGPT inspected the committed raw files. The six offline pytest test results have not been confirmed. No new application code or preprocessing rules were implemented in this session. The supplementary acquisition strategy, final schema, exertion model, and planning algorithm remain undecided.
