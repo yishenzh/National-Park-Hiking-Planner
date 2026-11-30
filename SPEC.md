@@ -2,7 +2,7 @@
 
 **Course:** SI 507, Fall 2026  
 **Last updated:** 2026-11-30  
-**Status:** Living specification; first dataset version frozen. Planner implementation pending.
+**Status:** Living specification; five-park pilot validated, nationwide dataset acquisition in progress. Planner implementation pending.
 
 This document distinguishes accepted system requirements from implemented behavior and unresolved decisions. Sections marked **TBD** will be completed before the corresponding implementation is finalized.
 
@@ -14,7 +14,7 @@ The National Park Hiking Trail Planner helps visitors choose combinations of ind
 
 | Input | Meaning | Status |
 |---|---|---|
-| National park | One of the five supported parks | Defined |
+| National park | A park in the official nationwide National Parks roster | Nationwide scope accepted; catalog and hiking coverage pending verification |
 | Available hiking time | Time available within a single day | Defined; input representation and validation TBD |
 | Duration mode | Average or Pessimistic | Defined |
 | Exertion budget | User's acceptable physical exertion | Required; units and input scale TBD |
@@ -22,7 +22,12 @@ The National Park Hiking Trail Planner helps visitors choose combinations of ind
 
 The planned output is a combination of eligible hiking activities within the user's constraints, with the corresponding distance, time, difficulty, and source information available to the user. The precise optimization objective, presentation of results, and handling of tied or empty solutions are TBD. Recommendations are not yet implemented.
 
-### 1.2 Supported parks
+### 1.2 Nationwide scope and pilot dataset
+
+The final database targets every formally designated U.S. National Park, including parks in U.S. territories. The five-park, 198-activity dataset below is the validated pilot, not the final coverage target. The same activity inclusion criteria, schema, and time model apply to the national expansion. All official parks must be represented in the national catalog; a park may have no eligible activity records. The number of parks is discovered from the official NPS roster rather than hardcoded.
+
+The NPS may administer multiple named national parks under one API code. The initial nationwide metadata catalog preserves unique NPS administrative codes and the coverage report lists all official named parks and their code mappings. For example, Sequoia and Kings Canyon share `seki`. Separate geographic assignment of hikes within such shared units and final user-facing park identity handling are TBD.
+
 
 | Park code | National park | Standardized activities |
 |---|---|---:|
@@ -39,7 +44,7 @@ Each activity represents a complete, independently selectable hike rather than a
 
 Only activities whose complete hiking distances can be reliably determined from the acquired sources are included. The system does not guarantee exhaustive coverage of any park. Even well-known trails may be excluded when the collected source describes only a partial route or does not establish a usable complete distance. For example, the acquired Angels Landing detail page describes a partial segment, not the full hike from the accessible trailhead.
 
-This is an intentional constraint intended to prevent partial-route distances from underestimating time and exertion costs. The first dataset version is frozen. No targeted acquisition for individual missing trails or additional generic link-following crawler is planned. GIS-based routing, trail-network shortest paths, live access updates, and multi-day itinerary optimization are outside the current scope. Treatment of travel between trailheads and point-to-point hikes requiring transportation is TBD.
+This is an intentional constraint intended to prevent partial-route distances from underestimating time and exertion costs. The pilot dataset is frozen as a regression reference, but the final database will expand nationally. No targeted acquisition for individual famous missing trails is planned. A generalized nationwide hiking-source discovery and extraction strategy is TBD. GIS-based routing, trail-network shortest paths, live access updates, and multi-day itinerary optimization are outside the current scope. Treatment of travel between trailheads and point-to-point hikes requiring transportation is TBD.
 
 ## 2. Data contract
 
@@ -49,14 +54,16 @@ All source records originate from the National Park Service (NPS). Raw responses
 
 | Source | Fields used | Format and acquisition assumptions |
 |---|---|---|
-| [NPS Data API](https://www.nps.gov/subjects/developer/api-documentation.htm), parks endpoint (`https://developer.nps.gov/api/v1/parks`) | Park code, full name, states, description, official URL | Authenticated JSON response with a `data` array; park metadata may be incomplete. Filter to the five configured park codes. |
+| [NPS Data API](https://www.nps.gov/subjects/developer/api-documentation.htm), parks endpoint (`https://developer.nps.gov/api/v1/parks`) | Park code, full name, states, description, official URL | Authenticated JSON response with a `data` array; park metadata may be incomplete. The pilot filters to five configured codes. The nationwide catalog paginates all API records and joins them to the official National Parks roster by NPS code. |
 | Official NPS day-hiking and regional pages | Activity names, region, distance, route type, duration, difficulty, elevation, trailhead, descriptions, access information where available | HTML tables, headings, labeled fields, and narrative text; layouts and available fields differ between parks. |
 | Official NPS activity detail pages | Activity-specific distances, route descriptions, duration, difficulty, trailhead, access and other evidence | HTML metadata, accordions, labels, and narrative text; a page may describe only a segment, alternative hikes, or access directions. |
 | NPS public search listings | Activity page URLs, titles, descriptions, duration and regional/category evidence where available | JSON results from query configurations embedded in existing NPS pages, using the public `/solr/` endpoint. The parser assumes a `response.docs` collection and verifies listing counts during acquisition; this is separate from the documented NPS Data API. |
 
 The raw hiking sources originate from the official park pages under [Yellowstone](https://www.nps.gov/yell/), [Yosemite](https://www.nps.gov/yose/), [Mount Rainier](https://www.nps.gov/mora/), [Zion](https://www.nps.gov/zion/), and [Great Smoky Mountains](https://www.nps.gov/grsm/). The exact source URLs and retrieval timestamps are recorded in `data/raw/manifest.json`, keyed by raw file path. Older snapshots without a known retrieval timestamp must not be assigned an invented date.
 
-The initial acquisition script retrieves park metadata and 23 configured hiking HTML pages. The supplementary acquisition script discovers linked Yellowstone activities and reads the dynamic hiking listings of Zion and Great Smoky Mountains, saving listing responses and activity detail pages. The frozen manifest contains 134 source entries: one park JSON response, 23 initial HTML pages, five listing JSON responses, and 105 detail HTML pages. A raw file is not necessarily equivalent to one activity.
+The pilot acquisition script retrieves park metadata and 23 configured hiking HTML pages. The supplementary acquisition script discovers linked Yellowstone activities and reads the dynamic hiking listings of Zion and Great Smoky Mountains, saving listing responses and activity detail pages. The frozen pilot manifest contains 134 source entries: one park JSON response, 23 initial HTML pages, five listing JSON responses, and 105 detail HTML pages. A raw file is not necessarily equivalent to one activity.
+
+For nationwide park metadata, `scripts/fetch_national_parks.py` downloads the official [National Park System roster](https://www.nps.gov/aboutus/national-park-system.htm), extracts its National Parks designation section and checks the published heading count against the named entries. It then requests all pages of the parks API using `start` and `limit`, checks for missing pages, repeated codes and inconsistent totals, and joins roster codes to the API records. Unmatched roster codes are an error rather than silent exclusions. Raw HTML and original paginated JSON responses, together with a provenance manifest, are saved under `data/nationwide/raw/`. The metadata-only catalog and coverage report are saved under `data/nationwide/processed/`; the report preserves individual official park names even where API administrative codes are shared. These paths intentionally do not overwrite the pilot. The national hiking discovery, inspection and preprocessing extensions remain TBD. The nationwide script and offline test cases are implemented, but the live run has not yet been verified.
 
 The NPS API key is needed only for requests to the parks API. It is supplied locally via an environment variable or an ignored `.env` file, never committed. The saved raw data supports offline inspection and preprocessing without credentials.
 
@@ -64,7 +71,9 @@ The NPS API key is needed only for requests to the parks API. It is supplied loc
 
 | Stage | Implementation | Output |
 |---|---|---|
-| Initial acquisition | `scripts/fetch_data.py` | Raw park metadata and hiking pages |
+| Pilot acquisition | `scripts/fetch_data.py` | Raw pilot park metadata and hiking pages |
+| Nationwide park catalog | `scripts/fetch_national_parks.py` | Official roster, paginated raw API responses, park catalog and coverage report |
+| Nationwide hiking acquisition and preprocessing | TBD | National activity database |
 | Supplementary acquisition | `scripts/fetch_supplementary.py` | Raw listing and activity detail snapshots |
 | Inspection | `scripts/inspect_data.py` | Source-record evidence and field coverage |
 | Preprocessing | `scripts/preprocess_data.py` | Standardized JSON and exclusion report |
@@ -92,7 +101,7 @@ The parser combines general extraction rules with reviewed snapshot-specific rou
 
 ### 2.4 Standardized park schema
 
-`data/processed/parks.json` is a JSON array with one record per supported park.
+Pilot `data/processed/parks.json` and nationwide metadata `data/nationwide/processed/parks.json` are JSON arrays with one record per included NPS administrative code. National roster coverage is tracked separately in `park_coverage.json`; individual park handling for shared codes is TBD.
 
 | Field | Type | Contract |
 |---|---|---|
@@ -134,7 +143,7 @@ An activity-detail or regional source record contains `file`, `name`, `distance_
 
 The preprocessor validates park identity, unique activity identity, nonempty group IDs, enum membership, positive finite distance and planning durations, ordering of durations, and nonempty names and source URLs. Additional domain-object validation and loader error handling are TBD.
 
-### 2.6 Frozen dataset and reproduction
+### 2.6 Frozen pilot dataset and reproduction
 
 The corrected preprocessing run on November 30, 2026 produced:
 
@@ -159,7 +168,9 @@ python3 -m scripts.preprocess_data
 python3 -m pytest -q
 ```
 
-The first command is optional. Preprocessing writes `parks.json`, `trails.json`, and `preprocessing_report.json` under `data/processed/`. The report records counts, excluded source records, reasons, distance evidence, and limitations. See README.md for setup and acquisition instructions. The raw snapshots are the reproducible data basis for the frozen version; changing them may invalidate reviewed exceptions and counts.
+The first command is optional. Preprocessing writes `parks.json`, `trails.json`, and `preprocessing_report.json` under `data/processed/`. The report records counts, excluded source records, reasons, distance evidence, and limitations. See README.md for setup and acquisition instructions. The raw snapshots are the reproducible data basis for the frozen pilot; changing them may invalidate reviewed exceptions and counts.
+
+For the nationwide metadata catalog, run `python3 -m scripts.fetch_national_parks` from the repository root with a local API key for initial acquisition. Subsequent runs reuse the saved raw batch offline; `--refresh` requests a new roster and API batch. The nationwide coverage report must be reviewed before expanding the hiking pipeline. Actual nationwide metadata and activity counts are TBD.
 
 ## 3. Time model and time budget
 
@@ -241,7 +252,7 @@ The project will provide at least three distinct interaction modes, at least one
 
 ## 9. Tests and evaluation
 
-The project uses pytest. Acquisition, inspection, and preprocessing tests are designed to run offline using fixtures, mock responses, or temporary files. As of the frozen dataset, 37 test cases have been written across these modules; the final pass/fail summary has not been provided.
+The project uses pytest. Acquisition, inspection, and preprocessing tests are designed to run offline using fixtures, mock responses, or temporary files. The pilot has 37 written test cases. Eight additional offline tests cover national roster membership and shared codes, pagination, coverage validation, and offline reuse. The full 45-case suite has not yet been confirmed passing.
 
 Implemented test coverage includes raw acquisition and response handling, source inspection, nested-table traversal, distance conversion, complete-loop recognition, rejection of partial distances, applicable time interpretation, difficulty fallback, official and estimated duration calculations, variant grouping, duplicate provenance, snapshot access classification, and invalid-record rejection.
 
@@ -259,9 +270,11 @@ The current implementation produces and validates a reproducible standardized da
 
 Access status is historical snapshot evidence, not real-time clearance to hike. Unknown does not mean open. A Pessimistic time is a model or source-bound estimate, not a guarantee of completion within that time. Users must independently verify current conditions, permits, closures, transportation arrangements, and their own abilities.
 
-The frozen data pipeline is implemented; user-facing recommendations, exertion scoring, domain classes, optimization, evaluation, and interaction modes are not yet implemented. Further routine acquisition and cleaning are out of scope unless a material issue is found.
+The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval has not yet been verified; nationwide hiking acquisition, inspection and preprocessing, user-facing recommendations, exertion scoring, domain classes, optimization, evaluation, and interaction modes remain to be completed.
 
 ## 12. Outstanding decisions
+
+- TBD: nationwide hiking-source discovery, extraction and preprocessing, data coverage evaluation, and shared administrative code handling. Confirm the nationwide catalog run before proceeding.
 
 - TBD: domain classes, their invariants, relationships, and indexing.
 - TBD: exertion cost and user budget.
