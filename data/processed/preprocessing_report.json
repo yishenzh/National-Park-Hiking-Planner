@@ -1,0 +1,139 @@
+{
+  "source_records": 192,
+  "activities": 198,
+  "activities_by_park": {
+    "grsm": 40,
+    "mora": 24,
+    "yell": 56,
+    "yose": 55,
+    "zion": 23
+  },
+  "duration_sources": {
+    "estimated": 90,
+    "official": 108
+  },
+  "access_statuses": {
+    "unknown": 189,
+    "closed": 9
+  },
+  "excluded_source_records": [
+    {
+      "park_code": "yell",
+      "name": "Mammoth Hot Springs Trails",
+      "source_file": "yell/details/yell-mammoth-hot-springs-trails.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    },
+    {
+      "park_code": "yell",
+      "name": "Harlequin Lake Trail",
+      "source_file": "yell/details/yell-trail-harlequin-lake.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    },
+    {
+      "park_code": "yose",
+      "name": "Vernal Fall and Nevada Fall Trails",
+      "source_file": "yose/valley.html",
+      "reason": "Published distance range does not identify separate complete routes.",
+      "distance_evidence": "1.6 mi-8 mi / 2.5 km-13 km (round trip)"
+    },
+    {
+      "park_code": "yose",
+      "name": "Half Dome Trail",
+      "source_file": "yose/valley.html",
+      "reason": "Published distance range does not identify separate complete routes.",
+      "distance_evidence": "14 mi-16.4 mi / 22.4 km-26.2 km (round trip)"
+    },
+    {
+      "park_code": "zion",
+      "name": "Angels Landing",
+      "source_file": "zion/details/hike-angels-landing.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": "This duration only accounts for the 0.5 mi (0.3 km) Angels Landing Trail."
+    },
+    {
+      "park_code": "zion",
+      "name": "Kayenta Trail",
+      "source_file": "zion/details/hike-kayenta-trail.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    },
+    {
+      "park_code": "zion",
+      "name": "Lower Emerald Pool Trail",
+      "source_file": "zion/details/hike-lower-emerald-pool-trail.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    },
+    {
+      "park_code": "zion",
+      "name": "Riverside Walk",
+      "source_file": "zion/details/hike-riverside-walk.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    },
+    {
+      "park_code": "zion",
+      "name": "Sand Bench",
+      "source_file": "zion/details/hike-sand-bench.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    },
+    {
+      "park_code": "zion",
+      "name": "The Narrows",
+      "source_file": "zion/details/hike-the-narrows.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": "After 1 mile (0.6 km) on the easy, paved Riverside Walk, head down a set of stairs and into the river."
+    },
+    {
+      "park_code": "zion",
+      "name": "West Rim to Scout Lookout",
+      "source_file": "zion/details/hike-to-scout-lookout.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    },
+    {
+      "park_code": "zion",
+      "name": "Upper Emerald Pools Trail",
+      "source_file": "zion/details/hike-upper-emerald-pools.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    },
+    {
+      "park_code": "zion",
+      "name": "La Verkin Creek Trail to Kolob Arch",
+      "source_file": "zion/details/la-verkin-creek-trail-to-kolob-arch.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    },
+    {
+      "park_code": "zion",
+      "name": "Taylor Creek Trail",
+      "source_file": "zion/details/taylor-creek-trail.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    },
+    {
+      "park_code": "zion",
+      "name": "Timber Creek Overlook",
+      "source_file": "zion/details/timber-creek-overlook.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": "Looking south on the far horizon, visitors may see Mount Trumbull, 100 miles away at the north rim of the Grand Canyon."
+    },
+    {
+      "park_code": "zion",
+      "name": "Weeping Rock",
+      "source_file": "zion/details/weeping-rock.htm",
+      "reason": "No reliable complete-activity distance recognized.",
+      "distance_evidence": ""
+    }
+  ],
+  "limitations": [
+    "Reviewed snapshot-specific exceptions, not a general-purpose route parser.",
+    "Source availability is not real-time; unknown does not mean open.",
+    "Only recognized complete activities and explicitly quantified variants are retained.",
+    "No geographic overlap detection, exertion model, or recommendation algorithm."
+  ]
+}

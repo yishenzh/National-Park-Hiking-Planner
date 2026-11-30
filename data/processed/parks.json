@@ -1,0 +1,37 @@
+[
+  {
+    "park_code": "grsm",
+    "name": "Great Smoky Mountains National Park",
+    "states": "NC,TN",
+    "description": "Ridge upon ridge of forest straddles the border between North Carolina and Tennessee in Great Smoky Mountains National Park. World renowned for its diversity of plant and animal life, the beauty of its ancient mountains, and the quality of its remnants of Southern Appalachian mountain culture, this is America's most visited national park. Plan your visit today!",
+    "source_url": "https://www.nps.gov/grsm/index.htm"
+  },
+  {
+    "park_code": "mora",
+    "name": "Mount Rainier National Park",
+    "states": "WA",
+    "description": "Ascending to 14,410 feet above sea level, Mount Rainier stands as an icon in the Washington landscape. An active volcano, Mount Rainier is the most glaciated peak in the contiguous U.S.A., spawning five major rivers. Subalpine wildflower meadows ring the icy volcano while ancient forest cloaks Mount Rainier’s lower slopes. Wildlife abounds in the park’s ecosystems. A lifetime of discovery awaits.",
+    "source_url": "https://www.nps.gov/mora/index.htm"
+  },
+  {
+    "park_code": "yell",
+    "name": "Yellowstone National Park",
+    "states": "ID,MT,WY",
+    "description": "",
+    "source_url": "https://www.nps.gov/yell/index.htm"
+  },
+  {
+    "park_code": "yose",
+    "name": "Yosemite National Park",
+    "states": "CA",
+    "description": "Not just a great valley, but a shrine to human foresight, the strength of granite, the power of glaciers, the persistence of life, and the tranquility of the High Sierra. First protected in 1864, Yosemite National Park is best known for its waterfalls, but within its nearly 1,200 square miles, you can find deep valleys, grand meadows, ancient giant sequoias, a vast wilderness area, and much more.",
+    "source_url": "https://www.nps.gov/yose/index.htm"
+  },
+  {
+    "park_code": "zion",
+    "name": "Zion National Park",
+    "states": "UT",
+    "description": "Follow the paths where people have walked for thousands of years. Gaze up at massive sandstone cliffs of cream, pink, and red that soar into a brilliant blue sky. Experience the tall, stretching walls of a narrow slot canyon. Zion’s unique array of plants and animals will enchant you as you absorb the rich history of the past and enjoy the excitement of present-day adventures.",
+    "source_url": "https://www.nps.gov/zion/index.htm"
+  }
+]
