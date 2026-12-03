@@ -251,11 +251,19 @@ def national_routes(row):
     text = evidence(row, "distance")
     name = evidence(row, "name")
     desc = evidence(row, "description")
-    if not explicit(row, "distance") or not name:
+    if not text or not name:
         return []
+    if not explicit(row, "distance"):
+        # A candidate may identify mileage of the hike itself. Do not
+        # promote arbitrary directions or distances to other landmarks.
+        if not (re.match(r"^\s*(?:distance|length|round[ -]*trip distance|one[ -]*way distance)\s*:", text, re.I)
+                or re.match(r"^\s*" + NUMBER + r"\s*[- ]?\s*(?:mi(?:les?)?|km|yards?|yds?)\s*(?:round[ -]*trip|one[ -]*way|loop|out[ -]+and[ -]+back|there[ -]+and[ -]+back)?\s*[.]?\s*$", text, re.I)
+                or re.search(r"\b(?:this|the)\s+(?:hike|trail|loop|route)\s+(?:is|measures|extends for)\s+" + NUMBER + r"\s*[- ]?\s*(?:mi(?:les?)?|km|yards?|yds?)\b", text, re.I)
+                or re.search(r"^\s*This is an?\s+" + NUMBER + r"\s*[- ]?\s*(?:mi(?:les?)?|km|yards?|yds?)\s*[- ]?\s*(?:(?:round[ -]*trip|one[ -]*way|loop|out[ -]+and[ -]+back)\s+)?(?:hike|trail|loop|route)\b", text, re.I)):
+            return []
     # Do not interpret a range as its upper endpoint, a distance from a
     # parking lot as a route length, or a multi-option label as one route.
-    if (" | " in text or re.search(
+    if (" | " in text or re.search(r"\d\s*/\s*\d", text) or re.search(
             r"\d\s*(?:[-–—]|\bto\b)\s*\d|\b(?:partial|segment|section only|up to|or|between|connector|shortcut)\b",
             text, re.I)):
         return []
@@ -264,10 +272,17 @@ def national_routes(row):
         return []
     if re.search(r"\b(?:distance|duration)\s+(?:only\s+)?(?:accounts for|covers|includes)\s+(?:only\s+)?(?:a portion|part|the first|the last|a segment)\b", desc, re.I):
         return []
-    loop = bool(LOOP.search(text))
-    out_back = bool(re.search(r"\b(?:out[ -]+and[ -]+back|there[ -]+and[ -]+back)\b", text, re.I))
-    one_way = bool(ONEWAY.search(text) or re.search(r"point[ -]+to[ -]+point", text, re.I))
-    round_trip = bool(ROUND.search(text))
+    route_evidence = evidence(row, "trail_type") if explicit(row, "trail_type") else ""
+    scope = text + " " + route_evidence
+    loop = bool(LOOP.search(scope))
+    out_back = bool(re.search(r"\b(?:out[ -]+and[ -]+back|there[ -]+and[ -]+back)\b", scope, re.I))
+    one_way = bool(ONEWAY.search(scope) or re.search(r"point[ -]+to[ -]+point", scope, re.I))
+    round_trip = bool(ROUND.search(scope))
+    if not (one_way or round_trip or loop or out_back):
+        # A named loop describes a circuit even if the distance label
+        # does not repeat the route type.
+        loop = bool(LOOP.search(name))
+        out_back = bool(re.search(r"\b(?:out[ -]+and[ -]+back|there[ -]+and[ -]+back)\b", name, re.I))
     duration = evidence(row, "duration")
     # Only accept a single explicit, applicable time or range. Narrative
     # time and unscoped one-way time are not complete-activity durations.
@@ -277,14 +292,15 @@ def national_routes(row):
     if re.search(r"\b(?:duration|hiking time)\s+(?:only|does not include|excludes|accounts for only)\b", desc, re.I):
         bounds = None
     time = bounds if bounds and not ONEWAY.search(duration) else None
-    if one_way:
-        if round_trip or loop or out_back:
-            return []
-        # Evidence that returning on the same trail is feasible is required;
-        # do not assume a shuttle, traverse, or restricted route is reversible.
-        if not re.search(r"\b(?:return|retrace|hike back|walk back)\b[^.!?]{0,65}\b(?:same (?:trail|route|way|path)|your steps|the way you came)\b", desc, re.I):
-            return []
-        if re.search(r"\b(?:one-way only|no return|must (?:take|use) (?:a |the )?shuttle|return is prohibited)\b", desc, re.I):
+    if one_way and (round_trip or loop or out_back):
+        return []
+    if loop and out_back:
+        return []
+    if one_way or not (round_trip or loop or out_back):
+        # Student-approved fallback: unspecified mileage is treated as
+        # one-way. Model a return over the same distance unless the
+        # source explicitly indicates that this is not feasible.
+        if re.search(r"\b(?:one-way only|no return|must (?:take|use) (?:a |the )?shuttle|return is prohibited|not possible to return|cannot return)\b", scope + " " + desc, re.I):
             return []
         if bounds and ONEWAY.search(duration):
             time = (bounds[0] * 2, bounds[1] * 2)
@@ -292,14 +308,10 @@ def national_routes(row):
             time = bounds
         else:
             time = None
-        return [R("", miles * 2, "out_and_back", time,
-                  note="One-way distance doubled for return by same route.")]
-    if loop and out_back:
-        return []
-    if not (round_trip or loop or out_back):
-        # A route name alone does not establish that the published distance
-        # covers the entire loop or out-and-back activity.
-        return []
+        note = ("One-way distance doubled for assumed return by same route."
+                if one_way else
+                "One-way distance assumed from unspecified source mileage; doubled for assumed return by same route.")
+        return [R("", miles * 2, "out_and_back", time, note=note)]
     if loop or (round_trip and not out_back and LOOP.search(name)):
         kind = "loop"
     elif out_back or re.search(r"\b(?:out[ -]+and[ -]+back|there[ -]+and[ -]+back)\b", name, re.I):
@@ -582,7 +594,7 @@ def build(raw_dir, parks=None):
         report["trail_types"] = dict(Counter(t["trail_type"] for t in trails))
         report["difficulty_counts"] = dict(Counter(t["difficulty"] for t in trails))
         report["parks_without_activities"] = [code for code, count in report["activities_by_park"].items() if count == 0]
-        report["limitations"].append("New sources require explicit complete-distance evidence; same-name matching is heuristic, not geographic deduplication.")
+        report["limitations"].append("New sources treat unambiguous mileage with unspecified direction as one-way and assume a same-distance return unless explicitly prohibited. This is a modeling assumption, not verified accessibility. Same-name matching is heuristic, not geographic deduplication.")
     return parks, trails, report
 
 

@@ -188,13 +188,13 @@ def test_national_loop_title_preserves_complete_distance():
 
 def test_national_rejects_ambiguous_or_unscoped_distances():
     for d in ("Distance: 2-3 miles round trip", "Distance: 2 miles or 3 miles round trip",
-              "Distance: 2 miles", "Distance: 2 miles one way", "Distance: 2 miles round trip | Distance: 3 miles round trip",
+              "Distance: 2 miles round trip | Distance: 3 miles round trip",
               "Distance: 2 miles round trip partial segment"):
         assert routes_for(national_row(distance=d)) == []
-    assert routes_for(national_row(candidates=("distance",), distance="2 miles round trip")) == []
+    assert routes_for(national_row(candidates=("distance",), distance="The parking lot is 2 miles away.")) == []
 
 
-def test_national_one_way_requires_return_evidence_and_scoped_time():
+def test_national_one_way_uses_scoped_time():
     r = national_row(distance="Distance: 2 miles one way", description="Return by the same trail.",
                      duration="1 hour one way")
     t = normalize(r, routes_for(r)[0])
@@ -228,3 +228,37 @@ def test_national_matching_routes_merge_but_conflicts_remain_grouped():
     assert len(by_id) == 2
     assert len({t["trail_group_id"] for t in by_id.values()}) == 1
     assert len(next(iter(by_id.values()))["source_urls"]) == 2
+
+
+
+def test_national_unspecified_direction_defaults_to_one_way():
+    r = national_row(distance="Distance: 3 miles", duration="Time: 1 hour",
+                     elevation="Elevation Gain: 100 ft")
+    t = normalize(r, routes_for(r)[0])
+    assert (t["distance_miles"], t["trail_type"]) == (6, "out_and_back")
+    assert t["duration_source"] == "estimated"
+    assert t["elevation_gain_ft"] is None
+    assert "assumed" in t["processing_notes"][0]
+
+
+def test_national_separate_route_type_prevents_double_counting():
+    for fields in ({"trail_type": "Loop"}, {"trail_type": "Round trip"}):
+        r = national_row(distance="Distance: 3 miles", **fields)
+        assert routes_for(r)[0].miles == 3
+    assert routes_for(national_row("Lake Loop", distance="Distance: 3 miles"))[0].miles == 3
+
+
+def test_national_one_way_return_assumption_has_explicit_exceptions():
+    assert routes_for(national_row(distance="Distance: 2 miles one way"))[0].miles == 4
+    assert routes_for(national_row(distance="Distance: 2 miles one way",
+                                  description="Return is prohibited.")) == []
+
+
+def test_national_candidate_mileage_must_describe_the_hike():
+    r = national_row(candidates=("distance",), distance="This is a 2-mile trail.")
+    assert routes_for(r)[0].miles == 4
+    r = national_row(candidates=("distance",), distance="2 miles round trip")
+    assert routes_for(r)[0].miles == 2
+    assert routes_for(national_row(candidates=("distance",),
+                                   distance="Drive 2 miles to the trailhead.")) == []
+    assert routes_for(national_row(distance="Distance: 1/2 mile")) == []
