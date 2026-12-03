@@ -1,0 +1,71 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":4,
+    "params":{
+      "q":"csPageID:(6889741^7 OR 6889761^6 OR 6889769^5 OR 6889784^4 OR 6889797^3 OR 6889804^2 OR 6889823^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Articles\") AND Type:\"Place\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":7,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Title":"Cuyler Harbor Beach Hike",
+        "Abstract":"Visitors may hike unescorted along the two-mile stretch of white sand beach within Cuyler Harbor. On the beach, you may walk to either end of the beach to where the sand runs into the rock. If seals are present on the beach, do not approach or disturb them. This is the only approved landing area on the island.\n\nDistance: 2 miles (round trip from Cuyler Harbor)\nDifficulty: Easy",
+        "PageURL":"/places/cuyler-harbor-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/36DF2191-A8B7-34DA-4186472342600D76.jpg",
+        "Image_Alt_Text":"white sand beach in harbor with rock in foreground and cliffs in background.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Cabrillo Monument Hike",
+        "Abstract":"In 1542, Juan Rodriguez Cabrillo became the first European to explore the Channel Islands. A monument honoring him was erected above Cuyler Harbor in 1937.\n\nDistance: 2 miles (round trip from Cuyler Harbor)\nDifficulty: Strenuous (due to short, steep climb to top of island)",
+        "PageURL":"/places/cabrillo-monument-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/06BF5FDF-0552-210A-9D84406D0B9A1F34.jpg",
+        "Image_Alt_Text":"a monument, shaped like a gravestone, with a cross on top.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Caliche Forest Hike",
+        "Abstract":"The caliche forest is a naturally occurring geologic feature consisting of prehistoric vegetation that has calcified, forming a \"fossilized\" landscape.\n\nDistance: 5 miles (round trip from Cuyler Harbor)\nDifficulty: Strenuous",
+        "PageURL":"/places/caliche-forest-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/5EBD1DE3-08EE-FA2C-E2C86B64EB1DD717.jpg",
+        "Image_Alt_Text":"white stumps in sand with sunset sky",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Point Bennett Hike",
+        "Abstract":"Hiking to Point Bennet to observe the huge colonies of seals and sea lions is one of the most engaging visitor activities within the park.\n\nDistance: 16 miles (round trip from Cuyler Harbor)\nDifficulty: Strenuous",
+        "PageURL":"/places/point-bennett-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/37939370-F5F0-602D-2BF19DAC2BA0F9B2.jpg",
+        "Image_Alt_Text":"white sand beach with seals and sea lions laying close to each other",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Cardwell Point Hike",
+        "Abstract":"The hike to Cardwell Point includes spectacular views of Santa Rosa Island and a seal and sea lion rookery.\n\nDistance: 6 miles (round trip from Cuyler Harbor)\nDifficulty: Strenuous",
+        "PageURL":"/places/cardwell-point-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/6278416B-FDF8-C8D6-00D1C83584BFFD9D.jpg",
+        "Image_Alt_Text":"Sandy point with low cliffs covered in yellow flowers.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Lester Point Hike",
+        "Abstract":"The scenic hike to Lester Point meanders above Cuyler Harbor eventually providing striking views of Harris Point and Simonton Cove.\n\nDistance: 5 miles (round trip from Cuyler Harbor)\nDifficulty: Strenuous",
+        "PageURL":"/places/lester-point-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/CAF672C8-A3D3-15A9-B693904BB0759555.jpg",
+        "Image_Alt_Text":"High rocky point looking down onto large white sand beach.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Crook Point Overlook Hike",
+        "Abstract":"This hike passes by the Cabrillo Monument, Lester Ranch site, and ranger station before providing exceptional views of the south side of the island. \n\nDistance: 5 miles (round trip from Cuyler Harbor)\nDifficulty: Strenuous",
+        "PageURL":"/places/crook-point-overlook-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/FA1E4B22-ABFC-350F-8D22B7ACFCD9416E.jpg",
+        "Image_Alt_Text":"Rugged coastline with white sand beaches and another island in the distance.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"}]
+  }}

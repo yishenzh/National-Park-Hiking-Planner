@@ -1,0 +1,63 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":4,
+    "params":{
+      "q":"csPageID:(6738165^6 OR 6655075^5 OR 6628959^4 OR 6740111^3 OR 6629029^2 OR 6730546^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Articles\") AND Type:\"Place\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":6,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Title":"Mosaic Canyon",
+        "Abstract":"Natural mosaics and sculpted narrows beckon hikers along this quintessential Death Valley Canyon.",
+        "PageURL":"/places/mosaic-canyon.htm",
+        "Image_URL":"/common/uploads/cropped_image/85785461-DE6E-DBA3-702F71829698866D.jpg",
+        "Image_Alt_Text":"Horizontally striated rock walls rise from the bottom of a sparsely vegetated desert wash.",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"},
+      {
+        "Title":"Ubehebe Crater",
+        "Abstract":"Discover Death Valley’s explosive past at this volcanic crater.",
+        "PageURL":"/places/ubehebe-crater.htm",
+        "Image_URL":"/common/uploads/cropped_image/A733E540-AE05-0B73-B0D0F31AD1D7C74B.jpg",
+        "Image_Alt_Text":"A visitor hikes in the bottom of a colorful crater with black cinders on the rim and eroded walls.",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"},
+      {
+        "Title":"Desolation Canyon",
+        "Abstract":"A favorite trail-less canyon for hiking and geology enthusiasts.",
+        "PageURL":"/places/desolation-canyon.htm",
+        "Image_URL":"/common/uploads/cropped_image/6AB6A79D-DF12-82B7-B939B9B35CFDBDEB.jpg",
+        "Image_Alt_Text":"Two hikers walk up a wash with their backs to the camera, while the sun rises over the canyon wall.",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"},
+      {
+        "Title":"Darwin Falls",
+        "Abstract":"A lush oasis and year-round waterfall in the desert.",
+        "PageURL":"/places/darwin-falls.htm",
+        "Image_URL":"/common/uploads/cropped_image/20BE9523-D4D9-2F23-16CA1705C1D3F0B6.jpg",
+        "Image_Alt_Text":"A thin waterfall splitting into a V near the bottom feeds a shallow pool surrounded by green plants.",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"},
+      {
+        "Title":"Golden Canyon",
+        "Abstract":"Death Valley's most popular short hike.",
+        "PageURL":"/places/golden-canyon.htm",
+        "Image_URL":"/common/uploads/cropped_image/8C56FD69-EA18-6F1A-BBE64D740322FF84.jpg",
+        "Image_Alt_Text":"A gravel wash winds between bare yellow hills, with dark clouds overhead.",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"},
+      {
+        "Title":"Fall Canyon",
+        "Abstract":"The route up Fall Canyon is a moderately strenuous hike with towering narrows.",
+        "PageURL":"/places/fall-canyon.htm",
+        "Image_URL":"/common/uploads/cropped_image/7FA258EC-EE1D-8499-632FE5ADF5EAFF0B.jpg",
+        "Image_Alt_Text":"Hikers are dwarfed by smooth, near-vertical walls in a shaded canyon.",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"}]
+  }}

@@ -1,0 +1,47 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":2,
+    "params":{
+      "q":"csPageID:(6879947^4 OR 6879953^3 OR 6879965^2 OR 6879969^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Articles\") AND Type:\"Place\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":4,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Title":"Inspiration Point Hike",
+        "Abstract":"One of the most spectacular views in the park can be found from Inspiration Point. Not to be missed.\n\nDistance: 1.5 miles (round trip from visitor center)\nDifficulty: Easy",
+        "PageURL":"/places/inspiration-point-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/BFAAEF5B-95D4-E5F4-BDD333CCE98A53AE.jpg",
+        "Image_Alt_Text":"View of 3 islands in blue water with yellow flowers in the foreground.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Pinniped Point Hike",
+        "Abstract":"This south side overlook between the visitor center and the campground provides incredible view of the lighthouse and the sea lion rookery below. \nDistance: .4 miles (round trip from visitor center) \nDifficulty: Easy",
+        "PageURL":"/places/pinniped-point-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/36BE3A35-CF00-88FD-8F3011A442D07EC4.jpg",
+        "Image_Alt_Text":"Steep, rugged brown cliffs with white lighthouse and green plants with yellow flowers on top.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Cathedral Cove Hike",
+        "Abstract":"Beautiful rock formation, crystal clear water, kelp forests, sea caves, sea birds, and sea lions all may be seen from the Cathedral Cove overlook.\nDistance: .6 miles (round trip from visitor center)\nDifficulty: Easy",
+        "PageURL":"/places/cathedral-cove-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/63521434-0356-6557-2F615FFF3A46BAB4.jpg",
+        "Image_Alt_Text":"Overlooking a shallow bay from high on a cliff. White and grey seagull is perched on a rock.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Lighthouse Hike",
+        "Abstract":"View the last permanent lighthouse on the west coast that was constructed in 1932 on East Anacapa Island.\nDistance: .5 miles (round trip from visitor center)\nDifficulty: Easy",
+        "PageURL":"/places/lighthouse-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/1F645AD8-DD8D-7D56-10669FA0C6CE64C6.jpg",
+        "Image_Alt_Text":"Lighthouse near cliff with ocean and clouds.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"}]
+  }}

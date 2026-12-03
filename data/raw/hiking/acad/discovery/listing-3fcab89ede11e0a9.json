@@ -1,0 +1,51 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":3,
+    "params":{
+      "q":"csPageID:(7184217^3 OR 6663495^2 OR 7501982^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Type,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,Duration,Topics,Activities,Activity_Fee,Reservations,Age,Pets,Location,Season,Time_Of_Day,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Articles\" OR Category:\"Trip Ideas\") AND (Type:\"Article\" OR Type:\"Things To Do\" OR Type:\"Trip Idea\") AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":3,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Type":["Article"],
+        "Title":"Hike Safely in Acadia",
+        "Abstract":"Check out this list of Top 10 Hiking Tips before you set out on the trails across Acadia National Park. All natural areas pose risk. Your safety depends on your own good judgement.",
+        "PageURL":"/articles/000/hike-safely-in-acadia.htm",
+        "Image_URL":"/common/uploads/articles/images/nri/20220410/articles/D6CE19F3-9967-AB2E-6E09E7E79B2B4915/D6CE19F3-9967-AB2E-6E09E7E79B2B4915.jpg",
+        "Image_Alt_Text":"A hiker wearing a backpack climbs a sheer cliff face fitted with iron rungs",
+        "Sites_Item":["Acadia National Park"],
+        "Parks":"Acadia National Park"},
+      {
+        "Type":["Things To Do"],
+        "Subtype":"Hiking",
+        "Title":"Hike Carriage Roads",
+        "Abstract":"Many carriage roads intersect with hiking trails. They can be incorporated into a hike to create a loop, add distance, or provide opportunities for more even terrain to gain or lose elevation.",
+        "PageURL":"/thingstodo/hike-carriage-roads.htm",
+        "Image_URL":"/common/uploads/cropped_image/BE2661B5-CDB1-C274-6DD43021743C5016.jpg",
+        "Image_Alt_Text":"Two people walking along a crushed gravel surfaced road",
+        "Sites_Item":["Acadia National Park"],
+        "Parks":"Acadia National Park",
+        "Pets":"Yes",
+        "Location":"Carriage Roads",
+        "Season":"Winter,Spring,Summer,Fall",
+        "Reservations":["No"],
+        "Time_Of_Day":"Day,Dawn,Dusk"},
+      {
+        "Type":["Trip Idea"],
+        "Subtype":"Active,Outdoors",
+        "Title":"Car-Free Acadia",
+        "Abstract":"Cars weren't a big part of the early vision for Acadia National Park. In 1903, residents of Mount Desert Island voted to ban automobiles and in 1909 the state legislature banned automobiles from all island roads across Maine. More than a century later, vehicle congestion and the challenge finding a parking space increasingly color visitor experience in Acadia. If you're ready to try something different, go old school. Hike. Bike. Ride the bus.",
+        "PageURL":"/tripideas/car-free-acadia.htm",
+        "Image_URL":"/common/uploads/cropped_image/E0FC14B8-9362-F07F-FDE7896355531FE0.jpg",
+        "Image_Alt_Text":"Silhouette of a hiker along a ridge line with sun on the horizon.",
+        "Sites_Item":["Acadia National Park"],
+        "Duration":"Half Day",
+        "Activities":"Front-Country Hiking",
+        "Topics":"Scenic Views,Trails,Oceans,Lakes,Coasts, Islands and Atolls,Explorers and Expeditions,Forests and Woodlands,Meadows"}]
+  }}

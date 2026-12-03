@@ -1,0 +1,23 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":1,
+    "params":{
+      "q":"*",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,PageURL",
+      "start":"0",
+      "sort":"Date_Last_Modified desc",
+      "fq":"Category:\"Articles\" AND Type:\"Article\" AND Tags_Item:\"national trails system\" AND Sites_Codes_Item:\"lavo\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":1,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Title":"Celebrating 50 Years of National Trails",
+        "Abstract":"Lassen Volcanic National Park all three types of National Trails and seven National Trails are located in or adjacent to the park.",
+        "PageURL":"/articles/national-trails.htm",
+        "Image_URL":"/common/uploads/articles/images/nri/20180408/articles/8CF4399A-1DD8-B71B-0B6F5D4B83AEFAFC/8CF4399A-1DD8-B71B-0B6F5D4B83AEFAFC.jpg",
+        "Image_Alt_Text":"A group of seven hikers stands on the summit of a cinder cone volcano",
+        "Sites_Item":["Lassen Volcanic National Park"],
+        "Parks":"Lassen Volcanic National Park"}]
+  }}

@@ -1,0 +1,55 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":4,
+    "params":{
+      "q":"csPageID:(5846958^5 OR 6612575^4 OR 6587598^3 OR 6746587^2 OR 6720656^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Articles\") AND Type:\"Place\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":5,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Title":"Badwater Basin",
+        "Abstract":"No Boating on Lake Manly (Badwater Basin). Launching or recovering any type of watercraft is prohibited. No flotation devices, including kayaks, paddleboards, or similar equipment, are permitted anywhere in the park.\n\nThe lowest point in North America is a surreal landscape of vast salt flats. The basin sits 282 feet (86 m) below sea level where a temporary lake may form after heavy rainstorms.",
+        "PageURL":"/places/badwater-basin.htm",
+        "Image_URL":"/common/uploads/cropped_image/0BF63375-ADC3-7E77-CD94AEA67D3C8F53.jpg",
+        "Image_Alt_Text":"The image shows a broad, arid landscape with a wooden path leading deep into a salt flat.",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"},
+      {
+        "Title":"Harmony Borax Works",
+        "Abstract":"The stories of borax (white gold) and the famous 20-mule teams come to life at this historic borax processing site.\n\nWalk: 0.4 mi (0.6km)",
+        "PageURL":"/places/harmony-borax-works.htm",
+        "Image_URL":"/common/uploads/cropped_image/CB958161-9B0A-2775-7FC92B5E307F3017.jpg",
+        "Image_Alt_Text":"A large old double 20 Mule Team Wagon and water tank with yellow hills in the background.",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"},
+      {
+        "Title":"Mesquite Flat Sand Dunes",
+        "Abstract":"Death Valley’s best-known dune field.",
+        "PageURL":"/places/mesquite-flat-sand-dunes.htm",
+        "Image_URL":"/common/uploads/cropped_image/FB8F7859-CB1E-53E7-A5B06FF0A73C67CE.jpg",
+        "Image_Alt_Text":"Green mesquite trees grow on white sand dunes, and evening light shines on distant mountains.",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"},
+      {
+        "Title":"Natural Bridge",
+        "Abstract":"A short walk up a canyon brings hikers to a natural rock bridge formation spanning the canyon.",
+        "PageURL":"/places/natural-bridge.htm",
+        "Image_URL":"/common/uploads/cropped_image/527F4102-0C6F-F8BF-2C2AC83A34E297A6.jpg",
+        "Image_Alt_Text":"Vertical canyon walls with white salts flats in the distance seen from under a rock bridge formation",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"},
+      {
+        "Title":"Salt Creek",
+        "Abstract":"Take a stroll along the boardwalk to discover the unique organisms which depend on the saline waters of Salt Creek.",
+        "PageURL":"/places/salt-creek.htm",
+        "Image_URL":"/common/uploads/cropped_image/DD5F1512-9121-BCD8-B7AC5813057F4660.jpg",
+        "Image_Alt_Text":"A wooden boardwalk winds back and forth over shallow water in a desert wash with steep banks.",
+        "Sites_Item":["Death Valley National Park"],
+        "Parks":"Death Valley National Park"}]
+  }}

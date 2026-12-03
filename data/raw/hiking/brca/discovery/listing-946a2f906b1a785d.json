@@ -1,0 +1,41 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":1,
+    "params":{
+      "q":"csPageID:(7458508^2 OR 7459282^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,Duration,Topics,Activities,Activity_Fee,Reservations,Age,Pets,Location,Season,Time_Of_Day,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Trip Ideas\") AND Type:\"Things To Do\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":2,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Subtype":"Front-Country Hiking",
+        "Title":"The Rim Trail",
+        "Abstract":"The Rim Trail stretches from its beginning in the south at Bryce Point 5.5 miles (8.9 km) north to Fairyland Point. As it follows the edge of the Bryce Amphitheater area of the park, it connects to the park's most popular viewpoints: Inspiration Point, Sunset Point, and Sunrise Point. This relatively easy hike (depending on how much of it you do) offers spectacular views of the park's most popular area.",
+        "PageURL":"/thingstodo/the-rim-trail.htm",
+        "Image_URL":"/common/uploads/cropped_image/7E526C54-E05E-B9EF-9E62A9BCBEE1FAF8.jpg",
+        "Image_Alt_Text":"Two hikers pause along a path to view a red rock landscape of badlands and spires at a cliff's edge",
+        "Sites_Item":["Bryce Canyon National Park"],
+        "Parks":"Bryce Canyon National Park",
+        "Duration":"1-7 Hours",
+        "Pets":"Yes",
+        "Location":"Bryce Point",
+        "Reservations":["No"]},
+      {
+        "Subtype":"Front-Country Hiking",
+        "Title":"Sunset Point to Sunrise Point Hike",
+        "Abstract":"The Rim Trail hike meanders along the rim of the iconic Bryce Canyon Amphitheater, giving you views of the hoodoos below. This portion of the Rim Trail, from Sunset Point to Sunrise Point, is the only paved section of this trail and is the easiest walk in the park. Pets are allowed on this trail but must remain on paved surfaces.",
+        "PageURL":"/thingstodo/sunset-point-to-sunrise-point-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/FE35EFCF-D514-DD31-AD8FC8948876FDDD.jpeg",
+        "Image_Alt_Text":"Looking down from above over a scenery of irregular red rocks with the sun rising behind them",
+        "Sites_Item":["Bryce Canyon National Park"],
+        "Parks":"Bryce Canyon National Park",
+        "Duration":"20-60 Minutes",
+        "Pets":"Yes",
+        "Location":"Sunset Point",
+        "Reservations":["No"]}]
+  }}

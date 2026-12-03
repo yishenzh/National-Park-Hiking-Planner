@@ -1,0 +1,44 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":0,
+    "params":{
+      "q":"*",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,Duration,Topics,Activities,Activity_Fee,Reservations,Age,Pets,Location,Season,Time_Of_Day,PageURL",
+      "start":"0",
+      "sort":"Date_Last_Modified desc",
+      "fq":"Category:\"Trip Ideas\" AND Type:\"Things To Do\" AND Tags_Item:\"Windigo Day Hike\" AND Sites_Codes_Item:\"isro\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":2,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Subtype":"Front-Country Hiking",
+        "Title":"Hike to Minong Ridge Overlook",
+        "Abstract":"Hike to the Minong Ridge Overlook and enjoy views of Isle Royale's west end, Lake Superior, and the Canadian shoreline to the north.",
+        "PageURL":"/thingstodo/hike-to-minong-ridge-overlook.htm",
+        "Image_URL":"/common/uploads/cropped_image/DA630BBF-06D3-9120-F2AE166C5CAAAA68.jpg",
+        "Image_Alt_Text":"View from ridgetop with trees in fall foliage, Lake Superior, and the Canadian shoreline.",
+        "Sites_Item":["Isle Royale National Park"],
+        "Parks":"Isle Royale National Park",
+        "Duration":"2-6 Hours",
+        "Pets":"No",
+        "Location":"Isle Royale National Park",
+        "Season":"Spring,Summer,Fall",
+        "Reservations":["No"],
+        "Time_Of_Day":"Day"},
+      {
+        "Subtype":"Front-Country Hiking",
+        "Title":"Hike to Grace Creek Overlook",
+        "Abstract":"Grace Creek Overlook offers scenic views of Grace Creek, Grace Harbor, and Lake Superior.",
+        "PageURL":"/thingstodo/hike-to-grace-creek-overlook.htm",
+        "Image_URL":"/common/uploads/cropped_image/D8DBD971-EDC0-9E6D-D89059635F7271D8.jpg",
+        "Image_Alt_Text":"Cloudy skies overlook forested ridges and a creek in the distance.",
+        "Sites_Item":["Isle Royale National Park"],
+        "Parks":"Isle Royale National Park",
+        "Duration":"2-4 Hours",
+        "Pets":"No",
+        "Location":"Isle Royale National Park",
+        "Season":"Spring,Summer,Fall",
+        "Reservations":["No"]}]
+  }}

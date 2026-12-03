@@ -6,5 +6,6 @@ data/inspection/
 data/reports/coverage.json
 data/reports/records.csv
 data/reports/hiking_acquisition_selected.json
+data/reports/hiking_acquisition.json
 data/pilot/reports/
 data/pilot/verification/

@@ -1,0 +1,51 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":5,
+    "params":{
+      "q":"csPageID:(6687313^4 OR 6661853^3 OR 7069478^2 OR 4875653^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Type,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Articles\") AND (Type:\"Place\" OR Type:\"Article\") AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":4,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Type":["Place"],
+        "Title":"Sinnott Memorial Overlook",
+        "Abstract":"Sinnott Memorial is the most popular viewpoint in the park. Designed as a “trailside\" museum with an expansive, unobstructed lake view and science-related exhibits, It is an opportunity to simultaneously learn about the geology of Mount Mazama and the creation of Crater Lake while experiencing the blue, its beauty, and the silence. Allow time to explore the exhibits, attend a daily ranger program, and contemplate.",
+        "PageURL":"/places/sinnott-memorial-overlook.htm",
+        "Image_URL":"/common/uploads/cropped_image/AB422254-A61E-623B-1AB93BC7B969AF04.jpg",
+        "Image_Alt_Text":"View of Sinnott Memorial from the rim",
+        "Sites_Item":["Crater Lake National Park"],
+        "Parks":"Crater Lake National Park"},
+      {
+        "Type":["Place"],
+        "Title":"Crater Lake Lodge",
+        "Abstract":"The historic Crater Lake Lodge overlooks the deepest lake in the United States and the most pristine in the world. Open mid-May to early October with 71 rooms including accessible accommodations. Stay warm indoors near the large native stone fireplace, or sit in a rocking chair along the outdoor patio and watch the sun rise across Crater Lake. The dining room is offers three meals a day. Reservations are recommended for lodging and dining. Ranger programs are presented daily.",
+        "PageURL":"/places/crater-lake-lodge.htm",
+        "Image_URL":"/common/uploads/cropped_image/47E22A67-9CA7-28C3-3693266A7750DA12.jpg",
+        "Image_Alt_Text":"Crater Lake Lodge and a path to it",
+        "Sites_Item":["Crater Lake National Park"],
+        "Parks":"Crater Lake National Park"},
+      {
+        "Type":["Place"],
+        "Title":"Rim Village in Winter",
+        "Abstract":"Overlooking Crater Lake, Rim Village is a high-elevation, winter wonderland of snow-covered meadows beneath towering conifers. Snowshoe, sled, ski, photograph the scenery, drink hot cocoa, play in the snow, or visit the gift shop are ways to enjoy the park. Average winter snowfall is 42 feet. Plan ahead, know the weather forecast, check the webcams, carry tire chains, wear boots and layers of clothes. Don't forget to stay hydrated.",
+        "PageURL":"/places/rim-village-in-winter.htm",
+        "Image_URL":"/common/uploads/cropped_image/18578BD8-956A-BBE4-644C999EFCE7A8E7.jpg",
+        "Image_Alt_Text":"On a winter day, a ranger is encircled by visitors wearing snowshoes Crater Lake in the background",
+        "Sites_Item":["Crater Lake National Park"],
+        "Parks":"Crater Lake National Park"},
+      {
+        "Type":["Article"],
+        "Title":"Rim Drive Historic District Cultural Landscape",
+        "Abstract":"The period of significance for the Rim Drive Historic District is 1926 to 1941, reflecting the years of development when planning and design efforts were undertaken by the National Park Service and the Bureau of Public Roads. With work relief funding from the federal government, the road and its associated features were constructed to provide access to the area's unique scenic features while also blending into the area's natural character.",
+        "PageURL":"/articles/400186.htm",
+        "Image_URL":"/common/uploads/articles/images/nri/20150323/articles/D6930D66-B72D-78C1-99B6312AC1A28394/D6930D66-B72D-78C1-99B6312AC1A28394.jpg",
+        "Image_Alt_Text":"A view from a rocky trail shows Rim Drive winding through peaks and subalpine meadows.",
+        "Sites_Item":["Crater Lake National Park"],
+        "Parks":"Crater Lake National Park"}]
+  }}

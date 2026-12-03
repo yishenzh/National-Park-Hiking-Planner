@@ -1,0 +1,45 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":0,
+    "params":{
+      "q":"*",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,Duration,Topics,Activities,Activity_Fee,Reservations,Age,Pets,Location,Season,Time_Of_Day,PageURL",
+      "start":"0",
+      "sort":"Date_Last_Modified desc",
+      "fq":"Category:\"Trip Ideas\" AND Type:\"Things To Do\" AND Tags_Item:\"Great Basin\" AND Tags_Item:\"hiking\" AND Tags_Item:\"Lexington Arch\" AND Sites_Codes_Item:\"grba\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":2,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Subtype":"Hiking",
+        "Title":"Hike to Lexington Arch",
+        "Abstract":"Hike 5.6 miles through shrubland to see one of the largest limestone arches in the world. Find plenty of peace on this lesser traveled trail. Lexington Arch is also the only park trail that allows dogs, so bring your pet for an excursion to this remote corner of the park.",
+        "PageURL":"/thingstodo/hike-to-lexington-arch.htm",
+        "Image_URL":"/common/uploads/cropped_image/C2953F9B-01E4-5533-26556637BB7820E6.jpg",
+        "Image_Alt_Text":"Large tan limestone arch with snow on the ground.",
+        "Sites_Item":["Great Basin National Park"],
+        "Parks":"Great Basin National Park",
+        "Duration":"2-4 Hours",
+        "Pets":"Yes",
+        "Location":"Lexington Arch Trailhead",
+        "Season":"Winter,Spring,Summer,Fall",
+        "Reservations":["No"],
+        "Time_Of_Day":"Day"},
+      {
+        "Subtype":"Hiking",
+        "Title":"Hike the Big Wash Trail",
+        "Abstract":"Big Wash is perhaps the most difficult and least travelled trail in the park. be prepared for a long 20.6 mile journey through shrubland and heat in the summer, but one of the most incredible experiences available with the isolation it brings.",
+        "PageURL":"/thingstodo/hike-big-wash-trail.htm",
+        "Image_URL":"/common/uploads/cropped_image/EDFF5FD2-A5F0-1BC6-06471B75EDD35607.jpg",
+        "Image_Alt_Text":"Brown and green sagebrush extends to mountains, a valley behind them, and another distant range.",
+        "Sites_Item":["Great Basin National Park"],
+        "Parks":"Great Basin National Park",
+        "Duration":"12-24 Hours",
+        "Pets":"No",
+        "Location":"Snake Creek Trailhead",
+        "Season":"Summer,Fall",
+        "Reservations":["No"],
+        "Time_Of_Day":"Day,Night,Dawn,Dusk"}]
+  }}

@@ -1,0 +1,55 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":3,
+    "params":{
+      "q":"csPageID:(6889840^5 OR 6889849^4 OR 6889860^3 OR 6889869^2 OR 6889874^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Articles\") AND Type:\"Place\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":5,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Title":"Arch Point Hike",
+        "Abstract":"Incredible sunsets, coastal views, and wildflowers in season are the reward for the one-mile, round-trip hike to Arch Point. \n\nDistance: 1 mile (round trip from visitor center)\nDifficulty: Moderate ",
+        "PageURL":"/places/arch-point-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/26A25ADE-BE93-AFA9-6866A9678159ABFA.jpg",
+        "Image_Alt_Text":"An arch in a steep sea cliff surrounded by green grass and yellow flowers.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Elephant Seal Cove Overlook Hike",
+        "Abstract":"The overlook at Elephant Seal Cove provides views of the island’s towering volcanic cliffs, Shag Rock, and seals and sea lions.\n\nDistance: 2.5 miles (round trip from visitor center)\nDifficulty: Strenuous",
+        "PageURL":"/places/elephant-seal-cove-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/034A66A4-B6E2-1174-095AC0B92B9315ED.jpg",
+        "Image_Alt_Text":"Steep cliffs along coastline.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Webster Point Hike",
+        "Abstract":"This hike leads visitors to the marine terraces, steep cliffs, and arches of Webster Point.\n\nDistance: 3 miles (round trip from visitor center)\nDifficulty: Strenuous",
+        "PageURL":"/places/webster-point-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/3BB9F7D6-A004-A137-0B28F59690BF8C11.jpg",
+        "Image_Alt_Text":"Hikers along ocean bluff with rugged coast.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Sea Lion Rookery Overlook Hike",
+        "Abstract":"A short hike to this overlook reveals the essence of the park—tremendous coastal views, dense seabird and pinniped rookeries, unique flora and fauna, and isolation.\n\nDistance: 2 miles (round trip from visitor center)\nDifficulty: Moderate",
+        "PageURL":"/places/sea-lion-rookery-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/6C17F12A-E626-9179-9F992A3C01045B21.jpg",
+        "Image_Alt_Text":"Steep cliffs along coastline.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"},
+      {
+        "Title":"Signal Peak Hike",
+        "Abstract":"Giant coreopsis, Sutil Island, and Webster Point can be seen from the top of the island’s highest peak, Signal Peak (635 feet).\n\nDistance: 2.5 miles (round trip from visitor center)\nDifficulty: Strenuous",
+        "PageURL":"/places/signal-peak-hike.htm",
+        "Image_URL":"/common/uploads/cropped_image/6DD65FCB-D51B-2F0F-8CFE61AB559A9E36.jpg",
+        "Image_Alt_Text":"Yellow flowered plant with green leaves on peak with coastline in background.",
+        "Sites_Item":["Channel Islands National Park"],
+        "Parks":"Channel Islands National Park"}]
+  }}

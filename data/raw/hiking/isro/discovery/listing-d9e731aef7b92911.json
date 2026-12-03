@@ -1,0 +1,44 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":0,
+    "params":{
+      "q":"*",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,Duration,Topics,Activities,Activity_Fee,Reservations,Age,Pets,Location,Season,Time_Of_Day,PageURL",
+      "start":"0",
+      "sort":"Date_Last_Modified desc",
+      "fq":"Category:\"Trip Ideas\" AND Type:\"Things To Do\" AND Tags_Item:\"Rock Harbor Day Hike\" AND Sites_Codes_Item:\"isro\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":2,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Subtype":"Front-Country Hiking",
+        "Title":"Stoll Memorial Trail (Scoville Point)",
+        "Abstract":"The Albert Stoll Jr. Memorial Trail is a relatively easy hiking trail that captures the majesty of Lake Superior and engages with the wilderness character of Isle Royale National Park.",
+        "PageURL":"/thingstodo/stoll-memorial-trail.htm",
+        "Image_URL":"/common/uploads/cropped_image/6DDE0566-EF4A-1A74-6EC857AA2059D8F7.jpg",
+        "Image_Alt_Text":"a view of the rocky Rock Harbor shoreline from the edge of the Stoll Memorial Trail",
+        "Sites_Item":["Isle Royale National Park"],
+        "Parks":"Isle Royale National Park",
+        "Duration":"1-6 Hours",
+        "Pets":"No",
+        "Location":"Rock Harbor Area",
+        "Season":"Summer",
+        "Reservations":["No"],
+        "Time_Of_Day":"Day,Night,Dawn,Dusk"},
+      {
+        "Subtype":"Front-Country Hiking",
+        "Title":"Hike to Suzy's Cave",
+        "Abstract":"Discover Suzy’s Cave, a wave-washed cliff and an inland sea arch, found on Isle Royale’s eastern end.",
+        "PageURL":"/thingstodo/hike-to-suzy-s-cave.htm",
+        "Image_URL":"/common/uploads/cropped_image/071229C0-BC6F-91D2-6D1A542136211C95.jpg",
+        "Image_Alt_Text":"Looking out of Suzy’s Cave sunlight falls on vegetation.",
+        "Sites_Item":["Isle Royale National Park"],
+        "Parks":"Isle Royale National Park",
+        "Duration":"2-6 Hours",
+        "Pets":"No",
+        "Location":"Suzy's Cave",
+        "Season":"Spring,Summer,Fall",
+        "Reservations":["No"]}]
+  }}

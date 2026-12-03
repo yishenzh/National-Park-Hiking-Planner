@@ -1,0 +1,47 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":3,
+    "params":{
+      "q":"csPageID:(6645018^4 OR 6645016^3 OR 6645008^2 OR 6645012^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Articles\") AND Type:\"Place\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":4,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Title":"Trail of Time: The Million Year Walk Portal",
+        "Abstract":"The Trail of Time begins at Yavapai Geology Museum. Walking west along the paved trail from the museum, you first arrive at the Million Year Trail, a short trail, 150 yards (136 meters) which transitions from human time scales to geologic ones and serves as an \"on-ramp\" to the main trail that covers 2 billion years of geologic time in 2.83 miles (4.56 km).",
+        "PageURL":"/places/000/trail-of-time-the-million-year-walk-portal.htm",
+        "Image_URL":"/common/uploads/cropped_image/EBC38CBD-F60E-E866-8CBDBC851515D400.jpg",
+        "Image_Alt_Text":"Along a paved footpath, flagstone slabs and a stone monolith mark the start of a geologic timeline,",
+        "Sites_Item":["Grand Canyon National Park"],
+        "Parks":"Grand Canyon National Park"},
+      {
+        "Title":"Trail of Time: The Main Trail of Time Portal",
+        "Abstract":"Once you have walked the short, Million Year Trail of 150 yards (136 m), you will encounter the second Trail of Time portal, which marks the beginning of the main Trail of Time, a two billion year timeline of Grand Canyon's geologic history. The main trail is approximately 2.83 miles (4.56 km). This fully accessible 1 hour walking trip provides breath taking vistas of Grand Canyon and allows you to ponder and understand the depths of geologic space and time.",
+        "PageURL":"/places/000/trail-of-time-the-main-trail-of-time-portal.htm",
+        "Image_URL":"/common/uploads/cropped_image/EAE5DDC2-E2AA-8D9C-6FA9DB93635F275D.jpg",
+        "Image_Alt_Text":"By a paved footpath, a stone monolith portal sign displays colorful geologic rock layers.",
+        "Sites_Item":["Grand Canyon National Park"],
+        "Parks":"Grand Canyon National Park"},
+      {
+        "Title":"Trail of Time: Verkamp's Visitor Center Portal",
+        "Abstract":"From the flagpole outside of Verkamp's Visitor Center, walk to the right along the rim trail and find the Trail of Time bronze markers embedded in the pavement. From the 2,000 million year marker, you can see the western entry portal for the Trail of Time. This is the \"old\" end of the main Trail of Time. Walking east from Grand Canyon Village takes you forward in time, from Grand Canyon's oldest rocks to canyon carving and Grand Canyon's human history.",
+        "PageURL":"/places/000/trail-of-time-verkamps-visitor-center-portal.htm",
+        "Image_URL":"/common/uploads/cropped_image/C0EEBCD4-BC93-89DA-8B9A64433A183973.jpg",
+        "Image_Alt_Text":"paved footpath with a stone entry monolith portal sign showing colorful stratified rock layers",
+        "Sites_Item":["Grand Canyon National Park"],
+        "Parks":"Grand Canyon National Park"},
+      {
+        "Title":"Trail of Time: Headquarters Portal (Parking Lot A)",
+        "Abstract":"To get to this portal, walk the spur trail from near Park Headquarters and parking lot A. It is a 0.4 mile (0.65 km) to the portal at the junction with the Canyon Rim Trail, (Trail of Time). This portal sits at 1,000 million (1 billion) years ago along the Trail of Time, a period of Grand Canyon history which corresponds with the deposition of rocks belonging to the Grand Canyon Supergroup, some of Grand Canyon's oldest sedimentary rocks.",
+        "PageURL":"/places/000/trail-of-time-headquarters-portal-parking-lot-a.htm",
+        "Image_URL":"/common/uploads/cropped_image/CD9E5770-F1B6-BD4E-9EC641FE7F571EC6.jpg",
+        "Image_Alt_Text":"paved footpath with a stone portal sign showing canyon rock layers. Canyon landscape in the distance",
+        "Sites_Item":["Grand Canyon National Park"],
+        "Parks":"Grand Canyon National Park"}]
+  }}

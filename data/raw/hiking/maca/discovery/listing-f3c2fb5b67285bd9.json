@@ -1,0 +1,45 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":1,
+    "params":{
+      "q":"csPageID:(6555683^2 OR 6555559^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,Duration,Topics,Activities,Activity_Fee,Reservations,Age,Pets,Location,Season,Time_Of_Day,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Trip Ideas\") AND Type:\"Things To Do\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":2,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Subtype":"Front-Country Hiking",
+        "Title":"Take a Ridge-top Walk to Sunset Point",
+        "Abstract":"Visitors to Mammoth Cave National Park Marvel over the Green River Valley while visiting the popular overlook, Sunset Point.",
+        "PageURL":"/thingstodo/heritage-trail.htm",
+        "Image_URL":"/common/uploads/cropped_image/7A2E201C-9B2D-D630-0F3730AA117F8589.jpg",
+        "Image_Alt_Text":"A winter view above a river valley",
+        "Sites_Item":["Mammoth Cave National Park"],
+        "Parks":"Mammoth Cave National Park",
+        "Duration":"30-60 Minutes",
+        "Pets":"Yes",
+        "Location":"Heritage Trail Trailhead",
+        "Season":"Winter,Spring,Summer,Fall",
+        "Reservations":["No"],
+        "Time_Of_Day":"Day,Dawn,Dusk"},
+      {
+        "Subtype":"Front-Country Hiking",
+        "Title":"Explore Wildflowers at Cedar Sink",
+        "Abstract":"Stunning rock faces, cave springs, and geological panoramas, you will experience a wide array of seasonal wildflowers and biodiversity.",
+        "PageURL":"/thingstodo/cedar-sink-trail.htm",
+        "Image_URL":"/common/uploads/cropped_image/79AD5058-BF8F-135A-1A6C24137A31A5AC.jpg",
+        "Image_Alt_Text":"White flowers",
+        "Sites_Item":["Mammoth Cave National Park"],
+        "Parks":"Mammoth Cave National Park",
+        "Duration":"45-60 Minutes",
+        "Pets":"Yes",
+        "Location":"Cedar Sink Trailhead",
+        "Season":"Spring,Summer,Fall",
+        "Reservations":["No"],
+        "Time_Of_Day":"Day,Dawn,Dusk"}]
+  }}

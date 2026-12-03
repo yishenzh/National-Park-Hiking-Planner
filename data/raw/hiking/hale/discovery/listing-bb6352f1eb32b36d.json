@@ -1,0 +1,45 @@
+{
+  "responseHeader":{
+    "status":0,
+    "QTime":1,
+    "params":{
+      "q":"csPageID:(6659412^2 OR 6655807^1)",
+      "defType":"edismax",
+      "fl":"Title,Abstract,Subtype,Parks,Organizations,Sites_Item,Image_URL,Image_Alt_Text,Duration,Topics,Activities,Activity_Fee,Reservations,Age,Pets,Location,Season,Time_Of_Day,PageURL",
+      "start":"0",
+      "sort":"score desc",
+      "fq":"(Category:\"Articles\" OR Category:\"Trip Ideas\" OR Category:\"News\" OR Category:\"Teacher Resources\" OR Category:\"Trip Ideas\") AND Type:\"Things To Do\" AND -Allow_Listing_Display:false",
+      "rows":"50",
+      "wt":"json"}},
+  "response":{"numFound":2,"start":0,"numFoundExact":true,"docs":[
+      {
+        "Subtype":"Hiking",
+        "Title":"Moderate Hike into Haleakalā's Crater",
+        "Abstract":"Enter the park's Wilderness on the Keoneheʻeheʻe (Sliding Sands) Trail and take a moderate out-and-back hike partway down the windswept cinder slope. This is among the most popular hikes in the park thanks to its unbeatable crater views.",
+        "PageURL":"/thingstodo/moderate-hike-into-into-haleakala-crater.htm",
+        "Image_URL":"/common/uploads/cropped_image/D099D72A-C764-072A-B0434D04ECD7B122.jpg",
+        "Image_Alt_Text":"A trail leads down into a colorful volcanic valley.",
+        "Sites_Item":["Haleakalā National Park"],
+        "Parks":"Haleakalā National Park",
+        "Duration":"1-2 Hours",
+        "Pets":"No",
+        "Location":"Keoneheʻheʻe Trailhead",
+        "Season":"Winter,Spring,Summer,Fall",
+        "Reservations":["No"],
+        "Time_Of_Day":"Day"},
+      {
+        "Subtype":"Hiking",
+        "Title":"Moderate Hike to the Crater Edge",
+        "Abstract":"Meander through native shrubland to glimpse rare forest birds and a variety of plants found only in Hawaiʻi.",
+        "PageURL":"/thingstodo/moderate-hike-to-the-crater-edge.htm",
+        "Image_URL":"/common/uploads/cropped_image/CD021826-98DE-A3EF-0DDE9D6501AA788D.jpg",
+        "Image_Alt_Text":"a rocky trail follows a ridgeline surrounded by shrubs.",
+        "Sites_Item":["Haleakalā National Park"],
+        "Parks":"Haleakalā National Park",
+        "Duration":"1-2 Hours",
+        "Pets":"No",
+        "Location":"Halemau'u Trailhead",
+        "Season":"Winter,Spring,Summer,Fall",
+        "Reservations":["No"],
+        "Time_Of_Day":"Day"}]
+  }}
