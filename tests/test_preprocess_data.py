@@ -262,3 +262,59 @@ def test_national_candidate_mileage_must_describe_the_hike():
     assert routes_for(national_row(candidates=("distance",),
                                    distance="Drive 2 miles to the trailhead.")) == []
     assert routes_for(national_row(distance="Distance: 1/2 mile")) == []
+
+
+def test_national_network_total_is_not_a_hike():
+    assert routes_for(national_row("Hike Schoodic Peninsula Trails",
+                                  distance="Distance: 7.5 miles (for whole network)")) == []
+
+
+def test_national_multiday_duration_is_excluded():
+    r = national_row("Under-the-Rim Trail", distance="Distance: 22.9 miles",
+                     description="Approximate Time: 2-3 days")
+    assert routes_for(r) == []
+    r = national_row(distance="Distance: 2 miles")
+    r["source_duration_label"] = "2-3 Days"
+    assert routes_for(r) == []
+
+
+def test_national_matching_roundtrip_description_prevents_doubling():
+    r = national_row("Hike to Lexington Arch", distance="Distance: 5.6 miles / 9.0 kilometers",
+                     description="The new trailhead makes for a ~5.6 mile round trip hike.",
+                     duration="2-4 Hours")
+    t = normalize(r, routes_for(r)[0])
+    assert t["distance_miles"] == 5.6
+    assert t["duration_average_min"] == 180
+    assert "corroborated" in t["processing_notes"][0]
+
+
+def test_national_unrelated_roundtrip_does_not_override_distance():
+    r = national_row(distance="Distance: 3 miles",
+                     description="A nearby trail is 2 miles round trip.")
+    assert routes_for(r)[0].miles == 6
+
+
+def test_national_repeated_same_distance_labels_are_not_conflicts():
+    r = national_row(distance="Distance: 0.8 miles | Length: 0.8 mi roundtrip")
+    assert routes_for(r)[0].miles == .8
+
+
+@pytest.mark.parametrize("park, filename, expected", [
+    ("acad", "hike-schoodic.htm", None),
+    ("brca", "mossy-cave-trail.htm", .8),
+    ("brca", "figure-8-combination.htm", 6.4),
+    ("brca", "under-the-rim-trail.htm", None),
+    ("grba", "hike-to-lexington-arch.htm", 5.6),
+])
+def test_national_reviewed_snapshot_regression(park, filename, expected):
+    from scripts.config import RAW_DIR
+    from scripts.inspect_data import parse, national_detail_records
+    path = f"hiking/{park}/candidate_details/{filename}"
+    root = parse((RAW_DIR / path).read_text(encoding="utf-8"))
+    [r] = national_detail_records(park, path, "https://www.nps.gov/test", root)
+    routes = routes_for(r)
+    if expected is None:
+        assert routes == []
+    else:
+        assert len(routes) == 1
+        assert routes[0].miles == pytest.approx(expected)

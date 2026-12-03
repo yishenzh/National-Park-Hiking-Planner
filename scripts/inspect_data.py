@@ -379,11 +379,19 @@ def national_detail_records(park, path, url, root):
             return []
         lines = [line for group in body.classes("ArticleTextGroup") for line in group.lines()]
         row = national_row(park, path, url, name, lines, "things_to_do")
+        # The accessibility block is outside ArticleTextGroup on some NPS
+        # pages. Retain bounded length labels separately for scope checks.
+        row["supplementary_route_evidence"] = [
+            line for node in body.classes("AccessibilityInfo__Body")
+            for line in node.lines()
+            if re.match(r"^(?:length|distance|round[\s-]*trip distance)\s*:", line, re.I)
+        ]
         for item in body.classes("InfoAccordian__Item"):
             title = first_text(item, "InfoAccordian__Item__Title").lower()
             value = first_text(item, "InfoAccordian__Item__Value")
             desc = first_text(item, "InfoAccordian__Item__Description")
             if title == "duration":
+                row["source_duration_label"] = value
                 if DURATION.search(value):
                     put(row, "duration", value)
                 clues(row, desc)
