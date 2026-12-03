@@ -129,3 +129,55 @@ def test_nested_layout_table_does_not_duplicate_hike_rows():
     [row] = table_records("mora", "mora/day_hiking.html", "", parse(html))
     assert evidence(row, "name")["evidence"] == "Naches Peak Loop"
     assert evidence(row, "region")["evidence"] == "Sunrise Area"
+
+
+def test_national_place_labeled_roundtrip():
+    from scripts.inspect_data import parse, national_detail_records
+    html = """<h1>Double Arch Viewpoint and Trail</h1><div class="Place__Content">
+    <p>Walk to the arch.</p><p><strong>Roundtrip Distance</strong>: 0.6 mi (1 km)</p>
+    <p>Time: 15-30 min</p><p>Difficulty: Easy</p></div><footer>Distance: 100 miles</footer>"""
+    row, = national_detail_records("arch", "x.htm", "https://www.nps.gov/places/double-arch.htm", parse(html))
+    assert row["fields"]["distance"] == {"status": "explicit", "evidence": "Roundtrip Distance: 0.6 mi (1 km)"}
+    assert row["fields"]["duration"]["status"] == "explicit"
+
+
+def test_national_guide_separates_labeled_sections():
+    from scripts.inspect_data import parse, national_guide_records
+    html = """<div class="ArticleTextGroup"><h3>Chimneys Trail</h3>
+    <p>Difficulty: Moderate; Distance: 4.8 miles round trip<br>Begin 13 miles away</p>
+    <h3>Lone Mountain Trail</h3><p>Difficulty: Easy; Distance: 2.7 Mile Loop</p>
+    <h3>Safety</h3><p>Carry water on a 5 mile walk.</p></div>"""
+    rows = national_guide_records("bibe", "x.htm", "https://www.nps.gov/bibe/planyourvisit/desert_hikes.htm", parse(html))
+    assert [r["fields"]["name"]["evidence"] for r in rows] == ["Chimneys Trail", "Lone Mountain Trail"]
+    assert rows[0]["fields"]["distance"]["evidence"] == "Distance: 4.8 miles round trip"
+    assert rows[1]["fields"]["difficulty"]["evidence"] == "Difficulty: Easy"
+
+
+def test_national_things_to_do_excludes_non_hiking():
+    from scripts.inspect_data import parse, national_detail_records
+    html = """<h1>Boat Tour</h1><div class="ThingsToDo__Metadata">
+    <div class="ArticleTextGroup"><p>Distance: 4 miles round trip near a trail</p></div>
+    <div class="InfoAccordian__Item"><span class="InfoAccordian__Item__Title">Activity</span>
+    <span class="InfoAccordian__Item__Value">Boating</span></div></div>"""
+    assert national_detail_records("acad", "x.htm", "", parse(html)) == []
+
+
+def test_national_things_to_do_extracts_hiking_distance():
+    from scripts.inspect_data import parse, national_detail_records
+    html = """<h1>Hike Bald Peak Loop</h1><div class="ThingsToDo__Metadata">
+    <div class="ArticleTextGroup"><p>Distance: 2.7 miles round trip</p><p>Walk 0.1 mi to junction.</p></div>
+    <div class="InfoAccordian__Item"><span class="InfoAccordian__Item__Title">Activity</span>
+    <span class="InfoAccordian__Item__Value">Hiking</span></div>
+    <div class="InfoAccordian__Item"><span class="InfoAccordian__Item__Title">Duration</span>
+    <span class="InfoAccordian__Item__Value">1-2 Hours</span></div></div>"""
+    row, = national_detail_records("acad", "x.htm", "", parse(html))
+    assert row["fields"]["distance"]["evidence"] == "Distance: 2.7 miles round trip"
+    assert row["fields"]["duration"]["evidence"] == "1-2 Hours"
+
+
+def test_national_source_kind_ignores_listing_and_gateway():
+    from scripts.inspect_data import national_source_kind
+    assert national_source_kind("hiking/arch/discovery/listing-x.json", "https://www.nps.gov/solr/") is None
+    assert national_source_kind("hiking/bibe/discovery/index-x.html", "https://www.nps.gov/bibe/index.htm") is None
+    assert national_source_kind("hiking/bibe/discovery/desert-x.html", "https://www.nps.gov/bibe/planyourvisit/desert_hikes.htm") == "guide"
+    assert national_source_kind("hiking/arch/candidate_details/places--double-arch.htm", "https://www.nps.gov/places/double-arch.htm") == "detail"

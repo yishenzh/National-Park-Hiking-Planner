@@ -330,6 +330,115 @@ def section_records(park, path, url, root):
     return rows
 
 
+
+def national_labels(row, lines):
+    """Identify bounded labels, including the observed Place/guide variants."""
+    for line in lines:
+        # A Big Bend trail section can put Difficulty and Distance on one line.
+        for part in re.split(r";\s*(?=(?:distance|length|difficulty|time|duration|elevation)\b)", line, flags=re.I):
+            part = part.strip()
+            match = re.match(
+                r"^(?:(?:round[\s-]*trip|one[\s-]*way)\s+)?(?:distance|length)"
+                r"(?:\s*\([^)]*\))?\s*:\s*(.+)$", part, re.I)
+            if match and DISTANCE.search(match.group(1)):
+                put(row, "distance", part)
+                route_clue(row, part, "explicit")
+            else:
+                labels(row, [part])
+
+
+def national_row(park, path, url, name, lines, kind):
+    """An evidence record, not a claim of a valid complete hiking route."""
+    row = record(park, path, url, name)
+    row["national_source"] = kind
+    put(row, "description", "\n".join(lines))
+    national_labels(row, lines)
+    clues(row, "\n".join(lines))
+    route_clue(row, name)
+    return row
+
+
+def national_detail_records(park, path, url, root):
+    """Read only recognized content containers, not navigation or footer text."""
+    name = next((n.text() for n in root.nodes() if n.tag == "h1"), "")
+    if not name:
+        return []
+    metadata = root.classes("ThingsToDo__Metadata")
+    if metadata:
+        body = metadata[0]
+        activity = [
+            first_text(item, "InfoAccordian__Item__Value")
+            for item in body.classes("InfoAccordian__Item")
+            if first_text(item, "InfoAccordian__Item__Title").lower() == "activity"
+        ]
+        # Explicit non-hiking activities cannot become hiking records merely
+        # because their description mentions a nearby trail.
+        if activity and not any(re.search(r"\b(?:hiking|walking)\b", a, re.I) for a in activity):
+            return []
+        if not activity and not re.search(r"\b(?:hik\w*|trail|walk\w*|loop|path)\b", name, re.I):
+            return []
+        lines = [line for group in body.classes("ArticleTextGroup") for line in group.lines()]
+        row = national_row(park, path, url, name, lines, "things_to_do")
+        for item in body.classes("InfoAccordian__Item"):
+            title = first_text(item, "InfoAccordian__Item__Title").lower()
+            value = first_text(item, "InfoAccordian__Item__Value")
+            desc = first_text(item, "InfoAccordian__Item__Description")
+            if title == "duration":
+                if DURATION.search(value):
+                    put(row, "duration", value)
+                clues(row, desc)
+            elif title == "location":
+                put(row, "trailhead", value, "candidate")
+        return [row]
+    places = root.classes("Place__Content")
+    if places:
+        lines = places[0].lines()
+        row = national_row(park, path, url, name, lines, "place")
+        # A Place can be a parking lot, viewpoint, or other landmark.
+        # Require a labeled distance and a route/hike indication.
+        if (row["fields"].get("distance", {}).get("status") == "explicit"
+                and re.search(r"\b(?:hik\w*|trail|walk\w*|loop|path)\b",
+                              name + " " + " ".join(lines), re.I)):
+            return [row]
+    return []
+
+
+def national_guide_records(park, path, url, root):
+    """Find heading-bounded trail descriptions with directly labeled mileage.
+
+    No whole-page mileage inference: introductions, safety advice and distances
+    to a trailhead must not become independent hiking activities.
+    """
+    rows = []
+    for group in root.classes("ArticleTextGroup"):
+        headings = {n.text() for n in group.nodes() if n.tag in HEADINGS}
+        current, body = None, []
+        def flush():
+            if not current or not body:
+                return
+            row = national_row(park, path, url, current, body, "guide_section")
+            if row["fields"].get("distance", {}).get("status") == "explicit":
+                rows.append(row)
+        for line in group.lines():
+            if line in headings:
+                flush()
+                current, body = line, []
+            elif current is not None:
+                body.append(line)
+        flush()
+    return rows
+
+
+def national_source_kind(path, url):
+    logical = logical_hiking_path(path)
+    if "/candidate_details/" in logical and Path(path).suffix in (".htm", ".html"):
+        return "detail"
+    if ("/discovery/" in logical and Path(path).suffix in (".htm", ".html")
+            and re.search(r"\b(?:hik\w*|trail\w*|walk\w*)\b", url.replace("_", " ").replace("-", " "), re.I)):
+        return "guide"
+    return None
+
+
 def inspect(raw_dir, park_codes=None):
     manifest = json.loads((raw_dir / "manifest.json").read_text(encoding="utf-8"))
     allowed = set(park_codes) if park_codes is not None else None
@@ -370,11 +479,18 @@ def inspect(raw_dir, park_codes=None):
         is_table = logical in ("mora/day_hiking.html", "yose/valley.html")
         is_section = (park == "yose" and logical not in ("yose/hiking.html", "yose/valley.html")
                       or logical in ("zion/east_rim.html", "zion/kolob_terrace.html", "zion/southwest_desert.html"))
-        if not (is_detail or is_table or is_section):
+        national_kind = national_source_kind(path, meta.get("source_url", "")) if park not in PILOT_CODES else None
+        if not (is_detail or is_table or is_section or national_kind):
             continue
         try:
             root = parse(load(path))
             url = meta.get("source_url", "")
+            if national_kind:
+                found = (national_detail_records if national_kind == "detail" else national_guide_records)(park, path, url, root)
+                # Unrecognized candidate templates are expected coverage gaps,
+                # not corrupt inputs. Record their absence in the coverage report.
+                rows.extend(found)
+                continue
             if is_detail:
                 key = (park, Path(path).name)
                 found = [detail_record(park, path, url, root, listings.get(key, {}), regions.get(key, ""))]
@@ -406,7 +522,7 @@ def summarize(rows, park_codes=None):
     return result
 
 
-def write_reports(out, rows, warnings, park_codes=None):
+def write_reports(out, rows, warnings, park_codes=None, national_sources=None):
     out.mkdir(parents=True, exist_ok=True)
     summary = summarize(rows, park_codes)
     report = {
@@ -415,6 +531,7 @@ def write_reports(out, rows, warnings, park_codes=None):
                      "candidate": "Possible evidence in prose or title; requires review",
                      "missing": "No evidence recognized by this inspector"},
         "parks": summary, "warnings": warnings,
+        "national_sources": national_sources or {},
     }
     (out / "coverage.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     with (out / "records.csv").open("w", encoding="utf-8", newline="") as file:
@@ -446,8 +563,26 @@ def main():
     if args.output_dir.resolve().is_relative_to(args.raw_dir.resolve()):
         parser.error("Inspection output must not be inside raw data.")
     codes = PILOT_CODES if args.pilot else None
+    manifest = json.loads((args.raw_dir / "manifest.json").read_text(encoding="utf-8"))
+    catalog = args.raw_dir.parent / "processed" / "parks.json"
+    if not args.pilot and catalog.is_file():
+        codes = [p["park_code"] for p in json.loads(catalog.read_text(encoding="utf-8"))]
     rows, warnings = inspect(args.raw_dir, codes)
-    write_reports(args.output_dir, rows, warnings, codes)
+    national_sources = {}
+    if not args.pilot:
+        eligible = {p: national_source_kind(p, m.get("source_url", ""))
+                    for p, m in manifest.items() if source_park(p) not in PILOT_CODES
+                    and (codes is None or source_park(p) in codes)}
+        eligible = {p: k for p, k in eligible.items() if k}
+        represented = {r["source_file"] for r in rows}
+        national_sources = {
+            "inspected_detail_pages": sum(k == "detail" for k in eligible.values()),
+            "inspected_guide_pages": sum(k == "guide" for k in eligible.values()),
+            "pages_with_records": sum(p in represented for p in eligible),
+            "pages_without_records": sorted(p for p in eligible if p not in represented),
+        }
+        print("National source pages:", {k: v for k, v in national_sources.items() if k != "pages_without_records"})
+    write_reports(args.output_dir, rows, warnings, codes, national_sources)
     return 1 if warnings else 0
 
 
