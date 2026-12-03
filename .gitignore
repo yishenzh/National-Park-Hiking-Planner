@@ -3,9 +3,6 @@
 __pycache__/
 .pytest_cache/
 data/inspection/
-data/reports/coverage.json
-data/reports/records.csv
-data/reports/hiking_acquisition_selected.json
-data/reports/hiking_acquisition.json
+data/reports/
 data/pilot/reports/
 data/pilot/verification/
