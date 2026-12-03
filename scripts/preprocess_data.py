@@ -245,7 +245,73 @@ def duration_values(route, row, level):
     return avg, pess, "estimated", None, None
 
 
+
+def national_routes(row):
+    """Conservatively normalize new sources; keep the reviewed pilot separate."""
+    text = evidence(row, "distance")
+    name = evidence(row, "name")
+    desc = evidence(row, "description")
+    if not explicit(row, "distance") or not name:
+        return []
+    # Do not interpret a range as its upper endpoint, a distance from a
+    # parking lot as a route length, or a multi-option label as one route.
+    if (" | " in text or re.search(
+            r"\d\s*(?:[-–—]|\bto\b)\s*\d|\b(?:partial|segment|section only|up to|or|between|connector|shortcut)\b",
+            text, re.I)):
+        return []
+    miles = parse_distance(text)
+    if miles is None or not math.isfinite(miles) or miles <= 0:
+        return []
+    if re.search(r"\b(?:distance|duration)\s+(?:only\s+)?(?:accounts for|covers|includes)\s+(?:only\s+)?(?:a portion|part|the first|the last|a segment)\b", desc, re.I):
+        return []
+    loop = bool(LOOP.search(text))
+    out_back = bool(re.search(r"\b(?:out[ -]+and[ -]+back|there[ -]+and[ -]+back)\b", text, re.I))
+    one_way = bool(ONEWAY.search(text) or re.search(r"point[ -]+to[ -]+point", text, re.I))
+    round_trip = bool(ROUND.search(text))
+    duration = evidence(row, "duration")
+    # Only accept a single explicit, applicable time or range. Narrative
+    # time and unscoped one-way time are not complete-activity durations.
+    clean_time = re.sub(r"^(?:estimated hiking time|time|duration)\s*:?\s*", "", duration, flags=re.I)
+    clean_time = re.sub(r"\s*(?:round[ -]*trip|out[ -]+and[ -]+back|one[ -]+way)\.?$", "", clean_time, flags=re.I)
+    bounds = parse_duration(clean_time) if explicit(row, "duration") and TIME.fullmatch(clean_time.strip()) else None
+    if re.search(r"\b(?:duration|hiking time)\s+(?:only|does not include|excludes|accounts for only)\b", desc, re.I):
+        bounds = None
+    time = bounds if bounds and not ONEWAY.search(duration) else None
+    if one_way:
+        if round_trip or loop or out_back:
+            return []
+        # Evidence that returning on the same trail is feasible is required;
+        # do not assume a shuttle, traverse, or restricted route is reversible.
+        if not re.search(r"\b(?:return|retrace|hike back|walk back)\b[^.!?]{0,65}\b(?:same (?:trail|route|way|path)|your steps|the way you came)\b", desc, re.I):
+            return []
+        if re.search(r"\b(?:one-way only|no return|must (?:take|use) (?:a |the )?shuttle|return is prohibited)\b", desc, re.I):
+            return []
+        if bounds and ONEWAY.search(duration):
+            time = (bounds[0] * 2, bounds[1] * 2)
+        elif bounds and ROUND.search(duration):
+            time = bounds
+        else:
+            time = None
+        return [R("", miles * 2, "out_and_back", time,
+                  note="One-way distance doubled for return by same route.")]
+    if loop and out_back:
+        return []
+    if not (round_trip or loop or out_back):
+        # A route name alone does not establish that the published distance
+        # covers the entire loop or out-and-back activity.
+        return []
+    if loop or (round_trip and not out_back and LOOP.search(name)):
+        kind = "loop"
+    elif out_back or re.search(r"\b(?:out[ -]+and[ -]+back|there[ -]+and[ -]+back)\b", name, re.I):
+        kind = "out_and_back"
+    else:
+        kind = "unknown"
+    return [R("", miles, kind, time)]
+
+
 def routes_for(row):
+    if row.get("national_source"):
+        return national_routes(row)
     park, name = evidence(row, "park_code"), evidence(row, "name")
     key = (park, name)
     if key in ROUTES:
@@ -300,6 +366,10 @@ def access(row, route):
     if RESTRICTION.search(head):
         notes.append(head)
     status = route.status or "unknown"
+    if row.get("national_source") and re.search(
+            r"(?:^|[.!?]\s+)(?:this trail|the trail|" + re.escape(key[1]) +
+            r")\s+is\s+(?:currently\s+|temporarily\s+)?closed(?:\s+(?:to (?:all )?(?:hikers|visitors|public entry)|for (?:repairs|rehabilitation|construction))|(?=[.!?]|$))", desc, re.I):
+        status = "closed"
     if key in CLOSED:
         status = "closed"
         notes.append(CLOSED[key])
@@ -319,6 +389,9 @@ def elevation(row, route):
     if route.elevation is not None:
         return route.elevation
     text = evidence(row, "elevation")
+    if row.get("national_source") and (not re.match(r"^\s*(?:total\s+)?(?:elevation gain|ascent)\s*:", text, re.I)
+                                      or " | " in text or re.search(r"\d\s*[-–—]\s*\d", text)):
+        return None
     if (route.suffix or not explicit(row, "elevation")
             or route.note.startswith("One-way")
             or re.search(r"elevation change|does not include|loss", text, re.I)):
@@ -349,7 +422,8 @@ def normalize(row, route):
         "duration_source": source,
         "duration_source_min": lo, "duration_source_max": hi,
         "elevation_gain_ft": elevation(row, route),
-        "trailhead": route.trailhead or evidence(row, "trailhead") or None,
+        "trailhead": route.trailhead or (evidence(row, "trailhead")
+                     if not row.get("national_source") or explicit(row, "trailhead") else None) or None,
         "access_status": status, "access_notes": notes,
         "description": evidence(row, "description") or None,
         "source_urls": [evidence(row, "source_url")],
@@ -416,6 +490,33 @@ def validate(trails, park_codes):
             raise ValueError(f"Missing name or provenance: {key}")
 
 
+
+def add_national_trail(by_id, trail):
+    """Merge matching named routes only; keep conflicting records as grouped alternatives."""
+    base = trail["trail_id"]
+    variants = [old for old in by_id.values() if old["trail_group_id"] == trail["trail_group_id"]]
+    matches = [old for old in variants
+               if old["name"].casefold() == trail["name"].casefold()
+               and old["distance_miles"] == trail["distance_miles"]
+               and (old["trail_type"] == trail["trail_type"]
+                    or "unknown" in (old["trail_type"], trail["trail_type"]))
+               and (not old["trailhead"] or not trail["trailhead"]
+                    or old["trailhead"].casefold() == trail["trailhead"].casefold())]
+    if len(matches) == 1:
+        old = matches[0]
+        if old["trail_type"] == "unknown":
+            old["trail_type"] = trail["trail_type"]
+        merge(old, trail)
+        return
+    if base in by_id:
+        n = 2
+        while f"{base}_variant_{n}" in by_id:
+            n += 1
+        trail["trail_id"] = f"{base}_variant_{n}"
+        trail["processing_notes"].append("Same-name or ID collision; retained as a separate grouped alternative.")
+    by_id[trail["trail_id"]] = trail
+
+
 def build(raw_dir, parks=None):
     """Build against the supplied catalog; the legacy fixture format is supported."""
     if parks is None:
@@ -459,7 +560,9 @@ def build(raw_dir, parks=None):
                 trail["source_records"].append({"file": path, "retrieved_at": meta.get("retrieved_at")})
                 trail["source_urls"].append(meta["source_url"])
             key = trail["trail_id"]
-            if key in by_id:
+            if row.get("national_source"):
+                add_national_trail(by_id, trail)
+            elif key in by_id:
                 merge(by_id[key], trail)
             else:
                 by_id[key] = trail
@@ -474,6 +577,12 @@ def build(raw_dir, parks=None):
                               "Source availability is not real-time; unknown does not mean open.",
                               "Only recognized complete activities and explicitly quantified variants are retained.",
                               "No geographic overlap detection, exertion model, or recommendation algorithm."]}
+    if codes - set(PILOT_CODES):
+        report["activities_by_park"] = {code: report["activities_by_park"].get(code, 0) for code in sorted(codes)}
+        report["trail_types"] = dict(Counter(t["trail_type"] for t in trails))
+        report["difficulty_counts"] = dict(Counter(t["difficulty"] for t in trails))
+        report["parks_without_activities"] = [code for code, count in report["activities_by_park"].items() if count == 0]
+        report["limitations"].append("New sources require explicit complete-distance evidence; same-name matching is heuristic, not geographic deduplication.")
     return parks, trails, report
 
 

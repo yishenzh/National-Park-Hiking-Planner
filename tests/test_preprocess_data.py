@@ -163,3 +163,68 @@ def test_build_excludes_unusable_distance_and_keeps_valid_activity(tmp_path, mon
     assert len(trails) == 1
     assert report["source_records"] == 2
     assert report["excluded_source_records"][0]["name"] == "Missing Trail"
+
+
+def national_row(name="Test Trail", **fields):
+    r = row("arch", name, **fields)
+    r["national_source"] = "place"
+    return r
+
+
+def test_national_roundtrip_shape_can_be_unknown():
+    r = national_row(distance="Roundtrip Distance: 0.6 mi (1 km)", duration="Time: 15-30 min")
+    trail = normalize(r, routes_for(r)[0])
+    assert trail["distance_miles"] == .6
+    assert trail["trail_type"] == "unknown"
+    assert trail["duration_average_min"] == 22.5
+    assert trail["duration_pessimistic_min"] == 30
+
+
+def test_national_loop_title_preserves_complete_distance():
+    r = national_row("Bald Peak Loop", distance="Distance: 2.7 miles round trip", duration="1-2 Hours")
+    trail = normalize(r, routes_for(r)[0])
+    assert (trail["trail_type"], trail["distance_miles"], trail["duration_average_min"]) == ("loop", 2.7, 90)
+
+
+def test_national_rejects_ambiguous_or_unscoped_distances():
+    for d in ("Distance: 2-3 miles round trip", "Distance: 2 miles or 3 miles round trip",
+              "Distance: 2 miles", "Distance: 2 miles one way", "Distance: 2 miles round trip | Distance: 3 miles round trip",
+              "Distance: 2 miles round trip partial segment"):
+        assert routes_for(national_row(distance=d)) == []
+    assert routes_for(national_row(candidates=("distance",), distance="2 miles round trip")) == []
+
+
+def test_national_one_way_requires_return_evidence_and_scoped_time():
+    r = national_row(distance="Distance: 2 miles one way", description="Return by the same trail.",
+                     duration="1 hour one way")
+    t = normalize(r, routes_for(r)[0])
+    assert (t["distance_miles"], t["trail_type"], t["duration_average_min"]) == (4, "out_and_back", 120)
+    r = national_row(distance="Distance: 2 miles one way", description="Return by the same trail.",
+                     duration="1 hour")
+    assert normalize(r, routes_for(r)[0])["duration_source"] == "estimated"
+
+
+def test_national_optional_fields_and_duration_remain_conservative():
+    r = national_row(distance="Distance: 3 miles round trip", elevation="Elevation Change: 30 ft",
+                     trailhead="A connector trail leads to another trailhead.", candidates=("trailhead",),
+                     duration="1 hour one way", description="The trail is closed for repairs.")
+    trail = normalize(r, routes_for(r)[0])
+    assert trail["elevation_gain_ft"] is None
+    assert trail["trailhead"] is None
+    assert trail["duration_source"] == "estimated"
+    assert trail["access_status"] == "closed"
+    r = national_row(distance="Distance: 3 miles loop", elevation="Elevation Gain: 100 ft")
+    assert normalize(r, routes_for(r)[0])["elevation_gain_ft"] == 100
+
+
+def test_national_matching_routes_merge_but_conflicts_remain_grouped():
+    from scripts.preprocess_data import add_national_trail
+    by_id = {}
+    for distance, url in [("2 miles round trip", "https://www.nps.gov/a"),
+                          ("2 miles round trip", "https://www.nps.gov/b"),
+                          ("3 miles round trip", "https://www.nps.gov/c")]:
+        r = national_row(distance=distance, source_url=url)
+        add_national_trail(by_id, normalize(r, routes_for(r)[0]))
+    assert len(by_id) == 2
+    assert len({t["trail_group_id"] for t in by_id.values()}) == 1
+    assert len(next(iter(by_id.values()))["source_urls"]) == 2
