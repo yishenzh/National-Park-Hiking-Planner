@@ -358,7 +358,7 @@ The report shows that Great Smoky Mountains lacks recognized duration informatio
 
 **Next stage:** Extend inspection and preprocessing to consume the national candidate snapshots and guide pages, conservatively extract complete hiking activities using the existing data contract, record exclusions and per-park coverage, and reproduce the frozen pilot before accepting `data/processed/trails.json`. Then prioritize the domain classes, optimization specification and algorithm comparison, discriminating tests, and user interaction modes required by SI 507. A clean checkout on a separate desktop machine is planned as the final end-to-end reproducibility check.
 
-### M5 — Nationwide source inspection (first pass)
+### Nationwide source inspection (first pass)
 
 **AI assistance:** ChatGPT examined committed Things To Do, Place, and regional guide HTML from Acadia, Arches, Big Bend, Olympic, and Bryce Canyon. It extended the offline inspector to recognize hiking activity metadata, Place content with directly labeled mileage, and heading-bounded guide sections containing explicit distance labels, including semicolon-separated difficulty/distance and the Roundtrip Distance label. Non-hiking activity metadata and unrelated navigation/footer content are not accepted as trail evidence. The existing pilot paths and rules remain separate. The national inspection report records recognized source pages and lists eligible pages with no extracted records. Five focused offline tests were added.
 
