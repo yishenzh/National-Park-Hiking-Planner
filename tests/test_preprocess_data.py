@@ -318,3 +318,73 @@ def test_national_reviewed_snapshot_regression(park, filename, expected):
     else:
         assert len(routes) == 1
         assert routes[0].miles == pytest.approx(expected)
+
+
+@pytest.mark.parametrize("distance, miles", [
+    ("Distance: 1-mile circuit hike", 1.0),
+    ("Distance: 6.5-mile circuit hike", 6.5),
+])
+def test_national_circuit_is_a_complete_loop(distance, miles):
+    r = national_row(distance=distance, duration="2 Hours")
+    t = normalize(r, routes_for(r)[0])
+    assert (t["distance_miles"], t["trail_type"]) == (miles, "loop")
+    assert t["duration_source"] == "official"
+
+
+def test_national_named_loop_corroboration_is_activity_specific():
+    r = national_row("Hike the Serviceberry Trail", distance="Distance: 3.2 miles",
+                     description="The 3.2 mile Serviceberry Loop is a wonderful loop trail.")
+    [route] = routes_for(r)
+    assert (route.miles, route.kind) == (3.2, "loop")
+    r = national_row("Hike the Serviceberry Trail", distance="Distance: 3.2 miles",
+                     description="The nearby 3.2 mile Other Loop is another option.")
+    assert routes_for(r)[0].miles == 6.4
+
+
+def test_national_generic_guide_heading_is_not_an_activity():
+    r = national_row("Description", distance="Distance: 17.4 miles to Glacier Meadows")
+    r["national_source"] = "guide_section"
+    assert routes_for(r) == []
+    r = national_row("Brooks Falls Trail", distance="Distance: 1.2 mi")
+    r["national_source"] = "guide_section"
+    assert routes_for(r)[0].miles == 2.4
+
+
+def test_national_minimum_overnight_duration_is_excluded():
+    r = national_row(distance="Distance: 18.8 miles",
+                     description="Duration: Minimum of one night, two days.")
+    assert routes_for(r) == []
+    r = national_row(distance="Distance: 2 miles round trip",
+                     description="Overnight stays require a permit.")
+    assert routes_for(r)[0].miles == 2
+
+
+@pytest.mark.parametrize("park, filename, expected", [
+    ("shen", "blackrock-summit.htm", 1.0),
+    ("grba", "hike-the-serviceberry-trail.htm", 3.2),
+    ("gumo", "gumo_pinesprings2mckittrickcyn.htm", None),
+])
+def test_national_second_reviewed_snapshot_regression(park, filename, expected):
+    from scripts.config import RAW_DIR
+    from scripts.inspect_data import parse, national_detail_records
+    path = f"hiking/{park}/candidate_details/{filename}"
+    root = parse((RAW_DIR / path).read_text(encoding="utf-8"))
+    [r] = national_detail_records(park, path, "https://www.nps.gov/test", root)
+    routes = routes_for(r)
+    if expected is None:
+        assert routes == []
+    else:
+        assert len(routes) == 1
+        assert routes[0].miles == pytest.approx(expected)
+        assert routes[0].kind == "loop"
+
+
+def test_national_hoh_guide_does_not_create_description_activity():
+    from scripts.config import RAW_DIR
+    from scripts.inspect_data import parse, national_guide_records
+    path = "hiking/olym/discovery/hoh-river-trail-e150b84d2c64.html"
+    root = parse((RAW_DIR / path).read_text(encoding="utf-8"))
+    rows = national_guide_records("olym", path, "https://www.nps.gov/test", root)
+    descriptions = [r for r in rows if r["fields"]["name"]["evidence"] == "Description"]
+    assert descriptions
+    assert all(not routes_for(r) for r in descriptions)

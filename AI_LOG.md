@@ -409,3 +409,13 @@ The report shows that Great Smoky Mountains lacks recognized duration informatio
 **What I kept, changed, and why:** I retained the one-way fallback for otherwise unspecified hike mileage, but approved correcting the missed complete-distance evidence and excluding network totals and explicitly multi-day routes. This preserves the scope of independently selectable day hikes without discarding the fallback. The source evidence checks remain heuristic; the revised implementation and output require another review.
 
 **Verification:** The 74 tests and 444-activity dataset were verified before this correction. The new tests and rebuilt database have not yet been executed by the student. No generated database is committed by this change.
+
+### Follow-up discussion: circuit routes and guide heading correction (2026-12-03)
+
+**Request:** After rebuilding the dataset, I supplied the complete list of 27 activities still marked as assumed one-way. I agreed to correct the remaining obvious scope errors before final data acceptance, without abandoning the default one-way rule.
+
+**AI assistance:** ChatGPT identified twelve Shenandoah records explicitly labeled as circuit hikes that had been doubled. It reviewed committed snapshots showing the 3.2-mile Serviceberry Loop, the Hoh River guide's generic Description heading, the Pine Springs to McKittrick Canyon minimum overnight duration, and Katmai's guide-wide one-way distance convention. The national normalizer now treats circuit as loop, recognizes matching mileage followed by the activity's own name and a loop/circuit qualifier, excludes generic guide headings, and recognizes a labeled minimum overnight duration. The established pilot rules remain unchanged. SPEC.md was updated and nine test cases were added, including four real-snapshot cases.
+
+**What I kept, changed, and why:** I approved these corrections to avoid doubling explicitly complete circuits and to keep non-activity headings and explicitly multi-day activities out of the database. I retained the fallback for direction-unspecified mileage and agreed not to exclude other long activities solely because of their distance; the planner's time budget can reject them. The specific bounded text-matching rules are AI implementation choices subject to verification.
+
+**Verification:** The second sample showed 27 assumed one-way activities, but the exact previous test count and full rebuilt database totals were not supplied. The new regression tests and final database have not yet been verified. The matching rules are limited heuristics rather than a complete review of all hikes.

@@ -248,17 +248,34 @@ def duration_values(route, row, level):
 
 # Match a stated mileage with an attached complete-route qualifier, not
 # an arbitrary "loop" or "round trip" elsewhere in a page.
+NATIONAL_LOOP = re.compile(r"\b(?:loop|circuit)\b", re.I)
 SCOPED_MILEAGE = re.compile(
     r"(?<![\d./])" + NUMBER +
     r"\s*[- ]?\s*(?:mi(?:les?)?|km|kilomet(?:er|re)s?|yards?|yds?)\b"
-    r"(?:\s*\([^)]*\))?\s*[- ]?\s*(?:round[\s-]*trip|out[\s-]+and[\s-]+back|there[\s-]+and[\s-]+back|loop)\b",
+    r"(?:\s*\([^)]*\))?\s*[- ]?\s*(?:round[\s-]*trip|out[\s-]+and[\s-]+back|there[\s-]+and[\s-]+back|loop|circuit)\b",
     re.I)
 
 
 def supplementary_complete_scope(row, miles):
     """Find matching complete-distance evidence in the same source record."""
     candidates = list(row.get("supplementary_route_evidence", []))
-    candidates += [m.group(0) for m in SCOPED_MILEAGE.finditer(evidence(row, "description"))]
+    desc = evidence(row, "description")
+    candidates += [m.group(0) for m in SCOPED_MILEAGE.finditer(desc)]
+    # A name can intervene between the mileage and the route shape, e.g.
+    # "3.2 mile Serviceberry Loop" on the Serviceberry Trail detail page.
+    # Require the activity's own name stem rather than an arbitrary loop.
+    stem = re.sub(r"^hike\s+(?:(?:to|the)\s+)*", "", evidence(row, "name"), flags=re.I)
+    stem = re.sub(r"\s+(?:trail|loop|circuit)$", "", stem, flags=re.I).strip()
+    if stem and stem.casefold() not in {"trail", "loop", "circuit", "hike", "route", "test"}:
+        named_loop = re.compile(
+            r"(?<![\d./])" + NUMBER +
+            r"\s*[- ]?\s*(?:mi(?:les?)?|km|kilomet(?:er|re)s?|yards?|yds?)\b"
+            r"(?:\s*\([^)]*\))?\s+" + re.escape(stem) +
+            r"\s+(?:loop|circuit)\b", re.I)
+        for match in named_loop.finditer(desc):
+            value = parse_distance(match.group(0))
+            if value is not None and math.isclose(value, miles, rel_tol=1e-6):
+                return match.group(0)
     for candidate in candidates:
         for match in SCOPED_MILEAGE.finditer(candidate):
             value = parse_distance(match.group(0))
@@ -274,6 +291,12 @@ def national_routes(row):
     desc = evidence(row, "description")
     if not text or not name:
         return []
+    # A generic guide section heading is not an activity identity.
+    if row.get("national_source") == "guide_section" and name.strip().rstrip(":").casefold() in {
+            "description", "overview", "trail description", "trail overview",
+            "general information", "general location", "notices", "safety",
+            "camping", "trail conditions", "accessibility information"}:
+        return []
     # A total network length is not an independently selectable hike.
     if re.search(r"\b(?:whole|entire|total)\s+(?:trail\s+)?network\b|\bnetwork\s+(?:total|length)\b", text, re.I):
         return []
@@ -282,15 +305,16 @@ def national_routes(row):
     raw_duration = row.get("source_duration_label", "") + " " + evidence(row, "duration")
     multi_day = r"\b(?:\d+(?:\s*[-–—]\s*\d+)?\s*days?|multi[- ]day)\b"
     if re.search(multi_day, raw_duration, re.I) or re.search(
-            r"\b(?:approximate time|estimated hiking time|duration|time)\s*:\s*" + multi_day, desc, re.I):
+            r"\b(?:approximate time|estimated hiking time|duration|time)\s*:\s*" + multi_day, desc, re.I) or re.search(
+            r"\b(?:duration|approximate time|estimated hiking time|time estimate)\s*:\s*(?:a\s+)?minimum of\s+(?:one|two|three|\d+)\s+nights?\b", desc, re.I):
         return []
     if not explicit(row, "distance"):
         # A candidate may identify mileage of the hike itself. Do not
         # promote arbitrary directions or distances to other landmarks.
         if not (re.match(r"^\s*(?:distance|length|round[ -]*trip distance|one[ -]*way distance)\s*:", text, re.I)
-                or re.match(r"^\s*" + NUMBER + r"\s*[- ]?\s*(?:mi(?:les?)?|km|yards?|yds?)\s*(?:round[ -]*trip|one[ -]*way|loop|out[ -]+and[ -]+back|there[ -]+and[ -]+back)?\s*[.]?\s*$", text, re.I)
+                or re.match(r"^\s*" + NUMBER + r"\s*[- ]?\s*(?:mi(?:les?)?|km|yards?|yds?)\s*(?:round[ -]*trip|one[ -]*way|loop|circuit|out[ -]+and[ -]+back|there[ -]+and[ -]+back)?\s*[.]?\s*$", text, re.I)
                 or re.search(r"\b(?:this|the)\s+(?:hike|trail|loop|route)\s+(?:is|measures|extends for)\s+" + NUMBER + r"\s*[- ]?\s*(?:mi(?:les?)?|km|yards?|yds?)\b", text, re.I)
-                or re.search(r"^\s*This is an?\s+" + NUMBER + r"\s*[- ]?\s*(?:mi(?:les?)?|km|yards?|yds?)\s*[- ]?\s*(?:(?:round[ -]*trip|one[ -]*way|loop|out[ -]+and[ -]+back)\s+)?(?:hike|trail|loop|route)\b", text, re.I)):
+                or re.search(r"^\s*This is an?\s+" + NUMBER + r"\s*[- ]?\s*(?:mi(?:les?)?|km|yards?|yds?)\s*[- ]?\s*(?:(?:round[ -]*trip|one[ -]*way|loop|circuit|out[ -]+and[ -]+back)\s+)?(?:hike|trail|loop|route)\b", text, re.I)):
             return []
     # Do not interpret a range as its upper endpoint, a distance from a
     # parking lot as a route length, or a multi-option label as one route.
@@ -309,7 +333,7 @@ def national_routes(row):
         return []
     route_evidence = evidence(row, "trail_type") if explicit(row, "trail_type") else ""
     scope = text + " " + route_evidence
-    loop = bool(LOOP.search(scope))
+    loop = bool(NATIONAL_LOOP.search(scope))
     out_back = bool(re.search(r"\b(?:out[ -]+and[ -]+back|there[ -]+and[ -]+back)\b", scope, re.I))
     one_way = bool(ONEWAY.search(scope) or re.search(r"point[ -]+to[ -]+point", scope, re.I))
     round_trip = bool(ROUND.search(scope))
@@ -319,12 +343,12 @@ def national_routes(row):
         # or accessibility block. Only use evidence with matching mileage.
         supporting_scope = supplementary_complete_scope(row, miles)
         round_trip = bool(ROUND.search(supporting_scope))
-        loop = bool(LOOP.search(supporting_scope))
+        loop = bool(NATIONAL_LOOP.search(supporting_scope))
         out_back = bool(re.search(r"\b(?:out[ -]+and[ -]+back|there[ -]+and[ -]+back)\b", supporting_scope, re.I))
     if not (one_way or round_trip or loop or out_back):
         # A named loop describes a circuit even if the distance label
         # does not repeat the route type.
-        loop = bool(LOOP.search(name))
+        loop = bool(NATIONAL_LOOP.search(name))
         out_back = bool(re.search(r"\b(?:out[ -]+and[ -]+back|there[ -]+and[ -]+back)\b", name, re.I))
     duration = evidence(row, "duration")
     # Only accept a single explicit, applicable time or range. Narrative
@@ -355,7 +379,7 @@ def national_routes(row):
                 if one_way else
                 "One-way distance assumed from unspecified source mileage; doubled for assumed return by same route.")
         return [R("", miles * 2, "out_and_back", time, note=note)]
-    if loop or (round_trip and not out_back and LOOP.search(name)):
+    if loop or (round_trip and not out_back and NATIONAL_LOOP.search(name)):
         kind = "loop"
     elif out_back or re.search(r"\b(?:out[ -]+and[ -]+back|there[ -]+and[ -]+back)\b", name, re.I):
         kind = "out_and_back"
