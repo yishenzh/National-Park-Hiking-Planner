@@ -216,3 +216,9 @@ def test_listing_limit_reports_incomplete(tmp_path, monkeypatch):
     assert result["status"] == "partial"
     assert result["limits"]["listings_skipped"] == 1
     assert not result["listings"][0]["complete"]
+
+def test_acadia_encoded_things2do_gateway():
+    # Actual filename and HTML-encoded href from Acadia's Plan Your Visit page.
+    html = '<a href="&#x2f;acad&#x2f;planyourvisit&#x2f;things2do.htm">Things To Do</a>'
+    assert hd.discover_links(html, "https://www.nps.gov/acad/planyourvisit/index.htm", "acad") == [
+        ("https://www.nps.gov/acad/planyourvisit/things2do.htm", "gateway")]

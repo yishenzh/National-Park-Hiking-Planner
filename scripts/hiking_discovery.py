@@ -21,7 +21,7 @@ HOSTS = {"www.nps.gov", "home.nps.gov", "nps.gov"}
 BASE = "https://www.nps.gov"
 HIKING = re.compile(r"\b(?:hik(?:e|es|ing)|trail(?:s|head|heads)?|walk(?:s|ing)?|boardwalks?)\b", re.I)
 EXCLUDE = re.compile(r"\b(?:trail conditions?|trail closures?|trail safety|hiking safety|hike safely|winter safety|backcountry permits?|trail etiquette|trail maintenance|volunteer|bik(?:e|ing)|horseback|equestrian|snowmobil(?:e|ing))\b", re.I)
-GATEWAYS = {"index.htm", "planyourvisit.htm", "thingstodo.htm", "things-to-do.htm",
+GATEWAYS = {"index.htm", "planyourvisit.htm", "thingstodo.htm", "things-to-do.htm", "things2do.htm",
             "placestogo.htm", "places-to-go.htm", "outdooractivities.htm", "outdoor-activities.htm",
             "activities.htm"}
 MAX_DEPTH = 4
