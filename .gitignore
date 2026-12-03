@@ -3,6 +3,7 @@
 __pycache__/
 .pytest_cache/
 data/inspection/
-data/reports/
+# Generated national reports (all files)
+/data/reports/
 data/pilot/reports/
 data/pilot/verification/
