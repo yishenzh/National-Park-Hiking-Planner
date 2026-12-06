@@ -101,8 +101,23 @@ trail = park.get_eligible_trails()[0]
 print(trail.name, trail.get_time_slots("average"))
 ```
 
-Run `python3 -m pytest -q` from the repository root. The domain layer has been implemented and student-verified on December 6 (131 passing tests; manual loading returned 63 parks, 439 activities, 430 eligible activities, and 56 Yellowstone activities). Relative exertion scoring is implemented and student-verified on December 6 (145 passing tests and ten Acadia activities checked manually). Optimization and user interface are not yet implemented.
+Run `python3 -m pytest -q` from the repository root. The domain layer has been implemented and student-verified on December 6 (131 passing tests; manual loading returned 63 parks, 439 activities, 430 eligible activities, and 56 Yellowstone activities). Relative exertion scoring is implemented and student-verified on December 6 (145 passing tests and ten Acadia activities checked manually). The three optimization algorithms are implemented; student verification and user interface are pending.
 
 ### Relative exertion cost
 
 Use `trail.get_exertion_points()` for the raw weighted mileage and `trail.get_exertion_units()` for integer optimization costs. Each unit is 0.5 points; activity costs are rounded upward individually. Difficulty weights are Easy 1.0, Normal 1.5, Hard 2.0 and Unknown 1.5. This is a relative planning model, not a physiological measurement. See SPEC.md for the contract.
+
+## Recommendation API
+
+```python
+from planner import ParkDatabase, HikingPlanner
+
+park = ParkDatabase.load().get_park("yell")
+planner = HikingPlanner(park)
+for objective in ("count", "distance"):
+    plan = planner.recommend(360, 10, objective=objective)
+    print(objective, plan.trail_ids, plan.total_distance_miles,
+          plan.total_time_min, plan.total_exertion_points)
+```
+
+Time is in minutes (0–1440) and exertion in points (nonnegative). The default exact grouped DP supports count and distance, with deterministic five-level ties. Use `algorithm="greedy"` for the heuristic baseline or `algorithm="brute_force"` for small exact reference cases. The exhaustive solver has a cooperative five-second watchdog, adjustable with `timeout_seconds`; catch TimeoutError for unfinished searches. Unknown access is not confirmed open. Results are independent activities, not an ordered itinerary; inter-trailhead travel is not included. Run `python3 -m pytest tests/test_optimizer.py -v` and the full suite to verify.

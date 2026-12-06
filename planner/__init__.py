@@ -2,4 +2,6 @@
 from .models import Trail, NationalPark
 from .database import ParkDatabase
 
-__all__ = ["Trail", "NationalPark", "ParkDatabase"]
+from .optimizer import HikingPlanner, HikingPlan
+
+__all__ = ["Trail", "NationalPark", "ParkDatabase", "HikingPlanner", "HikingPlan"]

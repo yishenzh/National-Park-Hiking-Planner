@@ -479,3 +479,13 @@ The database counts above were directly checked against committed JSON. The impl
 **What I kept, changed, and why:** The approved relative exertion model is retained without further implementation changes. Budget input and capacity conversion, optimization objective, and algorithm selection remain to be discussed separately.
 
 **Verification:** I reported 145 passing tests in the full suite, including the 14 new exertion cases. The ten manually inspected activities also matched the expected results. These are student-reported local verification results, not tests independently executed by ChatGPT.
+
+### Follow-up discussion: optimization contract and algorithms
+
+**Request:** I accepted Count and Distance objectives, budget flooring, the strict five-level tie ordering, and the use of grouped DP, greedy and exhaustive search. I emphasized that tie ordering is important and requested a watchdog for slow exhaustive search.
+
+**AI assistance:** ChatGPT implemented HikingPlanner and HikingPlan in planner/optimizer.py. The solver uses discrete time and exertion costs, filters closed activities, and permits at most one variant per group. Both exact solvers rank by primary objective, secondary objective, minimum rounded time, minimum rounded exertion and sorted IDs. Distance uses integer millionths of a mile. Sparse rolling dictionaries store exact used-cost states and reconstruct the selected IDs. Greedy sorts by primary value per normalized combined resource cost. Exhaustive search uses iterative DFS with a cooperative configurable five-second watchdog that raises TimeoutError when unfinished. Tests cover constraints, objectives, ties, input-order independence, deterministic watchdog behavior, a greedy counterexample, independent binary-subset enumeration and the actual Yellowstone dataset. SPEC and README were updated.
+
+**What I kept, changed, and why:** I approved the two objectives, the budget rules, deterministic tie ordering and the three algorithms; I specifically requested the watchdog to avoid an unbounded exhaustive run. The exact API names, sparse DP representation, integer distance conversion, greedy density formula, default watchdog duration and TimeoutError policy are AI implementation choices to review. The first implementation excludes transfer time and returns a selection rather than an ordered itinerary. The frozen data and accepted domain/exertion models are unchanged. Performance measurements and interface design remain pending.
+
+**Verification:** The previous suite had 145 passing tests. The new optimizer tests and full regression have not yet been executed in my environment. No optimizer acceptance or benchmark result is claimed until I run them.

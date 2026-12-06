@@ -218,7 +218,7 @@ The exact user time-window representation, conversion of arbitrary user-supplied
 
 ## 4. Object-oriented design
 
-The accepted application package is `planner/`, separate from acquisition and preprocessing scripts. It defines three foundational classes; planner and plan-result classes will follow the optimization contract.
+The accepted application package is `planner/`, separate from acquisition and preprocessing scripts. It defines the three foundational classes plus HikingPlanner and HikingPlan for optimization.
 
 | Class | Responsibility and invariants |
 |---|---|
@@ -228,7 +228,7 @@ The accepted application package is `planner/`, separate from acquisition and pr
 
 The database retains empty parks, shared administrative codes, and closed records. Closed activities are ineligible; unknown access is eligible but must be flagged in the eventual interface. Invalid input is rejected; unknown IDs raise KeyError. Search is case-insensitive substring matching on the official name. Duration modes are average and pessimistic; time slots are ceil(minutes / 30). The loaded database is a read-only snapshot: park membership is sealed after construction to keep the local and global indexes consistent, and provenance records are immutable views of copied data.
 
-With P parks, N activities and B total input/provenance size, loading takes O(P + N + B) expected time and storage, including parsing. Dictionary ID lookup is expected O(1). Listing/searching parks is O(P), excluding string comparison cost; listing, filtering and grouping a park's n activities is O(n). The activity exertion model is implemented as described in Section 5; the optimizer remains TBD. The student verified this implementation on December 6: 131 passing tests, including 38 new domain/database cases, and a manual database-loading check matching all four expected counts.
+With P parks, N activities and B total input/provenance size, loading takes O(P + N + B) expected time and storage, including parsing. Dictionary ID lookup is expected O(1). Listing/searching parks is O(P), excluding string comparison cost; listing, filtering and grouping a park's n activities is O(n). The activity exertion model is implemented as described in Section 5; the optimizer is described in Sections 6–7. The student verified this implementation on December 6: 131 passing tests, including 38 new domain/database cases, and a manual database-loading check matching all four expected counts.
 
 ## 5. Physical exertion model
 
@@ -242,29 +242,39 @@ The student approved the following relative cost model on December 6, 2026:
 
 For example, a 2.5-mile Normal activity costs 3.75 raw points or 8 units (4.0 budgeted points). The model is a transparent relative planning cost, not a physiological energy, safety, or fitness prediction. No additional fields are written to the frozen JSON database.
 
-User-facing budget input, validation and conversion of arbitrary budgets to integer capacity are to be defined with the optimization contract. The student verified the model on December 6: 145 passing tests in the full suite, including 14 new exertion cases, and ten manually checked Acadia activities with correct raw points and discrete units.
+Budget validation and integer capacity conversion are specified in Section 6; the user interface remains pending. The student verified the model on December 6: 145 passing tests in the full suite, including 14 new exertion cases, and ten manually checked Acadia activities with correct raw points and discrete units.
 
-## 6. Optimization contract — TBD
+## 6. Optimization contract
 
-The planned recommendation selects a subset of independent activities in the user's chosen park, respecting its time and exertion budgets. Each activity can be selected at most once, and at most one activity from each recognized trail group may be selected. These are requirements, not implemented functionality.
+Accepted December 6, 2026. Select a subset of activities from a single park. Exclude closed activities; unknown access remains eligible and must be identified in the output. Select at most one activity per trail group. Time budget input is minutes in [0, 1440], and exertion budget input is nonnegative points; nonfinite values and invalid modes are rejected. Floor user capacities to T = floor(minutes / 30) and E = floor(points / 0.5). Round each activity cost upward as defined in Sections 3 and 5. An empty feasible result is valid, including zero budgets or an empty park.
 
-The exact scoring function, objective, handling of ties, empty solutions, required filters, access eligibility rules, and transfer-time treatment are TBD. No optimality claim is made until an objective and algorithm have been defined and tested.
+The user chooses Count (maximize activity count) or Distance (maximize total complete mileage) and Average or Pessimistic duration. Compare feasible selections lexicographically: maximize primary objective, maximize the other objective, minimize rounded time cost, minimize rounded exertion cost, then minimize the lexicographically sorted tuple of trail IDs. No weighted sum of these priorities is used. Mileage uses integer millionths of a mile under the existing six-decimal source contract; the solver rejects finer precision rather than silently rounding it. The result is a set of activities displayed in ID order, not an itinerary. Inter-trailhead travel and other transfer time are not modeled in this initial solver; users must allow for them separately.
 
-## 7. Data structures and algorithms decision — TBD
+`HikingPlanner(park).recommend(time_budget_min, exertion_budget_points, duration_mode="average", objective="count", algorithm="dp", timeout_seconds=5.0)` returns an immutable `HikingPlan` with selected activities, costs, distance, count, budgets and unknown-access records. Estimated raw costs and rounded budget costs are exposed separately. The default algorithm is DP. The alternative algorithms are named greedy and brute_force. Exhaustive search exceeding the configured time limit raises TimeoutError; no unfinished result is represented as optimal.
 
-Earlier discussions considered exhaustive subset search, greedy selection, ordinary 0-1 knapsack, and grouped knapsack. A grouped dynamic-programming approach with time and exertion constraints is a candidate, because ordinary independent item selection does not by itself enforce mutual exclusion between route variants. No final algorithm or comparison baseline has been selected.
+## 7. Data structures and algorithms decision
 
-The completed section must specify:
+The student approved grouped DP, greedy and exhaustive search on December 6. All algorithms share the same eligibility, capacity and ranking contract. DP is the formal recommendation algorithm; greedy provides a fast approximate baseline; exhaustive search is the small-instance exact reference.
 
-| Required decision | Status |
-|---|---|
-| Chosen in-memory data structures and their operations | TBD |
-| Chosen recommendation algorithm and why | TBD |
-| Straightforward alternative with a comparable contract | TBD |
-| Correctness or performance failure mode of the alternative | TBD |
-| Expected time and space complexity, with defined input parameters | TBD |
-| Complexity budget and experimental scaling evidence | TBD |
-| Reproducible comparison and counterexample inputs | TBD |
+### 7.1 Grouped dynamic programming
+
+Use dictionaries keyed by exact used time and exertion (t,e), holding an immutable state with integer distance, costs and sorted IDs. Initially only (0,0) is reachable. For each group copy the previous layer (skip); for each previous state and each fitting activity in the current group, create a candidate at its new used costs and retain the best rank at that key. All transitions read the previous layer only, enforcing mutual exclusion. Finally choose the best state over all reachable costs. At fixed costs, both value objectives are additive, and a tied count implies equal ID tuple length; adding the same distinct future IDs preserves lexicographic order. Thus keeping the best prefix for a cost pair preserves an optimal full solution.
+
+Let N be the number of eligible input activities, G the number of retained groups, T and E the integer capacities, R = (T+1)(E+1), and K = min(G,T), since every selected activity uses at least one slot. Each layer has at most R reachable states. Excluding preprocessing and assuming bounded-size integer/string operations, the transition count is O(NR). Storing sorted ID tuples and comparing/copying them costs up to O(K+1) per transition, so the implemented solver takes O(NR(K+1)) expected time and O(R(K+1)+N) auxiliary space. Group and item sorting adds O(N log(N+1)); actual sparse layers can be much smaller than R. The two rolling dictionary layers retain full selected-ID tuples for reconstruction, rather than storing a full 3D table.
+
+### 7.2 Greedy baseline
+
+Rank individual activities by primary value divided by normalized combined resource cost (time/T + exertion/E), using exact rational densities and the same single-item tie priorities. Scan once, taking a fitting item only if its group is unused. Empty or zero-capacity cases return an empty result before density division. Sorting is O(N log(N+1)), scanning and selected-ID tuple insertion add O(N+K²); auxiliary space is O(N+K). Greedy satisfies feasibility but cannot guarantee global lexicographic optimality.
+
+Counterexample for Distance: with 60 minutes and 4 points, all Easy activities have 30-minute time costs; A is 3 miles and B and C are 2 miles each. Greedy selects A, leaving insufficient exertion budget for B or C, while DP selects B+C (4 miles).
+
+### 7.3 Exhaustive reference and watchdog
+
+Enumerate all group choices (skip or one activity) using iterative depth-first search, pruning only infeasible partial selections. The unpruned leaf count is L = product over groups of (1 + group size), exponential for singleton groups. A loose worst-case bound is O((G+1)L(K+1)) time, with O((N+G)(K+1)) stack storage, excluding shared input preprocessing. A configurable cooperative monotonic-clock watchdog defaults to five seconds and is checked during traversal and before returning. It raises TimeoutError rather than returning a false exact result. Timeout is not a correctness failure or a completed runtime; record it explicitly in experiments. The watchdog is not a hard process kill and does not include database loading or candidate preparation.
+
+### 7.4 Evaluation plan
+
+Validate DP against exhaustive search and an independently coded binary-subset oracle for fixed-seed small cases. Include discriminating tests for greedy suboptimality, strict tie ordering, input-order independence, group exclusion, separate resource bounds and watchdog timeout. Evaluate runtime with reproducible sizes and budgets, recording watchdog timeouts separately. Actual benchmark results and complexity-budget evidence remain pending.
 
 ## 8. User interaction modes — TBD
 
@@ -280,13 +290,13 @@ The December 6 full suite passed all 131 tests in the student's environment. The
 
 The exertion model was verified on December 6 with 145 passing tests in the full suite and ten manually checked Acadia activities.
 
-**Planner evaluation — TBD:** Define tests for input boundaries, infeasible instances, group mutual exclusion, exertion constraints, and optimization correctness. Specify a straightforward baseline, discriminating cases that would fail under a plausible incorrect algorithm, and performance measurements as a function of input size and resource budgets. Actual planner test results and timing evidence are TBD.
+Planner tests now exercise input boundaries, infeasible instances, mutual exclusion, both budgets, objectives and all tie priorities, greedy counterexample, watchdog, real data and independent small-instance oracle comparisons. Student verification and performance measurements remain pending.
 
 ## 10. Falsification line
 
 If the standardized database contains a duplicate trail ID, a trail referencing an unsupported park, or an activity with nonpositive or nonfinite complete distance or planning duration, the implemented data contract is broken.
 
-**Optimization falsification — TBD:** Add a concrete check against the finalized optimization objective and comparison baseline, in addition to feasibility and mutual-exclusion checks, once the planner contract is finalized.
+**Optimization falsification:** Any selected closed activity, repeated group, exceeded discrete budget, or difference between DP and a completed exhaustive/subset oracle result under the same full ranking contract falsifies the exact optimizer. Greedy need not agree with DP; the documented counterexample must demonstrate its limitation.
 
 ## 11. Guarantees and limitations
 
@@ -294,7 +304,7 @@ The current implementation produces and validates a reproducible standardized da
 
 Access status is historical snapshot evidence, not real-time clearance to hike. Unknown does not mean open. A Pessimistic time is a model or source-bound estimate, not a guarantee of completion within that time. Users must independently verify current conditions, permits, closures, transportation arrangements, and their own abilities.
 
-The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented and student-verified. Activity exertion scoring is implemented and student-verified. User-facing recommendations, optimization, evaluation, and interaction modes remain to be completed.
+The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented and student-verified. Activity exertion scoring is implemented and student-verified. Core optimization is implemented; student verification, performance evaluation and interaction modes remain to be completed.
 
 ## 12. Outstanding decisions
 
@@ -303,11 +313,11 @@ The repository uses a unified raw/processed/reports layout and one set of proces
 - TBD: resolve shared administrative code handling for the user-facing catalog; the accepted data coverage is limited and no further routine acquisition is planned.
 
 - Domain classes, invariants, relationships, and indexing implemented and verified.
-- Activity exertion cost and unit rounding implemented and student-verified. User budget input and capacity conversion remain TBD.
-- TBD: precise optimization objective and eligibility, time-window handling, transfer treatment, and tie-breaking.
-- TBD: data structure and algorithm selection, baseline, complexity analysis, and comparative evidence.
+- Activity exertion cost and unit rounding implemented and student-verified. Budget capacity conversion implemented; user interface pending.
+- Optimization objectives, eligibility, budgets and tie-breaking implemented. Transfer time is outside the initial additive model; user verification pending.
+- Grouped DP, greedy and exhaustive comparison implemented; performance evidence pending.
 - TBD: three interaction modes and interface implementation.
-- TBD: final algorithm-specific falsification condition, discriminating tests, performance results, and complete test-suite verification.
+- Algorithm falsification and discriminating tests defined; performance results and full-suite verification pending.
 
 See `AI_LOG.md` for the chronology of design decisions and model assistance; this specification defines the system contract rather than duplicating that chronology.
 
