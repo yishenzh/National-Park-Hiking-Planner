@@ -84,3 +84,21 @@ python3 -m pytest -q
 ```
 
 Do not use `--refresh` for reproducibility checks. The saved roster and API pages are reused without an API key; the park coverage report is regenerated locally. The national trail database belongs in `data/processed/trails.json`. Keep generated reports local. The student accepted the final normalization review on December 3, 2026, including the remaining twelve direction-unspecified activities under the documented one-way fallback. The final rebuilt dataset totals should be taken from the actual generated output, not from earlier intermediate runs. Unknown access is not confirmed open; check current conditions independently before hiking.
+
+
+## Application domain layer
+
+The accepted snapshot contains 63 park codes and 439 hiking activities. Use the application package to load it without network access:
+
+```python
+from planner import ParkDatabase
+
+db = ParkDatabase.load()
+park = db.get_park("yell")
+print(park.name, len(park.get_trails()))
+print(len(park.get_eligible_trails()))
+trail = park.get_eligible_trails()[0]
+print(trail.name, trail.get_time_slots("average"))
+```
+
+Run `python3 -m pytest -q` from the repository root. The domain layer has been implemented; student verification is pending. Exertion scoring, optimization, and user interface are not yet implemented.

@@ -1,8 +1,8 @@
 # National Park Hiking Trail Planner — System Specification
 
 **Course:** SI 507, Fall 2026  
-**Last updated:** 2026-12-03  
-**Status:** Living specification; five-park pilot validated, nationwide acquisition frozen and inspection accepted; nationwide normalization and sample review accepted on 2026-12-03. Planner implementation pending.
+**Last updated:** 2026-12-06  
+**Status:** Living specification; five-park pilot validated, nationwide acquisition frozen and inspection accepted; nationwide normalization and sample review accepted on 2026-12-03. Core domain models and database loader implemented; student verification pending. Optimization implementation pending.
 
 This document distinguishes accepted system requirements from implemented behavior and unresolved decisions. Sections marked **TBD** will be completed before the corresponding implementation is finalized.
 
@@ -77,7 +77,7 @@ The NPS API key is needed only for requests to the parks API. It is supplied loc
 | Supplementary acquisition | `scripts/fetch_hiking.py` | Raw listing and activity detail snapshots |
 | Inspection | `scripts/inspect_data.py` | Source-record evidence and field coverage |
 | Preprocessing | `scripts/preprocess_data.py` | Standardized JSON and exclusion report |
-| Domain objects and planner | TBD | TBD |
+| Domain objects and planner | `planner/models.py`, `planner/database.py` | Validated domain objects and indexed loader; optimizer TBD |
 | User interface | TBD | TBD |
 
 Inspection distinguishes explicit, candidate, and missing field evidence. Explicit means directly labeled or structured evidence; candidate means potentially relevant narrative evidence; neither alone guarantees a correct normalized value. The preprocessor invokes the inspector directly, so separately generated inspection reports are optional.
@@ -143,7 +143,7 @@ The formal `data/processed/trails.json` and archived pilot `data/pilot/trails.js
 
 An activity-detail or regional source record contains `file`, `name`, `distance_evidence`, `duration_evidence`, `difficulty_evidence`, `elevation_evidence`, and `retrieved_at`. Listing-source records may contain only `file` and `retrieved_at`. Evidence strings may be empty. Time bounds are expressed for the complete activity, including conversion of explicitly scoped one-way time when applicable. Numeric distance and planning duration outputs are rounded to six decimal places by the preprocessor, not to half-hour slots.
 
-The preprocessor validates park identity, unique activity identity, nonempty group IDs, enum membership, positive finite distance and planning durations, ordering of durations, and nonempty names and source URLs. Additional domain-object validation and loader error handling are TBD.
+The preprocessor validates park identity, unique activity identity, nonempty group IDs, enum membership, positive finite distance and planning durations, ordering of durations, and nonempty names and source URLs. Domain-object validation and loader error handling are implemented in the planner package; see Section 4.
 
 ### 2.6 Frozen pilot dataset and reproduction
 
@@ -172,7 +172,7 @@ python3 -m pytest -q
 
 The first command is optional. Pilot replay writes the three files under `data/pilot/verification/`; formal preprocessing writes `parks.json` and `trails.json` under `data/processed/` and the report under `data/reports/`. The report records counts, excluded source records, reasons, distance evidence, and limitations. See README.md for setup and acquisition instructions. The raw snapshots are the reproducible data basis for the frozen pilot; changing them may invalidate reviewed exceptions and counts.
 
-For the nationwide metadata catalog, run `python3 -m scripts.fetch_parks` from the repository root with a local API key for initial acquisition. Subsequent runs reuse the saved raw batch offline; `--refresh` requests a new roster and API batch. The nationwide coverage report can be regenerated offline from committed snapshots. The reported national catalog has 63 administrative codes representing 64 official named parks. The national dataset has been accepted and frozen after the final correction. The exact final rebuilt activity count and per-park statistics were not supplied in the acceptance message; regenerate them from the saved snapshots rather than reusing intermediate totals. The final sample contained twelve activities using the direction-unspecified one-way fallback. All files in `data/reports/` are local generated artifacts and are excluded from Git; the formal processed database and archived pilot reference files are not ignored.
+For the nationwide metadata catalog, run `python3 -m scripts.fetch_parks` from the repository root with a local API key for initial acquisition. Subsequent runs reuse the saved raw batch offline; `--refresh` requests a new roster and API batch. The nationwide coverage report can be regenerated offline from committed snapshots. The reported national catalog has 63 administrative codes representing 64 official named parks. The national dataset has been accepted and frozen after the final correction. On December 6, the committed formal database was inspected: 63 administrative codes, 23 with activities, 439 activities, 242 official durations, 197 estimated durations, 430 unknown access and 9 closed. These are snapshot counts, not a claim of exhaustive coverage. The final sample contained twelve activities using the direction-unspecified one-way fallback. All files in `data/reports/` are local generated artifacts and are excluded from Git; the formal processed database and archived pilot reference files are not ignored.
 
 ## 3. Time model and time budget
 
@@ -216,11 +216,19 @@ Round each activity upward individually, not the sum of all selected durations. 
 
 The exact user time-window representation, conversion of arbitrary user-supplied budgets, input validation, and treatment of transfers or non-hiking time are TBD.
 
-## 4. Object-oriented design — TBD
+## 4. Object-oriented design
 
-The domain is naturally composed of parks, independent hiking activities, and a database/catalog of activities. Previously discussed candidate class names are `Trail`, `NationalPark`, and `ParkDatabase`; their final responsibilities, relationships, attributes, methods, and in-memory indexing are TBD.
+The accepted application package is `planner/`, separate from acquisition and preprocessing scripts. It defines three foundational classes; planner and plan-result classes will follow the optimization contract.
 
-The final design will document class invariants in docstrings, enforce the data contract where appropriate, and separate data loading, domain representation, optimization, and user interaction.
+| Class | Responsibility and invariants |
+|---|---|
+| `Trail` | Immutable complete activity with all standardized fields, positive finite distance and durations, ordered duration bounds, valid enums and provenance. `from_dict`, `get_duration`, `get_time_slots`, `is_eligible` expose domain behavior. |
+| `NationalPark` | Park metadata and a dictionary keyed by trail ID. `add_trail` enforces ownership and uniqueness. `get_trail`, `get_trails`, `get_eligible_trails`, and `get_trail_groups` provide queries. Grouping includes all activities; eligibility is applied separately. |
+| `ParkDatabase` | Loads both local JSON arrays once using `load`, links each trail to its park, and builds park and global trail indexes. Rejects duplicate codes, duplicate trail IDs and dangling park references. `get_park`, `list_parks`, `search_parks`, and `get_trail` provide lookup. |
+
+The database retains empty parks, shared administrative codes, and closed records. Closed activities are ineligible; unknown access is eligible but must be flagged in the eventual interface. Invalid input is rejected; unknown IDs raise KeyError. Search is case-insensitive substring matching on the official name. Duration modes are average and pessimistic; time slots are ceil(minutes / 30). The loaded database is a read-only snapshot: park membership is sealed after construction to keep the local and global indexes consistent, and provenance records are immutable views of copied data.
+
+With P parks, N activities and B total input/provenance size, loading takes O(P + N + B) expected time and storage, including parsing. Dictionary ID lookup is expected O(1). Listing/searching parks is O(P), excluding string comparison cost; listing, filtering and grouping a park's n activities is O(n). The final optimizer and exertion model remain TBD. Implementation is awaiting student verification.
 
 ## 5. Physical exertion model — TBD
 
@@ -272,7 +280,7 @@ The current implementation produces and validates a reproducible standardized da
 
 Access status is historical snapshot evidence, not real-time clearance to hike. Unknown does not mean open. A Pessimistic time is a model or source-bound estimate, not a guarantee of completion within that time. Users must independently verify current conditions, permits, closures, transportation arrangements, and their own abilities.
 
-The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. User-facing recommendations, exertion scoring, domain classes, optimization, evaluation, and interaction modes remain to be completed.
+The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented; student verification is pending. User-facing recommendations, exertion scoring, optimization, evaluation, and interaction modes remain to be completed.
 
 ## 12. Outstanding decisions
 
@@ -280,7 +288,7 @@ The repository uses a unified raw/processed/reports layout and one set of proces
 
 - TBD: resolve shared administrative code handling for the user-facing catalog; the accepted data coverage is limited and no further routine acquisition is planned.
 
-- TBD: domain classes, their invariants, relationships, and indexing.
+- Domain classes, invariants, relationships, and indexing implemented; student verification pending.
 - TBD: exertion cost and user budget.
 - TBD: precise optimization objective and eligibility, time-window handling, transfer treatment, and tie-breaking.
 - TBD: data structure and algorithm selection, baseline, complexity analysis, and comparative evidence.

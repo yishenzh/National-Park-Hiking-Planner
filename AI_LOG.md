@@ -429,3 +429,23 @@ The report shows that Great Smoky Mountains lacks recognized duration informatio
 **What I kept, changed, and why:** I accepted the revised dataset and the twelve remaining fallback cases under the previously agreed modeling assumption, and chose to finish routine data cleaning. I kept the raw snapshots, reviewed pilot reference and formal processed database as the reproducibility basis, but requested that all generated national reports stay local rather than be version-controlled. The fallback does not verify that an actual return is safe or permitted. Remaining coverage gaps and heuristic extraction limitations are accepted for the course demonstration.
 
 **Verification:** I reported the final acceptance as passed after reviewing the twelve remaining fallback entries and the requested test run. The last explicit pytest count was 74 before the subsequent corrections; the current suite is expected to contain 93 cases. The exact final terminal summary, activity totals and exclusion counts were not supplied. ChatGPT did not independently execute the tests or obtain the final generated `data/processed/trails.json` from my local machine, so that file still needs to be committed from my checkout. No intermediate dataset count is represented as the final count. A separate clean-checkout replay remains planned.
+
+## Session 5 — 2026-12-06
+
+**AI tool:** ChatGPT
+
+### Request
+
+I returned to the project after accepting the data pipeline and requested that the new work be logged on December 6. We discussed the remaining course requirements and agreed to implement the three foundational classes first. I accepted the proposed package organization, domain class responsibilities, lookup methods, validation rules, retention of empty parks and shared codes, and the closed/unknown access policy. I said we could revise the design later if additional problems arose.
+
+### AI assistance
+
+ChatGPT inspected the committed formal JSON files and confirmed 63 park codes, 23 with activities, 439 activities, 242 official durations, 197 estimates, 430 unknown access and 9 closed. It implemented `planner/models.py` and `planner/database.py`, with a public package entry point. Trail preserves all 21 standardized fields and provides duration mode selection, 30-minute upward rounding and access eligibility. NationalPark indexes activities by ID and supports listing, eligibility filtering and group queries. ParkDatabase loads both JSON files, validates park ownership and global IDs, and provides indexed lookup and name search. Tests cover domain invariants, duration boundaries, access, grouping, invalid input, duplicate IDs and the real frozen snapshot. SPEC and README were updated.
+
+### What I kept, changed, and why
+
+I approved the proposed three-class design to separate application behavior from data preparation and to make later optimization independent of JSON parsing. The existing accepted data contract and half-hour rounding rule are retained. The implementation additionally uses immutable trail metadata and provenance, seals loaded park membership to prevent index divergence, returns tuples or read-only views for queries, and uses KeyError for missing identifiers. These are AI implementation choices awaiting student review, not separately approved API requirements. The exertion model, objective and optimizer are intentionally deferred.
+
+### Verification
+
+The database counts above were directly checked against committed JSON. The implementation and added tests have not yet been executed in the student's environment; no new passing test count is claimed. Run the full pytest suite and inspect the domain-layer sample before accepting this implementation. The raw and processed datasets were not modified.
