@@ -449,3 +449,13 @@ I approved the proposed three-class design to separate application behavior from
 ### Verification
 
 The database counts above were directly checked against committed JSON. The implementation and added tests have not yet been executed in the student's environment; no new passing test count is claimed. Run the full pytest suite and inspect the domain-layer sample before accepting this implementation. The raw and processed datasets were not modified.
+
+### Follow-up verification: foundational domain layer
+
+**Request:** I ran the requested local acceptance checks and supplied the database-loading terminal output and the full pytest result.
+
+**AI assistance:** ChatGPT compared the actual database counts with the expected values and recorded the acceptance results.
+
+**What I kept, changed, and why:** The accepted domain class implementation is retained without changes; no additional defects were reported. The next design task is the exertion model, which remains undecided.
+
+**Verification:** I confirmed 131 passing tests in the full pytest suite, including the 38 newly added domain and database test cases. The manual loading check returned 63 park codes, 439 total activities, 430 eligible activities, and 56 Yellowstone activities, matching all four expected values. These are student-reported local results, not tests independently executed by ChatGPT.

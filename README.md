@@ -101,4 +101,4 @@ trail = park.get_eligible_trails()[0]
 print(trail.name, trail.get_time_slots("average"))
 ```
 
-Run `python3 -m pytest -q` from the repository root. The domain layer has been implemented; student verification is pending. Exertion scoring, optimization, and user interface are not yet implemented.
+Run `python3 -m pytest -q` from the repository root. The domain layer has been implemented and student-verified on December 6 (131 passing tests; manual loading returned 63 parks, 439 activities, 430 eligible activities, and 56 Yellowstone activities). Exertion scoring, optimization, and user interface are not yet implemented.

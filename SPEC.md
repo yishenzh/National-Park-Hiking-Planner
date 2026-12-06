@@ -2,7 +2,7 @@
 
 **Course:** SI 507, Fall 2026  
 **Last updated:** 2026-12-06  
-**Status:** Living specification; five-park pilot validated, nationwide acquisition frozen and inspection accepted; nationwide normalization and sample review accepted on 2026-12-03. Core domain models and database loader implemented; student verification pending. Optimization implementation pending.
+**Status:** Living specification; five-park pilot validated, nationwide acquisition frozen and inspection accepted; nationwide normalization and sample review accepted on 2026-12-03. Core domain models and database loader implemented and student-verified. Optimization implementation pending.
 
 This document distinguishes accepted system requirements from implemented behavior and unresolved decisions. Sections marked **TBD** will be completed before the corresponding implementation is finalized.
 
@@ -228,7 +228,7 @@ The accepted application package is `planner/`, separate from acquisition and pr
 
 The database retains empty parks, shared administrative codes, and closed records. Closed activities are ineligible; unknown access is eligible but must be flagged in the eventual interface. Invalid input is rejected; unknown IDs raise KeyError. Search is case-insensitive substring matching on the official name. Duration modes are average and pessimistic; time slots are ceil(minutes / 30). The loaded database is a read-only snapshot: park membership is sealed after construction to keep the local and global indexes consistent, and provenance records are immutable views of copied data.
 
-With P parks, N activities and B total input/provenance size, loading takes O(P + N + B) expected time and storage, including parsing. Dictionary ID lookup is expected O(1). Listing/searching parks is O(P), excluding string comparison cost; listing, filtering and grouping a park's n activities is O(n). The final optimizer and exertion model remain TBD. Implementation is awaiting student verification.
+With P parks, N activities and B total input/provenance size, loading takes O(P + N + B) expected time and storage, including parsing. Dictionary ID lookup is expected O(1). Listing/searching parks is O(P), excluding string comparison cost; listing, filtering and grouping a park's n activities is O(n). The final optimizer and exertion model remain TBD. The student verified this implementation on December 6: 131 passing tests, including 38 new domain/database cases, and a manual database-loading check matching all four expected counts.
 
 ## 5. Physical exertion model — TBD
 
@@ -266,7 +266,9 @@ The project uses pytest. Acquisition, inspection, and preprocessing tests are de
 
 Implemented test coverage includes raw acquisition and response handling, source inspection, nested-table traversal, distance conversion, complete-loop recognition, rejection of partial distances, applicable time interpretation, difficulty fallback, official and estimated duration calculations, variant grouping, duplicate provenance, snapshot access classification, and invalid-record rejection.
 
-**Planner evaluation — TBD:** Define tests for the finalized domain classes, input boundaries, infeasible instances, time discretization, group mutual exclusion, exertion constraints, and optimization correctness. Specify a straightforward baseline, discriminating cases that would fail under a plausible incorrect algorithm, and performance measurements as a function of input size and resource budgets. Actual planner test results and timing evidence are TBD.
+The December 6 full suite passed all 131 tests in the student's environment. The manual loading check returned 63 park codes, 439 activities, 430 eligible activities, and 56 Yellowstone activities. Domain validation, time-slot rounding, access filtering and indexed loading are covered.
+
+**Planner evaluation — TBD:** Define tests for input boundaries, infeasible instances, group mutual exclusion, exertion constraints, and optimization correctness. Specify a straightforward baseline, discriminating cases that would fail under a plausible incorrect algorithm, and performance measurements as a function of input size and resource budgets. Actual planner test results and timing evidence are TBD.
 
 ## 10. Falsification line
 
@@ -280,7 +282,7 @@ The current implementation produces and validates a reproducible standardized da
 
 Access status is historical snapshot evidence, not real-time clearance to hike. Unknown does not mean open. A Pessimistic time is a model or source-bound estimate, not a guarantee of completion within that time. Users must independently verify current conditions, permits, closures, transportation arrangements, and their own abilities.
 
-The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented; student verification is pending. User-facing recommendations, exertion scoring, optimization, evaluation, and interaction modes remain to be completed.
+The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented and student-verified. User-facing recommendations, exertion scoring, optimization, evaluation, and interaction modes remain to be completed.
 
 ## 12. Outstanding decisions
 
@@ -288,7 +290,7 @@ The repository uses a unified raw/processed/reports layout and one set of proces
 
 - TBD: resolve shared administrative code handling for the user-facing catalog; the accepted data coverage is limited and no further routine acquisition is planned.
 
-- Domain classes, invariants, relationships, and indexing implemented; student verification pending.
+- Domain classes, invariants, relationships, and indexing implemented and verified.
 - TBD: exertion cost and user budget.
 - TBD: precise optimization objective and eligibility, time-window handling, transfer treatment, and tie-breaking.
 - TBD: data structure and algorithm selection, baseline, complexity analysis, and comparative evidence.
