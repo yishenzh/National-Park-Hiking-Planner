@@ -1,9 +1,20 @@
 """Domain models for complete, independently selectable hiking activities."""
 
 from dataclasses import dataclass, field
+from decimal import Decimal
 from math import ceil, isfinite
 from types import MappingProxyType
 from typing import Mapping
+
+
+# Relative difficulty weights, not physiological energy expenditure.
+EXERTION_WEIGHTS = MappingProxyType({
+    "easy": Decimal("1.0"),
+    "normal": Decimal("1.5"),
+    "hard": Decimal("2.0"),
+    "unknown": Decimal("1.5"),
+})
+EXERTION_UNIT = Decimal("0.5")
 
 
 def _text(value, name, *, optional=False, empty=False):
@@ -121,6 +132,19 @@ class Trail:
     def get_time_slots(self, mode="average"):
         """Round each activity up to complete 30-minute slots."""
         return ceil(self.get_duration(mode) / 30)
+
+    def _exertion_points(self):
+        # Use the decimal representation of the source mileage so that
+        # floating-point error does not add a unit at an exact boundary.
+        return Decimal(str(self.distance_miles)) * EXERTION_WEIGHTS[self.difficulty]
+
+    def get_exertion_points(self):
+        """Return the unrounded relative exertion cost in points."""
+        return float(self._exertion_points())
+
+    def get_exertion_units(self):
+        """Round each activity up to an integer number of 0.5-point units."""
+        return ceil(self._exertion_points() / EXERTION_UNIT)
 
     def is_eligible(self):
         """Exclude known closed activities; unknown remains eligible with warning."""

@@ -459,3 +459,13 @@ The database counts above were directly checked against committed JSON. The impl
 **What I kept, changed, and why:** The accepted domain class implementation is retained without changes; no additional defects were reported. The next design task is the exertion model, which remains undecided.
 
 **Verification:** I confirmed 131 passing tests in the full pytest suite, including the 38 newly added domain and database test cases. The manual loading check returned 63 park codes, 439 total activities, 430 eligible activities, and 56 Yellowstone activities, matching all four expected values. These are student-reported local results, not tests independently executed by ChatGPT.
+
+### Follow-up discussion: relative exertion model
+
+**Request:** I accepted the proposed weighted-distance formula, difficulty weights and 0.5-point upward discretization, and asked to proceed with the implementation.
+
+**AI assistance:** ChatGPT added two methods to Trail: `get_exertion_points()` returns complete distance in miles multiplied by the difficulty weight; `get_exertion_units()` returns the ceiling of that cost divided by 0.5. Easy, Normal, Hard and Unknown use weights 1.0, 1.5, 2.0 and 1.5 respectively. The implementation uses decimal arithmetic before rounding to avoid artificial extra units at exact boundaries. Fourteen new test cases cover all weights, rounding boundaries, the effect of missing elevation and duration independence, and per-activity rounding before summation. SPEC.md and README.md were updated.
+
+**What I kept, changed, and why:** I accepted the simple additive weighted-distance model instead of introducing incomplete elevation data. The cost is a relative planning quantity, not a calibrated energy estimate. I retained the Normal fallback for Unknown difficulty. The method names, internal decimal arithmetic and calculation on demand are AI implementation choices awaiting student verification. The frozen data files and previous domain behavior are unchanged. Budget input and capacity conversion, the optimization objective and recommendation algorithm remain undecided.
+
+**Verification:** The previous domain implementation had 131 passing tests. The fourteen new cases have not yet been executed in my environment; the expected full count is 145. Run the focused exertion tests and full regression suite before accepting this implementation.

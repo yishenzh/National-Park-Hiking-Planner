@@ -17,7 +17,7 @@ The National Park Hiking Trail Planner helps visitors choose combinations of ind
 | National park | A park in the official nationwide National Parks roster | Nationwide scope accepted; catalog verified; limited hiking coverage accepted |
 | Available hiking time | Time available within a single day | Defined; input representation and validation TBD |
 | Duration mode | Average or Pessimistic | Defined |
-| Exertion budget | User's acceptable physical exertion | Required; units and input scale TBD |
+| Exertion budget | User's acceptable relative exertion in points | Required; 0.5-point units; user input representation TBD |
 | Other filters | TBD | TBD |
 
 The planned output is a combination of eligible hiking activities within the user's constraints, with the corresponding distance, time, difficulty, and source information available to the user. The precise optimization objective, presentation of results, and handling of tied or empty solutions are TBD. Recommendations are not yet implemented.
@@ -89,7 +89,7 @@ Acquisition and preprocessing are independent of user interactions. The planner 
 - **Identity:** Every activity has a unique trail ID and a nonempty group ID. Activities belong to one supported park.
 - **Distance:** Use complete-activity miles. Prefer an explicit imperial distance over an inconsistent metric equivalent; convert other recognized units when needed. Double one-way mileage and, for new national records, direction-unspecified mileage to model a same-distance return unless explicit evidence rules it out. Retain the assumption in processing notes. Do not double an already complete loop or round trip. Do not use road access distances, unrelated hike distances, or partial segments as the complete activity distance. Unresolvable distance records are excluded with reasons.
 - **Route type:** Use `out_and_back`, `loop`, or `unknown`. An unknown shape is acceptable only when the complete activity distance is otherwise established. A loop starting and ending at the same parking lot is not one-way merely because its entrances differ.
-- **Difficulty:** Normalize to `easy`, `normal`, `hard`, or `unknown`. Moderate maps to Normal; Strenuous, Difficult, and Hard map to Hard when recognized as ratings. The current implementation uses the higher category for recognized mixed ratings. Unknown remains a distinct displayed category (no reliable source difficulty); it uses Normal parameters for time estimation and the agreed difficulty fallback in calculations. The exertion formula itself is TBD.
+- **Difficulty:** Normalize to `easy`, `normal`, `hard`, or `unknown`. Moderate maps to Normal; Strenuous, Difficult, and Hard map to Hard when recognized as ratings. The current implementation uses the higher category for recognized mixed ratings. Unknown remains a distinct displayed category (no reliable source difficulty); it uses Normal parameters for time estimation and the agreed difficulty fallback in calculations. The accepted exertion formula uses complete distance multiplied by the difficulty weight in Section 5.
 - **Duration:** Use applicable official duration evidence where available, otherwise the estimation model in Section 3. Interpret its scope separately from distance. An official time covering only part of a hike must not be used as the time for the entire activity. Preserve provenance and the applicable source time bounds.
 - **Elevation:** Retain usable elevation-gain evidence in feet, otherwise null. Net elevation change and segment-specific ascent are not automatically treated as total ascent. Elevation is not used in the initial time model.
 - **Variants:** Retain clearly identifiable complete route variants as separate activities; assign variants of the same recognized hike a common group ID. A recommendation may select at most one member of each group.
@@ -228,11 +228,21 @@ The accepted application package is `planner/`, separate from acquisition and pr
 
 The database retains empty parks, shared administrative codes, and closed records. Closed activities are ineligible; unknown access is eligible but must be flagged in the eventual interface. Invalid input is rejected; unknown IDs raise KeyError. Search is case-insensitive substring matching on the official name. Duration modes are average and pessimistic; time slots are ceil(minutes / 30). The loaded database is a read-only snapshot: park membership is sealed after construction to keep the local and global indexes consistent, and provenance records are immutable views of copied data.
 
-With P parks, N activities and B total input/provenance size, loading takes O(P + N + B) expected time and storage, including parsing. Dictionary ID lookup is expected O(1). Listing/searching parks is O(P), excluding string comparison cost; listing, filtering and grouping a park's n activities is O(n). The final optimizer and exertion model remain TBD. The student verified this implementation on December 6: 131 passing tests, including 38 new domain/database cases, and a manual database-loading check matching all four expected counts.
+With P parks, N activities and B total input/provenance size, loading takes O(P + N + B) expected time and storage, including parsing. Dictionary ID lookup is expected O(1). Listing/searching parks is O(P), excluding string comparison cost; listing, filtering and grouping a park's n activities is O(n). The activity exertion model is implemented as described in Section 5; the optimizer remains TBD. The student verified this implementation on December 6: 131 passing tests, including 38 new domain/database cases, and a manual database-loading check matching all four expected counts.
 
-## 5. Physical exertion model — TBD
+## 5. Physical exertion model
 
-The user supplies an acceptable exertion budget as a planning constraint. Difficulty and complete distance are relevant inputs; Unknown difficulty uses the Normal fallback in calculations. The exact cost formula, units, scaling, budget representation, rounding, use of elevation, and handling of infeasible inputs are TBD. No exertion costs are generated by the current preprocessor.
+The student approved the following relative cost model on December 6, 2026:
+
+- Unrounded exertion points: E = d × w, where d is complete-activity distance in miles.
+- Difficulty weights: Easy = 1.0; Normal = 1.5; Hard = 2.0; Unknown = 1.5 (Normal fallback).
+- One discrete exertion unit equals 0.5 points. Each activity consumes ceil(E / 0.5) units; add individual rounded costs when evaluating a combination, not a rounded total of raw costs.
+- Elevation is not a separate term, because reliable ascent data is incomplete. The model is independent of average/pessimistic duration mode.
+- Trail exposes `get_exertion_points()` and `get_exertion_units()`. Decimal arithmetic is used internally before upward rounding to avoid binary floating-point boundary errors. The public unrounded point value is returned as a float; integer units are authoritative for optimization.
+
+For example, a 2.5-mile Normal activity costs 3.75 raw points or 8 units (4.0 budgeted points). The model is a transparent relative planning cost, not a physiological energy, safety, or fitness prediction. No additional fields are written to the frozen JSON database.
+
+User-facing budget input, validation and conversion of arbitrary budgets to integer capacity are to be defined with the optimization contract. Implementation and new tests await student verification.
 
 ## 6. Optimization contract — TBD
 
@@ -282,7 +292,7 @@ The current implementation produces and validates a reproducible standardized da
 
 Access status is historical snapshot evidence, not real-time clearance to hike. Unknown does not mean open. A Pessimistic time is a model or source-bound estimate, not a guarantee of completion within that time. Users must independently verify current conditions, permits, closures, transportation arrangements, and their own abilities.
 
-The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented and student-verified. User-facing recommendations, exertion scoring, optimization, evaluation, and interaction modes remain to be completed.
+The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented and student-verified. Activity exertion scoring is implemented and awaits verification. User-facing recommendations, optimization, evaluation, and interaction modes remain to be completed.
 
 ## 12. Outstanding decisions
 
@@ -291,7 +301,7 @@ The repository uses a unified raw/processed/reports layout and one set of proces
 - TBD: resolve shared administrative code handling for the user-facing catalog; the accepted data coverage is limited and no further routine acquisition is planned.
 
 - Domain classes, invariants, relationships, and indexing implemented and verified.
-- TBD: exertion cost and user budget.
+- Activity exertion cost and unit rounding implemented; student verification pending. User budget input and capacity conversion remain TBD.
 - TBD: precise optimization objective and eligibility, time-window handling, transfer treatment, and tie-breaking.
 - TBD: data structure and algorithm selection, baseline, complexity analysis, and comparative evidence.
 - TBD: three interaction modes and interface implementation.

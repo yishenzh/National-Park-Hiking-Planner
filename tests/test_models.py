@@ -100,3 +100,47 @@ def test_park_index_eligibility_and_groups():
         park.add_trail(Trail.from_dict(trail_record(park_code="other")))
     with pytest.raises(KeyError):
         park.get_trail("missing")
+
+
+@pytest.mark.parametrize("difficulty, expected_points, expected_units", [
+    ("easy", 4.0, 8),
+    ("normal", 6.0, 12),
+    ("hard", 8.0, 16),
+    ("unknown", 6.0, 12),
+])
+def test_exertion_weights(difficulty, expected_points, expected_units):
+    trail = Trail.from_dict(trail_record(distance_miles=4, difficulty=difficulty))
+    assert trail.get_exertion_points() == expected_points
+    assert trail.get_exertion_units() == expected_units
+
+
+@pytest.mark.parametrize("distance, difficulty, expected_points, expected_units", [
+    (0.1, "easy", 0.1, 1),
+    (0.499999, "easy", 0.499999, 1),
+    (0.5, "easy", 0.5, 1),
+    (0.500001, "easy", 0.500001, 2),
+    (2.5, "normal", 3.75, 8),
+    (2.7, "hard", 5.4, 11),
+    (0.75, "hard", 1.5, 3),
+    (1.000001, "normal", 1.5000015, 4),
+])
+def test_exertion_rounding(distance, difficulty, expected_points, expected_units):
+    trail = Trail.from_dict(trail_record(distance_miles=distance, difficulty=difficulty))
+    assert trail.get_exertion_points() == pytest.approx(expected_points)
+    assert trail.get_exertion_units() == expected_units
+
+
+def test_exertion_is_independent_of_optional_elevation_and_duration():
+    a = Trail.from_dict(trail_record(difficulty="unknown"))
+    b = Trail.from_dict(trail_record(difficulty="unknown", elevation_gain_ft=2000,
+                                    duration_average_min=120, duration_pessimistic_min=180))
+    assert a.get_exertion_points() == b.get_exertion_points()
+    assert a.get_exertion_units() == b.get_exertion_units()
+
+
+def test_exertion_rounds_each_activity_before_summing():
+    a = Trail.from_dict(trail_record(distance_miles=0.6, difficulty="easy"))
+    b = Trail.from_dict(trail_record(trail_id="test_b", distance_miles=0.6,
+                                    difficulty="easy"))
+    assert a.get_exertion_points() + b.get_exertion_points() == pytest.approx(1.2)
+    assert a.get_exertion_units() + b.get_exertion_units() == 4
