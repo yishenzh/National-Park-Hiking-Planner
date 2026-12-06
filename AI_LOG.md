@@ -469,3 +469,13 @@ The database counts above were directly checked against committed JSON. The impl
 **What I kept, changed, and why:** I accepted the simple additive weighted-distance model instead of introducing incomplete elevation data. The cost is a relative planning quantity, not a calibrated energy estimate. I retained the Normal fallback for Unknown difficulty. The method names, internal decimal arithmetic and calculation on demand are AI implementation choices awaiting student verification. The frozen data files and previous domain behavior are unchanged. Budget input and capacity conversion, the optimization objective and recommendation algorithm remain undecided.
 
 **Verification:** The previous domain implementation had 131 passing tests. The fourteen new cases have not yet been executed in my environment; the expected full count is 145. Run the focused exertion tests and full regression suite before accepting this implementation.
+
+### Follow-up verification: relative exertion model
+
+**Request:** I supplied the output of the requested manual check of ten eligible Acadia activities and confirmed the full pytest result.
+
+**AI assistance:** ChatGPT checked the weighted distance and upward rounding for all ten activities. The point/unit pairs were 5.4/11, 2.85/6, 3.0/6, 3.15/7, 1.8/4, 2.25/5, 3.9/8, 6.6/14, 10.65/22, and 1.2/3. All matched the accepted formula, including the Normal fallback for Unknown and the exact 3.0-point boundary.
+
+**What I kept, changed, and why:** The approved relative exertion model is retained without further implementation changes. Budget input and capacity conversion, optimization objective, and algorithm selection remain to be discussed separately.
+
+**Verification:** I reported 145 passing tests in the full suite, including the 14 new exertion cases. The ten manually inspected activities also matched the expected results. These are student-reported local verification results, not tests independently executed by ChatGPT.

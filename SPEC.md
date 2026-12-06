@@ -242,7 +242,7 @@ The student approved the following relative cost model on December 6, 2026:
 
 For example, a 2.5-mile Normal activity costs 3.75 raw points or 8 units (4.0 budgeted points). The model is a transparent relative planning cost, not a physiological energy, safety, or fitness prediction. No additional fields are written to the frozen JSON database.
 
-User-facing budget input, validation and conversion of arbitrary budgets to integer capacity are to be defined with the optimization contract. Implementation and new tests await student verification.
+User-facing budget input, validation and conversion of arbitrary budgets to integer capacity are to be defined with the optimization contract. The student verified the model on December 6: 145 passing tests in the full suite, including 14 new exertion cases, and ten manually checked Acadia activities with correct raw points and discrete units.
 
 ## 6. Optimization contract — TBD
 
@@ -278,6 +278,8 @@ Implemented test coverage includes raw acquisition and response handling, source
 
 The December 6 full suite passed all 131 tests in the student's environment. The manual loading check returned 63 park codes, 439 activities, 430 eligible activities, and 56 Yellowstone activities. Domain validation, time-slot rounding, access filtering and indexed loading are covered.
 
+The exertion model was verified on December 6 with 145 passing tests in the full suite and ten manually checked Acadia activities.
+
 **Planner evaluation — TBD:** Define tests for input boundaries, infeasible instances, group mutual exclusion, exertion constraints, and optimization correctness. Specify a straightforward baseline, discriminating cases that would fail under a plausible incorrect algorithm, and performance measurements as a function of input size and resource budgets. Actual planner test results and timing evidence are TBD.
 
 ## 10. Falsification line
@@ -292,7 +294,7 @@ The current implementation produces and validates a reproducible standardized da
 
 Access status is historical snapshot evidence, not real-time clearance to hike. Unknown does not mean open. A Pessimistic time is a model or source-bound estimate, not a guarantee of completion within that time. Users must independently verify current conditions, permits, closures, transportation arrangements, and their own abilities.
 
-The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented and student-verified. Activity exertion scoring is implemented and awaits verification. User-facing recommendations, optimization, evaluation, and interaction modes remain to be completed.
+The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented and student-verified. Activity exertion scoring is implemented and student-verified. User-facing recommendations, optimization, evaluation, and interaction modes remain to be completed.
 
 ## 12. Outstanding decisions
 
@@ -301,7 +303,7 @@ The repository uses a unified raw/processed/reports layout and one set of proces
 - TBD: resolve shared administrative code handling for the user-facing catalog; the accepted data coverage is limited and no further routine acquisition is planned.
 
 - Domain classes, invariants, relationships, and indexing implemented and verified.
-- Activity exertion cost and unit rounding implemented; student verification pending. User budget input and capacity conversion remain TBD.
+- Activity exertion cost and unit rounding implemented and student-verified. User budget input and capacity conversion remain TBD.
 - TBD: precise optimization objective and eligibility, time-window handling, transfer treatment, and tie-breaking.
 - TBD: data structure and algorithm selection, baseline, complexity analysis, and comparative evidence.
 - TBD: three interaction modes and interface implementation.
