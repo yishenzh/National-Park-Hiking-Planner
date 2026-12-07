@@ -489,3 +489,22 @@ The database counts above were directly checked against committed JSON. The impl
 **What I kept, changed, and why:** I approved the two objectives, the budget rules, deterministic tie ordering and the three algorithms; I specifically requested the watchdog to avoid an unbounded exhaustive run. The exact API names, sparse DP representation, integer distance conversion, greedy density formula, default watchdog duration and TimeoutError policy are AI implementation choices to review. The first implementation excludes transfer time and returns a selection rather than an ordered itinerary. The frozen data and accepted domain/exertion models are unchanged. Performance measurements and interface design remain pending.
 
 **Verification:** The previous suite had 145 passing tests. The new optimizer tests and full regression have not yet been executed in my environment. No optimizer acceptance or benchmark result is claimed until I run them.
+
+### Follow-up verification: optimization algorithms
+
+**Request:** I supplied the six Yellowstone recommendation outputs for both objectives and all three algorithms, using Average duration, 360 minutes, 10 exertion points, and a five-second exhaustive-search timeout. I subsequently confirmed that all requested tests passed.
+
+**AI assistance:** ChatGPT checked the reported budgets, compared the selected activities and summarized the results below. In Count mode, DP and exhaustive search selected Forces of the Northern Range Self-guided Trail, Howard Eaton Trail (Canyon Area) — Cascade Lake, Pelican Creek Nature Trail, West Thumb Geyser Basin Trail and Wraith Falls Trail. Greedy replaced Cascade Lake with Mud Volcano Trail. In Distance mode, all three selected Howard Eaton Trail (Canyon Area) — Grebe Lake and Wraith Falls Trail.
+
+| Objective | Algorithm | Count | Distance (mi) | Time (min) | Exertion (points) | Single runtime (ms) |
+|---|---|---:|---:|---:|---:|---:|
+| Count | DP | 5 | 7.9 | 360 | 9.0 | 2.265 |
+| Count | Greedy | 5 | 3.3 | 330 | 4.5 | 1.079 |
+| Count | Brute force | 5 | 7.9 | 360 | 9.0 | 11.934 |
+| Distance | DP | 2 | 10.0 | 240 | 10.0 | 1.841 |
+| Distance | Greedy | 2 | 10.0 | 240 | 10.0 | 0.696 |
+| Distance | Brute force | 2 | 10.0 | 240 | 10.0 | 12.933 |
+
+**What I kept, changed, and why:** The three-algorithm implementation and strict tie ordering are retained without code changes. The Count example is a useful real-data counterexample: greedy matches the primary count but loses on the secondary distance objective. The watchdog remains in place; no real-data timeout occurred in this particular run. A repeatable scaling benchmark is the next task.
+
+**Verification:** I confirmed that all requested optimizer and regression tests passed. The expected full suite contains 191 cases (145 previous plus 46 optimizer cases); the exact terminal count was not separately supplied. All six manual outputs stayed within the budgets; DP and completed exhaustive search returned identical selections under both objectives. The reported times are single user-run measurements, including printed output, not controlled repeated benchmark results. No independent execution by ChatGPT or benchmark acceptance is claimed.

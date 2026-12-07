@@ -2,7 +2,7 @@
 
 **Course:** SI 507, Fall 2026  
 **Last updated:** 2026-12-06  
-**Status:** Living specification; five-park pilot validated, nationwide acquisition frozen and inspection accepted; nationwide normalization and sample review accepted on 2026-12-03. Core domain models and database loader implemented and student-verified. Optimization implementation pending.
+**Status:** Living specification; five-park pilot validated, nationwide acquisition frozen and inspection accepted; nationwide normalization and sample review accepted on 2026-12-03. Core domain models and database loader implemented and student-verified. Core optimization implemented and student-verified; controlled performance evaluation and interface pending.
 
 This document distinguishes accepted system requirements from implemented behavior and unresolved decisions. Sections marked **TBD** will be completed before the corresponding implementation is finalized.
 
@@ -20,7 +20,7 @@ The National Park Hiking Trail Planner helps visitors choose combinations of ind
 | Exertion budget | User's acceptable relative exertion in points | Required; 0.5-point units; user input representation TBD |
 | Other filters | TBD | TBD |
 
-The planned output is a combination of eligible hiking activities within the user's constraints, with the corresponding distance, time, difficulty, and source information available to the user. The precise optimization objective, presentation of results, and handling of tied or empty solutions are TBD. Recommendations are not yet implemented.
+The planned output is a combination of eligible hiking activities within the user's constraints, with the corresponding distance, time, difficulty, and source information available to the user. The optimization objective and handling of tied or empty solutions are defined in Section 6 and implemented. User-facing result presentation remains TBD.
 
 ### 1.2 Nationwide scope and pilot dataset
 
@@ -44,7 +44,7 @@ Each activity represents a complete, independently selectable hike rather than a
 
 Only activities with identifiable, unambiguous hike mileage are included. For new national records, complete activity distance may be derived using the documented one-way fallback. The system does not guarantee exhaustive coverage of any park. Even well-known trails may be excluded when the collected source describes only a partial route or does not establish a usable complete distance. For example, the acquired Angels Landing detail page describes a partial segment, not the full hike from the accessible trailhead.
 
-This is an intentional constraint intended to prevent partial-route distances from underestimating time and exertion costs. The pilot dataset is frozen as a regression reference, and the nationwide dataset is now accepted for the course demonstration. No targeted acquisition for individual famous missing trails is planned. A bounded nationwide candidate discovery strategy and offline evidence inspection are implemented and accepted. Nationwide normalization and manual sample review are accepted; further expansion is deferred unless a material correctness issue is discovered. GIS-based routing, trail-network shortest paths, live access updates, and multi-day itinerary optimization are outside the current scope. Treatment of travel between trailheads and point-to-point hikes requiring transportation is TBD.
+This is an intentional constraint intended to prevent partial-route distances from underestimating time and exertion costs. The pilot dataset is frozen as a regression reference, and the nationwide dataset is now accepted for the course demonstration. No targeted acquisition for individual famous missing trails is planned. A bounded nationwide candidate discovery strategy and offline evidence inspection are implemented and accepted. Nationwide normalization and manual sample review are accepted; further expansion is deferred unless a material correctness issue is discovered. GIS-based routing, trail-network shortest paths, live access updates, and multi-day itinerary optimization are outside the current scope. Inter-trailhead travel and transportation are not included in the initial additive planning model.
 
 ## 2. Data contract
 
@@ -77,7 +77,7 @@ The NPS API key is needed only for requests to the parks API. It is supplied loc
 | Supplementary acquisition | `scripts/fetch_hiking.py` | Raw listing and activity detail snapshots |
 | Inspection | `scripts/inspect_data.py` | Source-record evidence and field coverage |
 | Preprocessing | `scripts/preprocess_data.py` | Standardized JSON and exclusion report |
-| Domain objects and planner | `planner/models.py`, `planner/database.py` | Validated domain objects and indexed loader; optimizer TBD |
+| Domain objects and planner | `planner/models.py`, `planner/database.py`, `planner/optimizer.py` | Validated domain objects, indexed loader and three optimization algorithms |
 | User interface | TBD | TBD |
 
 Inspection distinguishes explicit, candidate, and missing field evidence. Explicit means directly labeled or structured evidence; candidate means potentially relevant narrative evidence; neither alone guarantees a correct normalized value. The preprocessor invokes the inspector directly, so separately generated inspection reports are optional.
@@ -274,7 +274,22 @@ Enumerate all group choices (skip or one activity) using iterative depth-first s
 
 ### 7.4 Evaluation plan
 
-Validate DP against exhaustive search and an independently coded binary-subset oracle for fixed-seed small cases. Include discriminating tests for greedy suboptimality, strict tie ordering, input-order independence, group exclusion, separate resource bounds and watchdog timeout. Evaluate runtime with reproducible sizes and budgets, recording watchdog timeouts separately. Actual benchmark results and complexity-budget evidence remain pending.
+Validate DP against exhaustive search and an independently coded binary-subset oracle for fixed-seed small cases. Include discriminating tests for greedy suboptimality, strict tie ordering, input-order independence, group exclusion, separate resource bounds and watchdog timeout. Evaluate runtime with reproducible sizes and budgets, recording watchdog timeouts separately. Actual controlled benchmark results and complexity-budget evidence remain pending.
+
+### 7.5 Real-data acceptance example
+
+On December 6 the student ran all three algorithms on the Yellowstone snapshot, with Average duration, 360 minutes and 10 exertion points. All reported plans met both budgets, and the exact algorithms returned identical selections for each objective.
+
+| Objective | Algorithm | Count | Distance (mi) | Time (min) | Exertion (points) | Single runtime (ms) |
+|---|---|---:|---:|---:|---:|---:|
+| Count | DP | 5 | 7.9 | 360 | 9.0 | 2.265 |
+| Count | Greedy | 5 | 3.3 | 330 | 4.5 | 1.079 |
+| Count | Brute force | 5 | 7.9 | 360 | 9.0 | 11.934 |
+| Distance | DP | 2 | 10.0 | 240 | 10.0 | 1.841 |
+| Distance | Greedy | 2 | 10.0 | 240 | 10.0 | 0.696 |
+| Distance | Brute force | 2 | 10.0 | 240 | 10.0 | 12.933 |
+
+In Count mode the greedy result ties the primary objective but loses on the secondary distance objective, a real-data example of its limitation. In Distance mode all three return the same two trails. Exhaustive search completed within the five-second watchdog in both runs. These single-run timings include console output and are preliminary observations, not controlled benchmark measurements.
 
 ## 8. User interaction modes — TBD
 
@@ -290,7 +305,7 @@ The December 6 full suite passed all 131 tests in the student's environment. The
 
 The exertion model was verified on December 6 with 145 passing tests in the full suite and ten manually checked Acadia activities.
 
-Planner tests now exercise input boundaries, infeasible instances, mutual exclusion, both budgets, objectives and all tie priorities, greedy counterexample, watchdog, real data and independent small-instance oracle comparisons. Student verification and performance measurements remain pending.
+Planner tests now exercise input boundaries, infeasible instances, mutual exclusion, both budgets, objectives and all tie priorities, greedy counterexample, watchdog, real data and independent small-instance oracle comparisons. The student confirmed all requested optimizer and regression tests passed on December 6 (expected full suite: 191 cases; exact terminal count not separately supplied). Controlled performance measurements remain pending.
 
 ## 10. Falsification line
 
@@ -304,7 +319,7 @@ The current implementation produces and validates a reproducible standardized da
 
 Access status is historical snapshot evidence, not real-time clearance to hike. Unknown does not mean open. A Pessimistic time is a model or source-bound estimate, not a guarantee of completion within that time. Users must independently verify current conditions, permits, closures, transportation arrangements, and their own abilities.
 
-The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented and student-verified. Activity exertion scoring is implemented and student-verified. Core optimization is implemented; student verification, performance evaluation and interaction modes remain to be completed.
+The frozen pilot data pipeline and nationwide metadata acquisition script are implemented. Nationwide metadata retrieval, bounded hiking candidate acquisition, inspection, and normalization are implemented and accepted. The data pipeline is frozen for the demonstration. Core domain classes and loader are implemented and student-verified. Activity exertion scoring is implemented and student-verified. Core optimization is implemented and student-verified; controlled performance evaluation and interaction modes remain to be completed.
 
 ## 12. Outstanding decisions
 
@@ -314,10 +329,10 @@ The repository uses a unified raw/processed/reports layout and one set of proces
 
 - Domain classes, invariants, relationships, and indexing implemented and verified.
 - Activity exertion cost and unit rounding implemented and student-verified. Budget capacity conversion implemented; user interface pending.
-- Optimization objectives, eligibility, budgets and tie-breaking implemented. Transfer time is outside the initial additive model; user verification pending.
+- Optimization objectives, eligibility, budgets and tie-breaking implemented. Transfer time is outside the initial additive model; student verification complete.
 - Grouped DP, greedy and exhaustive comparison implemented; performance evidence pending.
 - TBD: three interaction modes and interface implementation.
-- Algorithm falsification and discriminating tests defined; performance results and full-suite verification pending.
+- Algorithm falsification and discriminating tests defined; student regression verification complete; controlled performance results pending.
 
 See `AI_LOG.md` for the chronology of design decisions and model assistance; this specification defines the system contract rather than duplicating that chronology.
 
