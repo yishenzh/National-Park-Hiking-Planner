@@ -274,7 +274,17 @@ Enumerate all group choices (skip or one activity) using iterative depth-first s
 
 ### 7.4 Evaluation plan
 
-Validate DP against exhaustive search and an independently coded binary-subset oracle for fixed-seed small cases. Include discriminating tests for greedy suboptimality, strict tie ordering, input-order independence, group exclusion, separate resource bounds and watchdog timeout. Evaluate runtime with reproducible sizes and budgets, recording watchdog timeouts separately. Actual controlled benchmark results and complexity-budget evidence remain pending.
+Validate DP against exhaustive search and an independently coded binary-subset oracle for fixed-seed small cases. Include discriminating tests for greedy suboptimality, strict tie ordering, input-order independence, group exclusion, separate resource bounds and watchdog timeout. Evaluate runtime with reproducible sizes and budgets, recording watchdog timeouts separately. The benchmark harness (`scripts/benchmark.py`) implements three controlled experiments:
+
+| Experiment | Input and controlled variables |
+|---|---|
+| A — candidate count | Nested synthetic singleton-group inputs of 8, 12, 16, 20, 24 and 28 activities; seed 507; Count, Average, fixed 1440 minutes and 100 points. Broad budgets expose exhaustive-search growth. |
+| B — capacities | Same 18 synthetic activities; Count, Average; time sweep 120/240/480/720 minutes at 18 points, and exertion sweep 4/8/16/32 points at 360 minutes. |
+| C — real parks and objectives | Yellowstone, Yosemite, Mount Rainier, Zion and Great Smoky Mountains; both objectives, Average, 360 minutes and 10 points. |
+
+Synthetic distances are quarter-mile multiples from 0.5 to 2 miles, time costs 30 or 60 minutes, and difficulty categories sampled from a fixed seed. Synthetic values are computational fixtures, not hiking recommendations. There are 24 cases, three algorithms and five repetitions by default (360 trials). Runtime measures the public recommend() call, including candidate preparation and construction of the plan but excluding database load, synthetic generation, printing, verification and file writing. The algorithm order rotates deterministically between repetitions. Each completed plan is checked for feasibility and repeatability; completed exhaustive results must match DP, and greedy must not outrank DP. Report input sizes before and after filtering, both capacities, selected IDs, solution quality, raw trial times and completion counts. A completed-runtime median uses only completed trials; timeout counts and timeout elapsed medians are reported separately. A fully timed-out case has no completed runtime or solution. Default output is the ignored `data/reports/benchmark/` directory, containing trials.csv, summary.csv and metadata.json. The metadata records seed, platform, Python version and hashes of the committed datasets when used. Checkpoint CSVs after each completed case. The five-second watchdog remains configurable. This is an end-to-end solver-call benchmark, not a measurement of DP kernel alone.
+
+The harness has nine new fast test cases; actual controlled benchmark results and complexity-budget evidence remain pending.
 
 ### 7.5 Real-data acceptance example
 

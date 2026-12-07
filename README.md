@@ -121,3 +121,16 @@ for objective in ("count", "distance"):
 ```
 
 Time is in minutes (0–1440) and exertion in points (nonnegative). The default exact grouped DP supports count and distance, with deterministic five-level ties. Use `algorithm="greedy"` for the heuristic baseline or `algorithm="brute_force"` for small exact reference cases. The exhaustive solver has a cooperative five-second watchdog, adjustable with `timeout_seconds`; catch TimeoutError for unfinished searches. Unknown access is not confirmed open. Results are independent activities, not an ordered itinerary; inter-trailhead travel is not included. Run `python3 -m pytest tests/test_optimizer.py -v` and the full suite to verify.
+
+
+## Algorithm benchmark
+
+Run the repeatable three-experiment benchmark from the repository root:
+
+```bash
+python3 -m pytest tests/test_benchmark.py -v
+python3 -m pytest -q
+python3 -m scripts.benchmark
+```
+
+By default it runs 24 cases, all three algorithms, five repetitions and a five-second exhaustive-search watchdog. Experiment A varies nested synthetic candidate count; B varies time and exertion separately; C compares both objectives across the five pilot parks. To run only one experiment use `--experiment A`, `B`, or `C`. For a quick smoke run use `--repeats 1 --timeout 0.1 --output-dir data/reports/benchmark_smoke`; this is not the formal measurement. Formal results are checkpointed in ignored `data/reports/benchmark/{trials.csv,summary.csv,metadata.json}`. A timeout is reported separately from a completed runtime; an entirely timed-out case has a blank completed-runtime median and no claimed exact solution. The timed scope includes the recommendation call's candidate preparation and plan construction, but not database loading, output or validation. See SPEC.md for the experiment matrix.
