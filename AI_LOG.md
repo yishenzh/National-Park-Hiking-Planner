@@ -518,3 +518,23 @@ The database counts above were directly checked against committed JSON. The impl
 **What I kept, changed, and why:** I approved the overall comparison design; the precise synthetic distribution, seed 507, size and capacity grids, five pilot parks, rotation of algorithm order and output layout are AI implementation choices for review. The timed scope includes recommendation preparation and result construction. No optimization or frozen data code was changed. Formal experiment output stays local under data/reports, consistent with the accepted ignore policy.
 
 **Verification:** All prior optimizer tests were reported passing; the expected previous suite count was 191. The nine new benchmark tests and actual experiments have not yet been run in my environment. The expected full suite count is 200; do not interpret it as an observed result. Actual performance conclusions await the generated reports.
+
+## Session 6 — 2026-12-08
+
+**AI tool:** ChatGPT
+
+### Request
+
+I returned to the project and asked whether SPEC.md had become too long. I clarified that AI_LOG.md is a record of AI-assisted conversations and decisions, not a technical appendix. I accepted the proposed cleanup of the specification.
+
+### AI assistance
+
+ChatGPT inspected the existing specification, condensed repeated historical and operational detail, retained the data schemas, normalization rules, cost model, optimization contract, complexity analysis, key counterexamples and falsification conditions, and summarized the December 6 benchmark terminal output. It removed stale TBD statements where the corresponding behavior was already implemented. The interface and final verification remain explicitly pending.
+
+### What I kept, changed, and why
+
+I agreed to keep SPEC.md focused on the final system contract and evidence rather than its development chronology. Existing AI log entries remain unchanged; technical details already documented in README and the source code are not duplicated in the log. No code, frozen dataset, or agreed planning behavior is changed by the editorial cleanup.
+
+### Verification
+
+The benchmark terminal output supplied on December 6 reports 24 cases, 360 trials, 350 completions and 10 exhaustive timeouts; all completed exhaustive runs match DP. The benchmark CSV and metadata and the latest full pytest terminal count have not yet been supplied. The specification records those limitations rather than claiming final verification. The student has not yet reviewed this condensed version.
