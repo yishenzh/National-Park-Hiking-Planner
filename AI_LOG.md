@@ -588,3 +588,13 @@ The approved design is documented but not implemented or tested. No changes to t
 **What I kept, changed, and why:** I accepted the proposed planning workflow and three algorithm choices. The existing optimizer contract and timeout behavior are retained; the interface now has an approved high-level design for all three modes.
 
 **Verification:** The interface design is recorded in SPEC.md. No CLI implementation or additional test results are claimed yet.
+
+### Follow-up implementation: command-line interface
+
+**Request:** After approving all three interaction modes and the planning workflow, I agreed to proceed with CLI implementation.
+
+**AI assistance:** ChatGPT added `main.py`, `planner/cli.py` and `tests/test_cli.py`, reusing the existing database and all three solvers without changing the optimizer or frozen data. It added usage instructions and updated the specification.
+
+**What I kept, changed, and why:** The approved menus and step-by-step planning workflow are retained. The AI chose alphabetical display, case-insensitive substring name searches, exact state tokens, case-normalized park codes and exact trail IDs, optional AND-combined inclusive filters using unrounded duration in the selected mode, retry/cancel behavior, and blank-to-select-DP. The CLI reports rounded and raw costs separately, source URLs, unknown-access warnings, elapsed recommendation time and exhaustive timeouts. These detailed interaction choices are implementation decisions for my review; they do not change the algorithm contract.
+
+**Verification:** ChatGPT ran the offline CLI on the committed 63-code, 439-activity snapshot and reproduced the earlier Yellowstone Count DP result (5 hikes, 7.9 miles, 360 budgeted minutes and 9 points). The Distance exhaustive smoke run also reproduced 2 hikes, 10 miles, 240 budgeted minutes and 10 points. All 22 new CLI tests passed. In the AI environment (Python 3.12, pytest 9.2), 222 tests were collected and 221 passed with one frozen-pilot replay test deliberately deselected because the entire raw snapshot tree was not materialized. A third-party pytest plugin emitted a deprecation warning. This is not a full clean-checkout replay or a student-reported final test result; I still need to run the full suite and manually review the interface.

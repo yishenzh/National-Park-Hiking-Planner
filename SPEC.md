@@ -2,7 +2,7 @@
 
 **Course:** SI 507, Fall 2026  
 **Last updated:** 2026-12-18  
-**Status:** Data pipeline and recommendation engine implemented and student-verified. Benchmark run completed; final test count, report files, interface and clean-checkout verification pending.
+**Status:** Data pipeline and recommendation engine implemented and student-verified; benchmark run completed. CLI implemented and tested in the AI environment. Student full-suite and clean-checkout verification, benchmark report review and formal latency-budget verification remain pending.
 
 ## 1. Purpose and scope
 
@@ -163,7 +163,7 @@ Enumerate all group choices (skip or one activity) using iterative depth-first s
 
 ## 6. User interaction modes
 
-The approved interface is an interactive command-line application with three distinct modes and an exit option. The recommendation API is implemented; the CLI itself is not yet implemented.
+Run `python3 main.py` from the repository root. The interactive English CLI loads the committed database once and offers the three approved modes and an exit option, without network access. Unrecognized choices, IDs and invalid numeric input are retried; enter `back` at action inputs to cancel. EOF or keyboard interrupt exits cleanly. See README for a sample run.
 
 ### 6.1 Explore National Parks
 
@@ -177,7 +177,7 @@ The approved interface is an interactive command-line application with three dis
 0. Back to main menu
 ```
 
-Explore the park catalog independently of trail coverage. Keep parks without collected activities visible, and distinguish missing trail data from actual absence of hikes.
+List parks alphabetically with official name, code, states and collected-trail count; parks without collected activities remain visible. Name search uses case-insensitive substrings; state search matches a complete two-letter token in the comma-separated abbreviations, including multi-state parks. Details are looked up by park code and display description, official URL and snapshot coverage. A missing record is not evidence of no hiking opportunities.
 
 ### 6.2 Browse Hiking Trails
 
@@ -193,19 +193,19 @@ Select a park by its park code, then use:
 0. Back to main menu
 ```
 
-Filtering supports difficulty, maximum distance, maximum hiking time and access status. This mode browses individual activities; it does not optimize combinations. Detailed filter semantics, search behavior and displayed fields remain to be finalized.
+List individual activities alphabetically, including closed and unknown-access records, with ID, complete mileage, difficulty, both durations and access status. Name search is a case-insensitive substring; details are looked up by trail ID within the selected park and include provenance URLs, route type, duration source, modeled/budgeted costs, optional elevation, region, trailhead and access notes. Optional filters combine with AND: exact difficulty and access categories, inclusive maximum complete mileage and maximum unrounded modeled duration in the selected duration mode. Blank skips a filter; zero is a valid bound. This mode does not optimize combinations.
 
 ### 6.3 Plan a Hike
 
-Prompt for the park code, available time in minutes, exertion budget in points, duration mode (Average or Pessimistic), objective (maximize trail count or total distance), and algorithm (Dynamic programming, Greedy or Brute force), in that order. DP is recommended; all three algorithms are available for comparison under the common Section 4 contract.
+Prompt for the park code, available time in minutes, exertion budget in points, duration mode (Average or Pessimistic), objective (maximize trail count or total distance), and algorithm (Dynamic programming, Greedy or Brute force), in that order. DP is recommended and selected when the algorithm prompt is left blank; all three algorithms are available under the common Section 4 contract.
 
-Display the selected activities, total distance, time, exertion, runtime and applicable access-status warnings. Identify greedy as approximate and report exhaustive timeout without claiming an exact result. Distinguish a park with no collected activities from one with activities but no fitting plan. Unknown access must not be displayed as confirmed open.
+Display the selected activities with their source URLs and access status, total distance, modeled and rounded budgeted time, raw and rounded budgeted exertion, and elapsed recommendation-call runtime. Identify greedy as approximate and report exhaustive timeout without claiming an exact result. Distinguish a park with no collected activities from one with activities but no fitting plan. Unknown access must not be displayed as confirmed open.
 
 ## 7. Evaluation and benchmark evidence
 
 ### 7.1 Correctness
 
-The pytest suite tests normalization and replay of the archived pilot, domain invariants, data loading, cost boundaries, objectives, group exclusion, strict tie ordering, order independence, infeasible inputs and watchdog behavior. The solver tests compare DP and completed exhaustive search against an independently coded binary-subset oracle over 120 fixed-seed small cases. The greedy counterexample in Section 5 and the five-level tie tests distinguish plausible incorrect implementations. The student confirmed 145 passing tests before the optimizer and all requested optimizer tests passing subsequently. The exact latest pytest count (expected 200 after benchmark tests) is not yet confirmed.
+The pytest suite tests normalization and replay of the archived pilot, domain invariants, data loading, cost boundaries, objectives, group exclusion, strict tie ordering, order independence, infeasible inputs and watchdog behavior. The solver tests compare DP and completed exhaustive search against an independently coded binary-subset oracle over 120 fixed-seed small cases. The greedy counterexample in Section 5 and the five-level tie tests distinguish plausible incorrect implementations. The student confirmed 145 passing tests before the optimizer and all requested optimizer tests passing subsequently. On December 18, the AI environment collected 222 tests, including 22 new CLI tests covering all modes, filters, input validation, default/alternative algorithm dispatch, access warnings, cancellation, timeout, and a real offline entry-point run. All 22 CLI tests passed. The broader run passed 221 tests with the full frozen-pilot replay test deselected because the complete raw snapshot tree was not materialized. The student's final full-suite result is still pending.
 
 ### 7.2 Controlled comparison
 

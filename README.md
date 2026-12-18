@@ -9,7 +9,26 @@ Run commands from the repository root using Python 3.10 or later.
 python3 -m pip install -r requirements.txt
 ```
 
-A virtual environment is optional. For initial national park API acquisition, obtain an API key at https://www.nps.gov/subjects/developer/get-started.htm and set `NPS_API_KEY` in the environment or in a local, ignored `.env` file. Never commit the key. Saved data can be inspected and processed offline.
+A virtual environment is optional. For initial national park API acquisition, obtain an API key at https://www.nps.gov/subjects/developer/get-started.htm and set `NPS_API_KEY` in the environment or in a local, ignored `.env` file. Never commit the key. Saved data can be inspected and processed offline. The committed processed database is sufficient for the CLI; a key or data reacquisition is not needed to run it.
+
+## Run the interactive planner
+
+```bash
+python3 main.py
+```
+
+The main menu offers **Explore National Parks**, **Browse Hiking Trails**, and **Plan a Hike**. Explore can list all park codes, search by name or state abbreviation, or show details and collected-trail counts. Browse takes a park code and lets you list, search, filter or inspect individual activities; filters can be left blank and combine with AND. Time filtering uses the selected modeled duration, before budget rounding. Closed activities can be browsed but not recommended.
+
+Example planning session: select `3`, enter `yell`, `360` minutes, `10` relative exertion points, then `1` (Average), `1` (maximize count), and `1` (DP, also the default). The frozen dataset recommends five activities totaling 7.9 miles, consuming 360 budgeted minutes and 9 budgeted points. Results distinguish modeled from budgeted costs, include source links and runtime, and warn about unknown access. Select greedy or brute force for comparison; a five-second exhaustive watchdog reports a timeout rather than an unfinished exact result.
+
+Use `0` to return from a submenu or exit the main menu, and `back` at action-input prompts to cancel. The catalog includes parks without collected trail records. Data are historical and incomplete; verify current trail conditions independently. No additional dependencies are required for the console itself.
+
+```bash
+python3 -m pytest tests/test_cli.py -q
+python3 -m pytest -q
+```
+
+The AI environment passed all 22 new CLI cases and 221 tests in the broader suite, excluding the full pilot replay because the entire raw snapshot tree was not materialized. Run the full suite from a complete checkout to verify the final project.
 
 ## Data organization
 
@@ -49,7 +68,7 @@ python3 -m pytest -q
 - `preprocess_data` uses the local national catalog and saved hiking sources by default; the national normalization rules and sample review have been accepted, but the dataset is not exhaustive. `--pilot` reads the archived pilot catalog and writes to `data/pilot/verification/`, not the frozen reference or national outputs. A regression test compares the full replay to the frozen 198 activities, allowing only the changed source path prefix.
 - `scripts/config.py` centralizes paths; `scripts/download_utils.py` provides atomic file writes and raw snapshot/manifest management.
 
-No automatic refresh, navigation graph, live access checking, or recommendation algorithm is implemented. Nationwide acquisition, offline inspection, and normalization have been accepted and frozen for the course demonstration. Further per-park extraction is outside the current scope unless a material correctness issue is found. See SPEC.md for rules and limitations.
+No automatic refresh, navigation graph or live access checking is implemented. Recommendation and console usage are documented above and below. Nationwide acquisition, offline inspection, and normalization have been accepted and frozen for the course demonstration. Further per-park extraction is outside the current scope unless a material correctness issue is found. See SPEC.md for rules and limitations.
 
 ### Existing local files
 
@@ -101,7 +120,7 @@ trail = park.get_eligible_trails()[0]
 print(trail.name, trail.get_time_slots("average"))
 ```
 
-Run `python3 -m pytest -q` from the repository root. The domain layer has been implemented and student-verified on December 6 (131 passing tests; manual loading returned 63 parks, 439 activities, 430 eligible activities, and 56 Yellowstone activities). Relative exertion scoring is implemented and student-verified on December 6 (145 passing tests and ten Acadia activities checked manually). The three optimization algorithms are implemented and student-verified on December 6. The student confirmed all requested tests passed and checked six Yellowstone recommendations; DP and completed exhaustive search matched under both objectives. Controlled performance evaluation and user interface are pending.
+Run `python3 -m pytest -q` from the repository root. The domain layer has been implemented and student-verified on December 6 (131 passing tests; manual loading returned 63 parks, 439 activities, 430 eligible activities, and 56 Yellowstone activities). Relative exertion scoring is implemented and student-verified on December 6 (145 passing tests and ten Acadia activities checked manually). The three optimization algorithms are implemented and student-verified on December 6. The student confirmed all requested tests passed and checked six Yellowstone recommendations; DP and completed exhaustive search matched under both objectives. The December 6 controlled benchmark has been completed (see SPEC.md); the December 18 CLI is implemented and has passed the AI-environment tests described above. Final student verification is pending.
 
 ### Relative exertion cost
 
