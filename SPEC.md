@@ -1,7 +1,7 @@
 # National Park Hiking Trail Planner — System Specification
 
 **Course:** SI 507, Fall 2026  
-**Last updated:** 2026-12-08  
+**Last updated:** 2026-12-18  
 **Status:** Data pipeline and recommendation engine implemented and student-verified. Benchmark run completed; final test count, report files, interface and clean-checkout verification pending.
 
 ## 1. Purpose and scope
@@ -163,7 +163,41 @@ Enumerate all group choices (skip or one activity) using iterative depth-first s
 
 ## 6. User interaction modes
 
-The recommendation API is implemented. A running interface with at least three distinct interaction modes is still to be implemented. The proposed modes are park exploration, trail browsing and budget-constrained planning; final inputs, outputs, filters, and navigation will be specified when approved. The planning mode must exercise grouped DP. An empty database entry must be distinguishable from a park with activities but no fitting plan. Unknown access must not be displayed as confirmed open.
+The approved interface is an interactive command-line application with three distinct modes and an exit option. The recommendation API is implemented; the CLI itself is not yet implemented.
+
+### 6.1 Explore National Parks
+
+```text
+=== Explore National Parks ===
+
+1. List all national parks
+2. Search parks by name
+3. Search parks by state
+4. View park details
+0. Back to main menu
+```
+
+Explore the park catalog independently of trail coverage. Keep parks without collected activities visible, and distinguish missing trail data from actual absence of hikes.
+
+### 6.2 Browse Hiking Trails
+
+Select a park by its park code, then use:
+
+```text
+=== Browse Hiking Trails ===
+
+1. List all trails
+2. Search trails by name
+3. Filter trails
+4. View trail details
+0. Back to main menu
+```
+
+Filtering supports difficulty, maximum distance, maximum hiking time and access status. This mode browses individual activities; it does not optimize combinations. Detailed filter semantics, search behavior and displayed fields remain to be finalized.
+
+### 6.3 Plan a Hike
+
+This mode will accept the planning inputs in Section 1 and exercise grouped DP under the Section 4 contract. Its exact prompts and result presentation remain to be approved. Distinguish a park with no collected activities from one with activities but no fitting plan. Unknown access must not be displayed as confirmed open.
 
 ## 7. Evaluation and benchmark evidence
 
