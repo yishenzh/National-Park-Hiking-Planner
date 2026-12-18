@@ -538,3 +538,43 @@ I agreed to keep SPEC.md focused on the final system contract and evidence rathe
 ### Verification
 
 The benchmark terminal output supplied on December 6 reports 24 cases, 360 trials, 350 completions and 10 exhaustive timeouts; all completed exhaustive runs match DP. The benchmark CSV and metadata and the latest full pytest terminal count have not yet been supplied. The specification records those limitations rather than claiming final verification. The student has not yet reviewed this condensed version.
+
+## Session 7 — 2026-12-09
+
+**AI tool:** ChatGPT
+
+### Request
+
+I chose an interactive command-line interface instead of a graphical interface and agreed on three user-facing modes: exploring national parks, browsing trails in a selected park, and planning a hike. I requested that their details be discussed before implementation.
+
+### AI assistance
+
+ChatGPT proposed an initial park-exploration submenu and discussed possible search and navigation behavior.
+
+### What I kept, changed, and why
+
+I chose the CLI and accepted the three-mode division of responsibilities. Detailed menu behavior was left for later discussion rather than treated as approved requirements.
+
+### Verification
+
+This was a design discussion; no CLI code or tests were implemented.
+
+## Session 8 — 2026-12-18
+
+**AI tool:** ChatGPT
+
+### Request
+
+I returned to finish the project, explicitly approved the Explore National Parks menu, then approved the proposed Browse Hiking Trails menu and asked that AI_LOG.md and SPEC.md be updated.
+
+### AI assistance
+
+ChatGPT proposed park listing, name and state search, and park details for Explore. For Browse, it proposed selecting a park code before listing, searching, filtering or viewing individual trails, with filters for difficulty, maximum distance, maximum hiking time and access status. It updated the specification to record the approved menu structure and separate browsing from combination optimization.
+
+### What I kept, changed, and why
+
+I accepted both proposed menus, each with an option to return to the main menu. I kept individual-trail browsing separate from Plan a Hike, where the existing optimization engine will be used. Detailed search and filter semantics, output fields and the planning interaction are not yet finalized.
+
+### Verification
+
+The approved design is documented but not implemented or tested. No changes to the data pipeline or optimization engine are made by this documentation update.
