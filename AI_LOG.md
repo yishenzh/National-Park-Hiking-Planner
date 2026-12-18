@@ -578,3 +578,13 @@ I accepted both proposed menus, each with an option to return to the main menu. 
 ### Verification
 
 The approved design is documented but not implemented or tested. No changes to the data pipeline or optimization engine are made by this documentation update.
+
+### Follow-up discussion: planning interface
+
+**Request:** I approved the proposed step-by-step Plan a Hike interaction.
+
+**AI assistance:** ChatGPT proposed prompting for park code, available minutes, exertion budget, duration mode, optimization objective and algorithm, then displaying the selected hikes, aggregate costs, runtime and access warnings. It recommended DP while exposing greedy and brute force for algorithm comparison.
+
+**What I kept, changed, and why:** I accepted the proposed planning workflow and three algorithm choices. The existing optimizer contract and timeout behavior are retained; the interface now has an approved high-level design for all three modes.
+
+**Verification:** The interface design is recorded in SPEC.md. No CLI implementation or additional test results are claimed yet.
