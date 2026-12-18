@@ -197,7 +197,9 @@ Filtering supports difficulty, maximum distance, maximum hiking time and access 
 
 ### 6.3 Plan a Hike
 
-This mode will accept the planning inputs in Section 1 and exercise grouped DP under the Section 4 contract. Its exact prompts and result presentation remain to be approved. Distinguish a park with no collected activities from one with activities but no fitting plan. Unknown access must not be displayed as confirmed open.
+Prompt for the park code, available time in minutes, exertion budget in points, duration mode (Average or Pessimistic), objective (maximize trail count or total distance), and algorithm (Dynamic programming, Greedy or Brute force), in that order. DP is recommended; all three algorithms are available for comparison under the common Section 4 contract.
+
+Display the selected activities, total distance, time, exertion, runtime and applicable access-status warnings. Identify greedy as approximate and report exhaustive timeout without claiming an exact result. Distinguish a park with no collected activities from one with activities but no fitting plan. Unknown access must not be displayed as confirmed open.
 
 ## 7. Evaluation and benchmark evidence
 
