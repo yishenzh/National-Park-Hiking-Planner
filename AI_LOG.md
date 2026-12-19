@@ -618,3 +618,13 @@ I accepted a workload-specific one-second budget for DP, excluding database load
 ### Verification
 
 I reported the full previous 222-test suite passing and tried Zion. ChatGPT's new latency experiment passed with 0/2,208 violations, median 0.133 ms and maximum 142.297 ms; the slowest case was Yosemite, Average, Count, 1,440 minutes, 100 exertion points. The expanded suite collected 229 tests, with 228 passing and the full raw-pilot replay deselected in the AI environment. I still need to run the expanded tests and latency verification in my own clean checkout.
+
+### Follow-up verification and final documentation
+
+**Request:** I supplied my local DP budget terminal output and confirmed that the expanded full pytest suite passed (229 tests). We moved from code development to final documentation and clean-checkout acceptance.
+
+**AI assistance:** ChatGPT compared the local result with the accepted one-second workload, recorded the two environments' observed timings separately, reorganized SPEC.md into four main sections (system claims, data contract, DS&A decision, falsification line), and simplified README.md into a fresh-checkout quick start, usage, benchmark reproduction and optional data acquisition/replay instructions. Existing log entries were retained.
+
+**What I kept, changed, and why:** The accepted data, cost model, algorithms, interface, and concrete benchmark inputs stay unchanged. The shorter documentation makes the system contract, falsification condition, and exact commands easier to review. Historical results remain here, with current verified results highlighted in the final specification.
+
+**Verification:** My local latency run passed 736 cases and 2,208 trials with zero violations; median 0.255 ms and maximum 209.910 ms (Yosemite, Average, Distance, 1,440 minutes, 100 points). I confirmed 229 tests passing. The detailed local machine metadata and final clean-checkout result are not yet supplied; no universal speed guarantee or clean-checkout acceptance is claimed.
