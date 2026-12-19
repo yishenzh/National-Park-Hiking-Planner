@@ -628,3 +628,9 @@ I reported the full previous 222-test suite passing and tried Zion. ChatGPT's ne
 **What I kept, changed, and why:** The accepted data, cost model, algorithms, interface, and concrete benchmark inputs stay unchanged. The shorter documentation makes the system contract, falsification condition, and exact commands easier to review. Historical results remain here, with current verified results highlighted in the final specification.
 
 **Verification:** My local latency run passed 736 cases and 2,208 trials with zero violations; median 0.255 ms and maximum 209.910 ms (Yosemite, Average, Distance, 1,440 minutes, 100 points). I confirmed 229 tests passing. The detailed local machine metadata and final clean-checkout result are not yet supplied; no universal speed guarantee or clean-checkout acceptance is claimed.
+
+### Final clean-checkout acceptance
+
+**Request and verification:** I followed the fresh-clone quick start in a new directory and confirmed that the acceptance checks passed, including loading the committed data, the full 229-test suite and CLI startup.
+
+**AI assistance and decision:** ChatGPT updated the final acceptance status in SPEC.md and README.md. We retained the frozen implementation, test suite and input data without further changes. The fresh-clone result is student-reported; this final follow-up changes documentation only.

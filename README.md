@@ -16,7 +16,7 @@ python3 -m pytest -q
 python3 main.py
 ```
 
-If already inside a checkout, skip the clone and cd commands. The student verified **229 passing tests** on December 19, 2026. The committed `data/processed/parks.json` and `data/processed/trails.json` are ready to use. **No API key, network access after checkout and dependency installation, or data download is needed for ordinary use or tests.**
+If already inside a checkout, skip the clone and cd commands. The student reported **229 passing tests** and successful CLI startup from a fresh clone on December 19, 2026. The committed `data/processed/parks.json` and `data/processed/trails.json` are ready to use. **No API key, network access after checkout and dependency installation, or data download is needed for ordinary use or tests.**
 
 Optional database-loading check:
 

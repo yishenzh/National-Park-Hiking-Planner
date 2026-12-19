@@ -2,7 +2,7 @@
 
 **Course:** SI 507, Fall 2026  
 **Last updated:** 2026-12-19  
-**Status:** Implementation frozen; student confirmed 229 passing tests and the one-second DP latency budget on December 19, 2026. Final clean-checkout verification remains pending.
+**Status:** Implementation frozen; student confirmed 229 passing tests and the one-second DP latency budget on December 19, 2026. The student also confirmed a successful fresh-clone verification.
 
 ## 1. System Claims
 
@@ -246,7 +246,7 @@ python3 -m pytest tests/test_optimizer.py::test_dp_matches_exhaustive_and_indepe
 
 The greedy counterexample in Section 3.3 and explicit tie-break tests catch plausible implementations that return feasible but suboptimal plans or rank equal-value selections incorrectly. The 22 CLI tests cover the three modes, filters, validation, solver dispatch, warnings, cancellation, timeout and the actual entry point. Seven additional performance-harness tests check the frozen workload, data fingerprints, budget boundaries, incomplete runs and report/exit behavior. Wall-clock latency is measured separately in Section 3.5, not asserted in the ordinary unit suite.
 
-**Final student test result:** 229 passed on December 19, 2026, including the complete frozen-pilot replay. The AI test environment independently passed 228 tests with that one full-pilot test deliberately deselected because it did not contain the entire raw snapshot tree. Clean-checkout verification is still pending.
+**Final student test result:** 229 passed on December 19, 2026, including the complete frozen-pilot replay. The AI test environment independently passed 228 tests with that one full-pilot test deliberately deselected because it did not contain the entire raw snapshot tree. The student subsequently confirmed the fresh-clone verification: dependency installation, data loading, all 229 tests, and CLI startup succeeded. The final follow-up changed only documentation.
 
 ### 4.2 Other checkable contract failures
 
