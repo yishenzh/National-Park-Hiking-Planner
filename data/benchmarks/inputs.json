@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "dataset_sha256_lf": {
+    "parks.json": "89a23fe6304d7e0fb0a5e5e0e92b4fc680b555fbd9d0373b0e4d654b819930b5",
+    "trails.json": "75d92a213d1b5f346fe88b6df6932fd4f10c5373239bb622813d1437df8d417c"
+  },
+  "dataset_scope": {
+    "park_codes": 63,
+    "activities": 439,
+    "park_codes_with_activities": [
+      "acad",
+      "arch",
+      "bibe",
+      "blca",
+      "brca",
+      "cany",
+      "chis",
+      "dena",
+      "deva",
+      "grba",
+      "grsm",
+      "gumo",
+      "jotr",
+      "katm",
+      "lacl",
+      "lavo",
+      "maca",
+      "mora",
+      "shen",
+      "voya",
+      "yell",
+      "yose",
+      "zion"
+    ]
+  },
+  "comparison": {
+    "seed": 507,
+    "repeats": 5,
+    "timeout_seconds": 5.0,
+    "synthetic_trails": [
+      {
+        "trail_id": "s000",
+        "distance_miles": 1.25,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "unknown"
+      },
+      {
+        "trail_id": "s001",
+        "distance_miles": 1.75,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "unknown"
+      },
+      {
+        "trail_id": "s002",
+        "distance_miles": 1.0,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "hard"
+      },
+      {
+        "trail_id": "s003",
+        "distance_miles": 2.0,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "easy"
+      },
+      {
+        "trail_id": "s004",
+        "distance_miles": 1.25,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "easy"
+      },
+      {
+        "trail_id": "s005",
+        "distance_miles": 0.75,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "unknown"
+      },
+      {
+        "trail_id": "s006",
+        "distance_miles": 2.0,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "unknown"
+      },
+      {
+        "trail_id": "s007",
+        "distance_miles": 1.75,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "hard"
+      },
+      {
+        "trail_id": "s008",
+        "distance_miles": 1.75,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "unknown"
+      },
+      {
+        "trail_id": "s009",
+        "distance_miles": 1.5,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "hard"
+      },
+      {
+        "trail_id": "s010",
+        "distance_miles": 2.0,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "normal"
+      },
+      {
+        "trail_id": "s011",
+        "distance_miles": 0.5,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "easy"
+      },
+      {
+        "trail_id": "s012",
+        "distance_miles": 1.75,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "easy"
+      },
+      {
+        "trail_id": "s013",
+        "distance_miles": 1.75,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "normal"
+      },
+      {
+        "trail_id": "s014",
+        "distance_miles": 0.5,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "easy"
+      },
+      {
+        "trail_id": "s015",
+        "distance_miles": 1.0,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "unknown"
+      },
+      {
+        "trail_id": "s016",
+        "distance_miles": 1.75,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "normal"
+      },
+      {
+        "trail_id": "s017",
+        "distance_miles": 1.5,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "hard"
+      },
+      {
+        "trail_id": "s018",
+        "distance_miles": 0.5,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "easy"
+      },
+      {
+        "trail_id": "s019",
+        "distance_miles": 0.5,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "normal"
+      },
+      {
+        "trail_id": "s020",
+        "distance_miles": 2.0,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "unknown"
+      },
+      {
+        "trail_id": "s021",
+        "distance_miles": 0.5,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "normal"
+      },
+      {
+        "trail_id": "s022",
+        "distance_miles": 2.0,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "easy"
+      },
+      {
+        "trail_id": "s023",
+        "distance_miles": 2.0,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "unknown"
+      },
+      {
+        "trail_id": "s024",
+        "distance_miles": 1.0,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "unknown"
+      },
+      {
+        "trail_id": "s025",
+        "distance_miles": 1.0,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "unknown"
+      },
+      {
+        "trail_id": "s026",
+        "distance_miles": 1.5,
+        "duration_average_min": 60,
+        "duration_pessimistic_min": 120,
+        "difficulty": "hard"
+      },
+      {
+        "trail_id": "s027",
+        "distance_miles": 1.75,
+        "duration_average_min": 30,
+        "duration_pessimistic_min": 60,
+        "difficulty": "unknown"
+      }
+    ],
+    "synthetic_defaults": {
+      "park_code": "synthetic",
+      "name_equals_trail_id": true,
+      "group_equals_trail_id": true,
+      "trail_type": "loop",
+      "access_status": "unknown",
+      "duration_source": "estimated"
+    },
+    "cases": [
+      {
+        "experiment": "A",
+        "name": "size_8",
+        "park_code": "synthetic",
+        "time_budget_min": 1440,
+        "exertion_budget_points": 100,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 8
+      },
+      {
+        "experiment": "A",
+        "name": "size_12",
+        "park_code": "synthetic",
+        "time_budget_min": 1440,
+        "exertion_budget_points": 100,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 12
+      },
+      {
+        "experiment": "A",
+        "name": "size_16",
+        "park_code": "synthetic",
+        "time_budget_min": 1440,
+        "exertion_budget_points": 100,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 16
+      },
+      {
+        "experiment": "A",
+        "name": "size_20",
+        "park_code": "synthetic",
+        "time_budget_min": 1440,
+        "exertion_budget_points": 100,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 20
+      },
+      {
+        "experiment": "A",
+        "name": "size_24",
+        "park_code": "synthetic",
+        "time_budget_min": 1440,
+        "exertion_budget_points": 100,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 24
+      },
+      {
+        "experiment": "A",
+        "name": "size_28",
+        "park_code": "synthetic",
+        "time_budget_min": 1440,
+        "exertion_budget_points": 100,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 28
+      },
+      {
+        "experiment": "B",
+        "name": "time_120",
+        "park_code": "synthetic",
+        "time_budget_min": 120,
+        "exertion_budget_points": 18,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 18
+      },
+      {
+        "experiment": "B",
+        "name": "time_240",
+        "park_code": "synthetic",
+        "time_budget_min": 240,
+        "exertion_budget_points": 18,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 18
+      },
+      {
+        "experiment": "B",
+        "name": "time_480",
+        "park_code": "synthetic",
+        "time_budget_min": 480,
+        "exertion_budget_points": 18,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 18
+      },
+      {
+        "experiment": "B",
+        "name": "time_720",
+        "park_code": "synthetic",
+        "time_budget_min": 720,
+        "exertion_budget_points": 18,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 18
+      },
+      {
+        "experiment": "B",
+        "name": "exertion_4",
+        "park_code": "synthetic",
+        "time_budget_min": 360,
+        "exertion_budget_points": 4,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 18
+      },
+      {
+        "experiment": "B",
+        "name": "exertion_8",
+        "park_code": "synthetic",
+        "time_budget_min": 360,
+        "exertion_budget_points": 8,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 18
+      },
+      {
+        "experiment": "B",
+        "name": "exertion_16",
+        "park_code": "synthetic",
+        "time_budget_min": 360,
+        "exertion_budget_points": 16,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 18
+      },
+      {
+        "experiment": "B",
+        "name": "exertion_32",
+        "park_code": "synthetic",
+        "time_budget_min": 360,
+        "exertion_budget_points": 32,
+        "objective": "count",
+        "duration_mode": "average",
+        "synthetic_prefix_size": 18
+      },
+      {
+        "experiment": "C",
+        "name": "yell_count",
+        "park_code": "yell",
+        "time_budget_min": 360,
+        "exertion_budget_points": 10,
+        "objective": "count",
+        "duration_mode": "average"
+      },
+      {
+        "experiment": "C",
+        "name": "yell_distance",
+        "park_code": "yell",
+        "time_budget_min": 360,
+        "exertion_budget_points": 10,
+        "objective": "distance",
+        "duration_mode": "average"
+      },
+      {
+        "experiment": "C",
+        "name": "yose_count",
+        "park_code": "yose",
+        "time_budget_min": 360,
+        "exertion_budget_points": 10,
+        "objective": "count",
+        "duration_mode": "average"
+      },
+      {
+        "experiment": "C",
+        "name": "yose_distance",
+        "park_code": "yose",
+        "time_budget_min": 360,
+        "exertion_budget_points": 10,
+        "objective": "distance",
+        "duration_mode": "average"
+      },
+      {
+        "experiment": "C",
+        "name": "mora_count",
+        "park_code": "mora",
+        "time_budget_min": 360,
+        "exertion_budget_points": 10,
+        "objective": "count",
+        "duration_mode": "average"
+      },
+      {
+        "experiment": "C",
+        "name": "mora_distance",
+        "park_code": "mora",
+        "time_budget_min": 360,
+        "exertion_budget_points": 10,
+        "objective": "distance",
+        "duration_mode": "average"
+      },
+      {
+        "experiment": "C",
+        "name": "zion_count",
+        "park_code": "zion",
+        "time_budget_min": 360,
+        "exertion_budget_points": 10,
+        "objective": "count",
+        "duration_mode": "average"
+      },
+      {
+        "experiment": "C",
+        "name": "zion_distance",
+        "park_code": "zion",
+        "time_budget_min": 360,
+        "exertion_budget_points": 10,
+        "objective": "distance",
+        "duration_mode": "average"
+      },
+      {
+        "experiment": "C",
+        "name": "grsm_count",
+        "park_code": "grsm",
+        "time_budget_min": 360,
+        "exertion_budget_points": 10,
+        "objective": "count",
+        "duration_mode": "average"
+      },
+      {
+        "experiment": "C",
+        "name": "grsm_distance",
+        "park_code": "grsm",
+        "time_budget_min": 360,
+        "exertion_budget_points": 10,
+        "objective": "distance",
+        "duration_mode": "average"
+      }
+    ]
+  },
+  "dp_budget": {
+    "limit_seconds": 1.0,
+    "repeats": 3,
+    "objectives": [
+      "count",
+      "distance"
+    ],
+    "duration_modes": [
+      "average",
+      "pessimistic"
+    ],
+    "resource_budgets": [
+      {
+        "time_budget_min": 120,
+        "exertion_budget_points": 4
+      },
+      {
+        "time_budget_min": 360,
+        "exertion_budget_points": 4
+      },
+      {
+        "time_budget_min": 360,
+        "exertion_budget_points": 10
+      },
+      {
+        "time_budget_min": 360,
+        "exertion_budget_points": 20
+      },
+      {
+        "time_budget_min": 720,
+        "exertion_budget_points": 10
+      },
+      {
+        "time_budget_min": 720,
+        "exertion_budget_points": 32
+      },
+      {
+        "time_budget_min": 1440,
+        "exertion_budget_points": 32
+      },
+      {
+        "time_budget_min": 1440,
+        "exertion_budget_points": 100
+      }
+    ]
+  }
+}

@@ -13,12 +13,13 @@ from statistics import median
 from time import perf_counter
 
 from planner import HikingPlanner, NationalPark, ParkDatabase, Trail
-from scripts.config import PROCESSED_DIR, REPORTS_DIR
+from scripts.config import DATA_DIR, PROCESSED_DIR, REPORTS_DIR
 
 
 ALGORITHMS = ("dp", "greedy", "brute_force")
 SEED = 507
 PARK_CODES = ("yell", "yose", "mora", "zion", "grsm")
+INPUTS_PATH = DATA_DIR / "benchmarks" / "inputs.json"
 
 
 @dataclass(frozen=True)
@@ -32,39 +33,76 @@ class Case:
     duration_mode: str = "average"
 
 
-def synthetic_park(size, seed=SEED):
-    """Nested deterministic singleton-group inputs, not actual hiking data."""
-    rng = random.Random(seed)
+def load_inputs():
+    """Read the versioned, concrete input fixture for formal experiments."""
+    inputs = json.loads(INPUTS_PATH.read_text(encoding="utf-8"))
+    if inputs["schema_version"] != 1:
+        raise ValueError("Unsupported benchmark input schema")
+    return inputs
+
+
+def sha256_lf(path):
+    """Fingerprint exact UTF-8 input bytes, normalizing checkout CRLF to LF."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def verify_snapshot(db, inputs):
+    """Reject accidental use of a different dataset in a formal experiment."""
+    for name, expected in inputs["dataset_sha256_lf"].items():
+        if sha256_lf(PROCESSED_DIR / name) != expected:
+            raise ValueError(f"Frozen benchmark dataset has changed: {name}")
+    scope = inputs["dataset_scope"]
+    parks = db.list_parks()
+    if (len(parks) != scope["park_codes"]
+            or sum(len(p.get_trails()) for p in parks) != scope["activities"]
+            or sorted(p.park_code for p in parks if p.get_trails())
+            != scope["park_codes_with_activities"]):
+        raise ValueError("Loaded benchmark dataset does not match frozen scope")
+
+
+def _synthetic_park(rows):
     park = NationalPark("synthetic", "Synthetic benchmark park", "", "",
                         "synthetic:benchmark")
-    for i in range(size):
-        trail_id = f"s{i:03d}"
-        distance = rng.randint(2, 8) / 4
-        minutes = rng.choice((30, 60))
-        difficulty = rng.choice(("easy", "normal", "hard", "unknown"))
+    for row in rows:
+        trail_id = row["trail_id"]
         park.add_trail(Trail(
-            trail_id, trail_id, park.park_code, trail_id, None, distance,
-            "loop", difficulty, minutes, minutes * 2, "estimated", None,
-            None, None, None, "unknown", None, None,
+            trail_id, trail_id, park.park_code, trail_id, None,
+            row["distance_miles"], "loop", row["difficulty"],
+            row["duration_average_min"], row["duration_pessimistic_min"],
+            "estimated", None, None, None, None, "unknown", None, None,
             ("synthetic:benchmark",), ({"file": "synthetic:benchmark"},), ()))
     return park
 
 
+def synthetic_park(size, seed=SEED):
+    """Generate small deterministic test inputs (formal runs use frozen rows)."""
+    rng = random.Random(seed)
+    rows = []
+    for i in range(size):
+        distance = rng.randint(2, 8) / 4
+        minutes = rng.choice((30, 60))
+        difficulty = rng.choice(("easy", "normal", "hard", "unknown"))
+        rows.append(dict(trail_id=f"s{i:03d}", distance_miles=distance,
+                         duration_average_min=minutes,
+                         duration_pessimistic_min=minutes * 2,
+                         difficulty=difficulty))
+    return _synthetic_park(rows)
+
+
 def make_cases(db, experiment="all"):
-    if experiment in ("all", "A"):
-        for n in (8, 12, 16, 20, 24, 28):
-            yield Case("A", f"size_{n}", synthetic_park(n), 1440, 100)
-    if experiment in ("all", "B"):
-        park = synthetic_park(18)
-        for minutes in (120, 240, 480, 720):
-            yield Case("B", f"time_{minutes}", park, minutes, 18)
-        for points in (4, 8, 16, 32):
-            yield Case("B", f"exertion_{points}", park, 360, points)
-    if experiment in ("all", "C"):
-        for code in PARK_CODES:
-            for objective in ("count", "distance"):
-                yield Case("C", f"{code}_{objective}", db.get_park(code),
-                           360, 10, objective)
+    """Reconstruct the original 24 comparison cases from frozen inputs."""
+    comparison = load_inputs()["comparison"]
+    for row in comparison["cases"]:
+        if experiment not in ("all", row["experiment"]):
+            continue
+        if row["park_code"] == "synthetic":
+            size = row["synthetic_prefix_size"]
+            park = _synthetic_park(comparison["synthetic_trails"][:size])
+        else:
+            park = db.get_park(row["park_code"])
+        yield Case(row["experiment"], row["name"], park,
+                   row["time_budget_min"], row["exertion_budget_points"],
+                   row["objective"], row["duration_mode"])
 
 
 def rank(plan, objective):
@@ -181,20 +219,24 @@ def write_csv(path, rows):
 
 
 def main(argv=None):
+    inputs = load_inputs()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--experiment", choices=("all", "A", "B", "C"), default="all")
-    parser.add_argument("--repeats", type=int, default=5)
-    parser.add_argument("--timeout", type=float, default=5.0)
+    parser.add_argument("--repeats", type=int, default=inputs["comparison"]["repeats"])
+    parser.add_argument("--timeout", type=float, default=inputs["comparison"]["timeout_seconds"])
     parser.add_argument("--output-dir", type=Path, default=REPORTS_DIR / "benchmark")
     args = parser.parse_args(argv)
     if args.repeats < 1 or not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--repeats and --timeout must be positive")
 
     db = ParkDatabase.load() if args.experiment in ("all", "C") else None
+    if db is not None:
+        verify_snapshot(db, inputs)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     raw, summary = [], []
     metadata = dict(seed=SEED, repeats=args.repeats, timeout_seconds=args.timeout,
-                    experiment=args.experiment, python=platform.python_version(),
+                    experiment=args.experiment, input_sha256_lf=sha256_lf(INPUTS_PATH),
+                    python=platform.python_version(),
                     platform=platform.platform(),
                     timed_scope="HikingPlanner.recommend including candidate preparation and plan construction")
     if db is not None:

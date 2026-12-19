@@ -28,7 +28,7 @@ python3 -m pytest tests/test_cli.py -q
 python3 -m pytest -q
 ```
 
-The AI environment passed all 22 new CLI cases and 221 tests in the broader suite, excluding the full pilot replay because the entire raw snapshot tree was not materialized. Run the full suite from a complete checkout to verify the final project.
+The student reported all 222 tests passing on December 19 before the seven new performance-harness tests (229 tests now collected). The AI environment passed 228 tests with the full pilot replay deselected because the entire raw snapshot tree was not materialized. Run the expanded full suite from a complete checkout.
 
 ## Data organization
 
@@ -120,7 +120,7 @@ trail = park.get_eligible_trails()[0]
 print(trail.name, trail.get_time_slots("average"))
 ```
 
-Run `python3 -m pytest -q` from the repository root. The domain layer has been implemented and student-verified on December 6 (131 passing tests; manual loading returned 63 parks, 439 activities, 430 eligible activities, and 56 Yellowstone activities). Relative exertion scoring is implemented and student-verified on December 6 (145 passing tests and ten Acadia activities checked manually). The three optimization algorithms are implemented and student-verified on December 6. The student confirmed all requested tests passed and checked six Yellowstone recommendations; DP and completed exhaustive search matched under both objectives. The December 6 controlled benchmark has been completed (see SPEC.md); the December 18 CLI is implemented and has passed the AI-environment tests described above. Final student verification is pending.
+Run `python3 -m pytest -q` from the repository root. The domain layer has been implemented and student-verified on December 6 (131 passing tests; manual loading returned 63 parks, 439 activities, 430 eligible activities, and 56 Yellowstone activities). Relative exertion scoring is implemented and student-verified on December 6 (145 passing tests and ten Acadia activities checked manually). The three optimization algorithms are implemented and student-verified on December 6. The student confirmed all requested tests passed and checked six Yellowstone recommendations; DP and completed exhaustive search matched under both objectives. The December 6 controlled benchmark has been completed (see SPEC.md); the December 18 CLI is implemented and has passed the AI-environment tests described above. The student reported 222 passing tests before the latest performance-harness additions; final clean-checkout verification is pending.
 
 ### Relative exertion cost
 
@@ -153,3 +153,14 @@ python3 -m scripts.benchmark
 ```
 
 By default it runs 24 cases, all three algorithms, five repetitions and a five-second exhaustive-search watchdog. Experiment A varies nested synthetic candidate count; B varies time and exertion separately; C compares both objectives across the five pilot parks. To run only one experiment use `--experiment A`, `B`, or `C`. For a quick smoke run use `--repeats 1 --timeout 0.1 --output-dir data/reports/benchmark_smoke`; this is not the formal measurement. Formal results are checkpointed in ignored `data/reports/benchmark/{trials.csv,summary.csv,metadata.json}`. A timeout is reported separately from a completed runtime; an entirely timed-out case has a blank completed-runtime median and no claimed exact solution. The timed scope includes the recommendation call's candidate preparation and plan construction, but not database loading, output or validation. See SPEC.md for the experiment matrix.
+
+### Reproducing the frozen performance inputs and one-second DP budget
+
+The tracked `data/benchmarks/inputs.json` contains the actual 28 synthetic trail inputs (not real NPS activities), all 24 A/B/C comparison cases, the explicit budget-test resource pairs and park codes, the repetition counts, and SHA-256 fingerprints of both processed data files (normalized LF line endings). The actual real-data inputs are the committed `data/processed/*.json` files. Formal experiments reject mismatched snapshots; the A/B synthetic cases use frozen rows instead of relying on the random generator.
+
+```bash
+python3 -m pytest tests/test_benchmark.py tests/test_performance.py -q
+python3 -m scripts.verify_performance
+```
+
+The second command exercises all 23 parks with activities, both objectives, both duration modes, and eight resource-budget pairs: 736 cases repeated three times. Every DP recommendation must complete within one second on the tested machine, otherwise the command exits nonzero. The full timing results and environment metadata are generated under ignored `data/reports/dp_budget/`; input data remain tracked. This is a budget for the stated workload, not a hardware-independent guarantee. See SPEC.md for the measured result and scope.

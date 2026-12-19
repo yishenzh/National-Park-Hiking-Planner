@@ -1,8 +1,8 @@
 # National Park Hiking Trail Planner — System Specification
 
 **Course:** SI 507, Fall 2026  
-**Last updated:** 2026-12-18  
-**Status:** Data pipeline and recommendation engine implemented and student-verified; benchmark run completed. CLI implemented and tested in the AI environment. Student full-suite and clean-checkout verification, benchmark report review and formal latency-budget verification remain pending.
+**Last updated:** 2026-12-19  
+**Status:** Data pipeline, recommendation engine and CLI implemented. Student reported all 222 tests passing on December 19 before the performance-verification additions. Both comparison and DP latency-budget experiments have been run; the new budget passed in the AI environment. A final student full-suite run, clean-checkout replay and local latency-budget confirmation remain pending.
 
 ## 1. Purpose and scope
 
@@ -205,7 +205,7 @@ Display the selected activities with their source URLs and access status, total 
 
 ### 7.1 Correctness
 
-The pytest suite tests normalization and replay of the archived pilot, domain invariants, data loading, cost boundaries, objectives, group exclusion, strict tie ordering, order independence, infeasible inputs and watchdog behavior. The solver tests compare DP and completed exhaustive search against an independently coded binary-subset oracle over 120 fixed-seed small cases. The greedy counterexample in Section 5 and the five-level tie tests distinguish plausible incorrect implementations. The student confirmed 145 passing tests before the optimizer and all requested optimizer tests passing subsequently. On December 18, the AI environment collected 222 tests, including 22 new CLI tests covering all modes, filters, input validation, default/alternative algorithm dispatch, access warnings, cancellation, timeout, and a real offline entry-point run. All 22 CLI tests passed. The broader run passed 221 tests with the full frozen-pilot replay test deselected because the complete raw snapshot tree was not materialized. The student's final full-suite result is still pending.
+The pytest suite tests normalization and replay of the archived pilot, domain invariants, data loading, cost boundaries, objectives, group exclusion, strict tie ordering, order independence, infeasible inputs and watchdog behavior. The solver tests compare DP and completed exhaustive search against an independently coded binary-subset oracle over 120 fixed-seed small cases. The greedy counterexample in Section 5 and the five-level tie tests distinguish plausible incorrect implementations. The student confirmed 145 passing tests before the optimizer and all requested optimizer tests passing subsequently. On December 18, the AI environment collected 222 tests, including 22 new CLI tests covering all modes, filters, input validation, default/alternative algorithm dispatch, access warnings, cancellation, timeout, and a real offline entry-point run. All 22 CLI tests passed. The broader run passed 221 tests with the full frozen-pilot replay test deselected because the complete raw snapshot tree was not materialized. On December 19 the student reported all 222 tests passing, including the full five-park replay. Seven further tests cover frozen benchmark inputs, dataset identity, the complete latency test matrix, boundary and failure detection, incomplete runs, and the exit status and evidence files. The AI environment passed 228 of 229 collected tests with the same full-pilot replay test deselected. The student has not yet run the expanded suite.
 
 ### 7.2 Controlled comparison
 
@@ -234,7 +234,17 @@ At N=20, DP was about 354× faster than exhaustive search. Four additional activ
 
 In Experiment C, greedy matched the full DP ranking in 2 of 10 park/objective cases. The earlier Yellowstone manual check (same budgets) demonstrates why secondary objectives matter: Count DP and exhaustive both chose five hikes totaling 7.9 miles; greedy also chose five but totaled only 3.3 miles. Distance mode returned two hikes totaling 10 miles with all three solvers. Thus maximizing count and maximizing distance can lead to different hiking experiences.
 
-The benchmark generates trials.csv, summary.csv and metadata.json (seed, Python version, platform and dataset hashes) under the ignored reports directory. The actual CSVs and environment metadata are still awaiting review. The formal application latency budget and its verification remain pending; the five-second watchdog is a search limit, not a DP performance guarantee.
+The comparison harness now reads the versioned `data/benchmarks/inputs.json`, including the actual 28 synthetic activities from the original seed-507 generator, their nested prefixes, all 24 comparison cases, and the exact processed dataset fingerprints (SHA-256 with CRLF normalized to LF). This preserves the concrete inputs independently of future changes to random-number generation. The benchmark produces trials.csv, summary.csv and metadata.json in the ignored reports directory; the original December 6 CSVs and environment metadata have not yet been reviewed. A later smoke run verifies the frozen-input harness, not the original formal timings.
+
+### 7.3 DP complexity budget
+
+**Performance contract:** On the frozen 63-code, 439-activity snapshot, each measured DP recommendation in the following fixed workload must complete in at most 1.0 second on the stated test environment. This is a workload-specific empirical bound, not a guarantee for every possible user budget, machine or future dataset. The five-second exhaustive watchdog is a separate search limit.
+
+Test all 23 park codes with collected activities, both objectives and both duration modes at each of the eight (minutes, exertion points) pairs: (120, 4), (360, 4), (360, 10), (360, 20), (720, 10), (720, 32), (1440, 32), and (1440, 100). This is 736 distinct cases with three consecutive trials each (2,208 timed calls). Time only `HikingPlanner.recommend()` using a monotonic performance counter, including candidate preparation and plan construction, excluding data loading, console output, validation and file writes. Verify feasibility and repeated-result consistency outside timing. Every trial must meet the bound; a single over-budget trial causes a failing exit status.
+
+Run `python3 -m scripts.verify_performance` from the repository root. It verifies dataset fingerprints and park coverage before running and produces `data/reports/dp_budget/trials.csv` and `summary.json`. The summary records the frozen input fingerprint, platform, Python version, CPU, worst-case input, median and maximum runtime, violations and overall pass/fail. The timed experiment is separate from fast pytest checks to avoid machine-dependent wall-clock assertions in the ordinary test suite.
+
+**Observed result (December 19, AI environment):** 736 cases, 2,208 calls, 0 budget violations; median 0.133 ms, maximum 142.297 ms. The slowest trial was Yosemite (`yose`), Count, Average, 1,440 minutes and 100 exertion points, with 55 fitting activities and 48 fitted groups. Environment: Python 3.12.16, Linux-6.18.64-x86_64-with-glibc2.41, AMD EPYC 9V74 80-Core Processor (9 visible logical CPUs). All measured plans were feasible and repeatable. These are AI-environment measurements, not student-machine timings. The student should repeat the command in the final checkout.
 
 ## 8. Guarantees, limitations and falsification
 

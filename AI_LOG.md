@@ -598,3 +598,23 @@ The approved design is documented but not implemented or tested. No changes to t
 **What I kept, changed, and why:** The approved menus and step-by-step planning workflow are retained. The AI chose alphabetical display, case-insensitive substring name searches, exact state tokens, case-normalized park codes and exact trail IDs, optional AND-combined inclusive filters using unrounded duration in the selected mode, retry/cancel behavior, and blank-to-select-DP. The CLI reports rounded and raw costs separately, source URLs, unknown-access warnings, elapsed recommendation time and exhaustive timeouts. These detailed interaction choices are implementation decisions for my review; they do not change the algorithm contract.
 
 **Verification:** ChatGPT ran the offline CLI on the committed 63-code, 439-activity snapshot and reproduced the earlier Yellowstone Count DP result (5 hikes, 7.9 miles, 360 budgeted minutes and 9 points). The Distance exhaustive smoke run also reproduced 2 hikes, 10 miles, 240 budgeted minutes and 10 points. All 22 new CLI tests passed. In the AI environment (Python 3.12, pytest 9.2), 222 tests were collected and 221 passed with one frozen-pilot replay test deliberately deselected because the entire raw snapshot tree was not materialized. A third-party pytest plugin emitted a deprecation warning. This is not a full clean-checkout replay or a student-reported final test result; I still need to run the full suite and manually review the interface.
+
+## Session 9 — 2026-12-19
+
+**AI tool:** ChatGPT
+
+### Request
+
+I reported 222 passing tests and that I had tried Zion in the CLI. I approved a one-second DP recommendation budget tested across the 23 park codes with collected activities, both objectives and duration modes, and varied resource budgets. I specifically asked to retain the concrete inputs required to reproduce representative performance tests.
+
+### AI assistance
+
+ChatGPT added the versioned `data/benchmarks/inputs.json` fixture with the original seed-507 synthetic rows, 24 comparison cases, frozen real-data fingerprints and explicit performance workload. The comparison harness now reads the frozen inputs. It implemented `scripts/verify_performance.py` and seven functional tests, and ran the complete latency workload in its environment.
+
+### What I kept, changed, and why
+
+I accepted a workload-specific one-second budget for DP, excluding database loading and output, rather than claiming a universal speed guarantee. ChatGPT selected eight budget pairs and three repetitions per case (736 cases, 2,208 trials) as implementation choices. Each timed trial must meet the bound. The tracked input fixture preserves the A/B/C experiments and the budget workload; generated reports remain ignored. The core optimizer, CLI and frozen park dataset are unchanged.
+
+### Verification
+
+I reported the full previous 222-test suite passing and tried Zion. ChatGPT's new latency experiment passed with 0/2,208 violations, median 0.133 ms and maximum 142.297 ms; the slowest case was Yosemite, Average, Count, 1,440 minutes, 100 exertion points. The expanded suite collected 229 tests, with 228 passing and the full raw-pilot replay deselected in the AI environment. I still need to run the expanded tests and latency verification in my own clean checkout.
